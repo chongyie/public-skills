@@ -6,15 +6,16 @@ Welcome.
 
 This is a public collection of practical AI agent skills, workflows, and multi-agent experience, shared freely under the [MIT License](LICENSE). Read it, adapt it, quote it, and pass it on.
 
-What lives here is what actually gets used day to day: which job goes to which AI, and how to keep token quota in reserve. Reusable `SKILL.md` modules an assistant can read directly will be added next.
+What lives here is what actually gets used day to day: which job goes to which AI, how to keep token quota in reserve, and reusable skill modules an assistant can read directly.
 
 ## Contents
 
 | Path | What it covers | 繁體中文 | English |
 | --- | --- | --- | --- |
 | [`guides/multi-agent-resource-allocation/`](guides/multi-agent-resource-allocation/README.en.md) | A practical introduction to splitting work across AI assistants and saving tokens. One primary assistant is the window; heavy work goes to the tool that is good at it, and six habits keep the quota. | [閱讀](guides/multi-agent-resource-allocation/README.md) | [Read](guides/multi-agent-resource-allocation/README.en.md) |
+| [`skills/biz-card-scanner/`](skills/biz-card-scanner/README.en.md) | Scan business-card photos, pair front and back, prefer an electronic-card QR code, write bilingual details and E.164 phone numbers into the user's Google Contacts, and back up the original images to Google Drive. | [閱讀](skills/biz-card-scanner/README.md) · [SKILL.md](skills/biz-card-scanner/SKILL.md) | [Read](skills/biz-card-scanner/README.en.md) · [SKILL.en.md](skills/biz-card-scanner/SKILL.en.md) |
 
 ## Repository layout
 
 - `guides/` holds practical playbooks and experience sharing. Each piece is a way of working you can follow, including the tradeoffs.
-- `skills/` is reserved for reusable `SKILL.md` modules, to be added next. An assistant will be able to read a module and carry out that specific job.
+- `skills/` holds reusable `SKILL.md` modules. An assistant can read a module and carry out that specific job.
