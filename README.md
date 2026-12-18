@@ -14,6 +14,7 @@
 | --- | --- | --- | --- |
 | [`guides/multi-agent-resource-allocation/`](guides/multi-agent-resource-allocation/README.md) | 多 AI 助理資源分配與省 Token 實戰簡介。用一個主助理當窗口，把重活分給擅長的工具，並用六個心法把額度留下來。 | [閱讀](guides/multi-agent-resource-allocation/README.md) | [Read](guides/multi-agent-resource-allocation/README.en.md) |
 | [`skills/biz-card-scanner/`](skills/biz-card-scanner/README.md) | 掃描名片照片，配對正反面，優先讀電子名片 QR Code，將中英文資料與國際格式電話寫入使用者的 Google Contacts，並把原圖備份到 Google Drive。 | [閱讀](skills/biz-card-scanner/README.md) · [SKILL.md](skills/biz-card-scanner/SKILL.md) | [Read](skills/biz-card-scanner/README.en.md) · [SKILL.en.md](skills/biz-card-scanner/SKILL.en.md) |
+| [`skills/chinese-to-english-translator/`](skills/chinese-to-english-translator/README.md) | 將中文單字、片語、句子或段落翻譯成自然道地的英文。單字或片語做詞彙深度解析（模式 A）；句子或段落提供商務正式、日常自然與精簡俐落等風格的譯文與句構解析（模式 B）。 | [閱讀](skills/chinese-to-english-translator/README.md) · [SKILL.md](skills/chinese-to-english-translator/SKILL.md) | [Read](skills/chinese-to-english-translator/README.en.md) · [SKILL.en.md](skills/chinese-to-english-translator/SKILL.en.md) |
 
 ## 倉庫結構
 
