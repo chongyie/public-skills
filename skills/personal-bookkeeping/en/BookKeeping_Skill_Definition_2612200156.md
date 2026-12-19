@@ -1,11 +1,12 @@
-# BookKeeping Skill Definition (`personal-bookkeeping`)
+# **BookKeeping Skill Definition (`personal-bookkeeping`)**
 
-- **Version:** 2612192349 (English Edition; aligned with zh-TW v2612192349)
-- **Author:** Chang, Chong Yie ([https://github.com/chongyie](https://github.com/chongyie)) | **License:** MIT License
+* **Version:** 2612200156 (English Edition; aligned with zh-TW v2612200156)
+* **This release (2612200156):** every staged entry carries a Staging ID (last field of a Keep line, column L of the Staging Sheet). Import writes it to the new ledger column O `Source ID` and skips any row whose ID is already there, so a rerun never double-books. Column N gains `Source Duplicate` (counts as a pending fix); `Possible Duplicate` is a reminder only and nothing is deleted. Migration also carries column O.
+* **Author:** Chang, Chong Yie ([https://github.com/chongyie](https://github.com/chongyie)) | **License:** MIT License
 
-## Full `SKILL.md` Content
+# **Full `SKILL.md` Content**
 
-```markdown
+```
 ---
 name: personal-bookkeeping
 description: Personal expense and income bookkeeping on Google Drive and Google Sheets, with a fast staging step (Google Keep on Gemini, a staging Google Sheet on any other model). Use whenever the user logs an expense or income in text (e.g. "Costco 500", "Lunch 120", "Salary 80000"), uploads a receipt or payment screenshot, asks to edit or delete an entry, asks about spending or balance, asks to flush staged entries, or asks for a weekly, monthly or yearly HTML dashboard.
@@ -36,6 +37,7 @@ Two-stage personal bookkeeping: fast daytime writes to a staging inbox, followed
    - (c) If you are Gemini, you MUST actively load/enable Google Keep capabilities/tools and actually read the note titled `Env.Keep_Staging_Note_Title` before replying. Never skip loading Keep and never claim Google Keep is unconnected merely because Keep tools are not pre-loaded in the initial tool list.
 2. Never read, write, or trigger the `Recurring` tab.
 3. Zero mental math: read all totals, balances, category subtotals, and remaining budgets from ledger formulas (`Summary`, `WeeklySummary`, `DailySummary`, `Transactions` col `I`).
+
 4. Select staging path once per conversation (based on the live test in Step 1(c)):
    - Gemini and Step 1(c) successfully reads Keep -> Keep path (Section 4A).
    - Gemini and Step 1(c) returns an error or missing permission after actively trying to load/read Keep -> Staging Sheet (Section 4B), notify the user Keep is inaccessible.
@@ -55,16 +57,17 @@ Two-stage personal bookkeeping: fast daytime writes to a staging inbox, followed
 ## 4A. Keep Staging Path (Gemini)
 1. Upload receipt photos to `Env.Year_YYYY_Receipts_Folder_ID` as `YYYYMMDD_Item_Amount_YYMMDDhhmm.jpg` and keep the Drive link.
 2. Locate the pinned Keep note titled `Env.Keep_Staging_Note_Title` (stop and ask if duplicates exist).
-3. Append: `YYYY-MM-DD|Type|Category|Item|Original Amount|Currency|Exchange Rate|Payment Method|Receipt / Source|Notes`.
+3. Append: `YYYY-MM-DD|Type|Category|Item|Original Amount|Currency|Exchange Rate|Payment Method|Receipt / Source|Notes|Staging ID`.
+   - Staging ID = `K` + local `YYMMDDhhmmss` + `-` + the entry's position in this write, e.g. `K261219143005-1`. Every entry needs one and it must be unique; it is the only test of whether an entry was already imported.
 4. Reply immediately (Section 6).
 
 ## 4B. Staging Sheet Path (Non-Gemini)
 1. Upload receipt photos as in 4A.1.
-2. Append one row to `Env.Staging_Sheet_ID` tab `Staging`: `Date | Type | Category | Item | Original Amount | Currency | Exchange Rate | Payment Method | Receipt / Source | Notes | Logged At (YYYY-MM-DD hh:mm)`.
+2. Append one row to `Env.Staging_Sheet_ID` tab `Staging`: `Date | Type | Category | Item | Original Amount | Currency | Exchange Rate | Payment Method | Receipt / Source | Notes | Logged At (YYYY-MM-DD hh:mm) | Staging ID`. Staging ID = `S` + local `YYMMDDhhmmss` + `-` + position in this write, e.g. `S261219143005-1` (same purpose as 4A). If `L1` is not `Staging ID`, write that header first.
 3. Reply immediately (Section 6).
 
 ## 5. Batch Import (01:00 Schedule or On-Demand)
-Follow Sections 1, 2, and 5 of the latest `Daily_0100_Schedule_Instructions` (on-demand flush also includes today's rows). Route each row by its own transaction year, write only `A:H` and `J:L`, clear staging only after confirming success (re-reading first to preserve mid-run additions), check `Summary!L6`, and regenerate affected past reports if backfilled.
+Follow Sections 1, 2, and 5 of the latest `Daily_0100_Schedule_Instructions` (on-demand flush also includes today's rows). Route each row by its own transaction year, write `A:H`, `J:L` and `O` (O = the Staging ID; leave `I`, `M`, `N` empty), skip rows whose Staging ID is already in that year's column `O` and clear them as imported, clear staging only after confirming success (re-reading first to preserve mid-run additions), check `Summary!L6`, and regenerate affected past reports if backfilled.
 
 ## 6. Immediate Feedback (Rolly Style)
 - Concisely confirm date, type, category, item, amount, staging status, and receipt link.
@@ -76,14 +79,17 @@ Never edit HTML/CSS/JS outside `<!--BK-DATA-START-->` ... `<!--BK-DATA-END-->`. 
 
 ## 8. Ledger Architecture Highlights
 - `Transactions`: `I` (Base Amount), `M` (Month), `N` (Check) are header `ARRAYFORMULA` columns—never overwrite.
+- `N` flags include `Source Duplicate` (the same Source ID appears twice; counts as a pending fix in `Summary!L3`) and `Possible Duplicate` (same date, type, item and amount; item case-insensitive and trimmed). A row flagged only `Possible Duplicate` is not a pending fix (count in `Summary!L4`): two identical charges on one day can both be real (e.g. an auto top-up and a plan upgrade), so never delete one yourself.
+- `O` (`Source ID`, template 2612200156 on): `gmail:<messageId>` for Gmail receipts, the Staging ID for staged imports, blank for rows written directly in chat. Only the schedule and Section 5 write it.
+- Hidden tab `Duplicates`: formula-built lists of duplicate keys (A) and duplicate Source IDs (B) used by column `N`. Never write to or delete it.
 - `Summary`: full-column `SUMIFS`, category diff (`J17:J30` = 0), health check (`K1:L6`, `L6 = OK`), monthly budgets (`B32:I33`).
 - `WeeklySummary` (Sun–Sat) and `DailySummary` auto-expand from `Summary!L1`.
 
 ## 9. Ledger Migration (Template Upgrade / Cross-Year Split)
-Never modify or delete the source ledger (it is the backup). Copy the new template, copy source `Transactions` as a temporary tab, use `FILTER` + `TRIM` + `PASTE_VALUES` into `A:H` and `J:L`, reconcile counts/totals/pending fixes, and only archive the old ledger (`old_` -> `phasedOut/`) and update `Environment` after user confirmation.
+Never modify or delete the source ledger (it is the backup). Copy the new template, copy source `Transactions` as a temporary tab, use `FILTER` + `TRIM` + `PASTE_VALUES` into `A:H`, `J:L` and `O` (blank if the source ledger has no column `O`), reconcile counts/totals/pending fixes, and only archive the old ledger (`old_` -> `phasedOut/`) and update `Environment` after user confirmation.
 
 ## Guardrails
-- Never touch `Recurring` or overwrite `Transactions` columns `I`, `M`, `N`.
+- Never touch `Recurring` or the hidden `Duplicates` tab, or overwrite `Transactions` columns `I`, `M`, `N`.
 - Never expose internal Google Keep Note IDs.
 - Trust receipt dates over upload dates; never hardcode email addresses or IDs other than `Environment`.
 ```

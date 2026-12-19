@@ -18,7 +18,7 @@
 | [`skills/chinese-to-english-translator/`](skills/chinese-to-english-translator/README.md) | 將中文單字、片語、句子或段落翻譯成自然道地的英文。單字或片語做詞彙深度解析（模式 A）；句子或段落提供商務正式、日常自然與精簡俐落等風格的譯文與句構解析（模式 B）。 | [閱讀](skills/chinese-to-english-translator/README.md) · [SKILL.md](skills/chinese-to-english-translator/SKILL.md) | [Read](skills/chinese-to-english-translator/README.en.md) · [SKILL.en.md](skills/chinese-to-english-translator/SKILL.en.md) |
 | [`skills/english-improvement-consultant/`](skills/english-improvement-consultant/README.md) | 英文改善顧問。修正文法、拼字與標點，並提供日常會話、專業商務與精簡三種改寫，以及地道替換詞的語義差異。僅在使用者明確要求修正、潤飾或不同風格版本時觸發；只貼上英文單字或段落而未要求修改時，交由 english-to-chinese-and-english-dictionary 處理。 | [閱讀](skills/english-improvement-consultant/README.md) · [SKILL.md](skills/english-improvement-consultant/SKILL.md) | [Read](skills/english-improvement-consultant/README.en.md) · [SKILL.en.md](skills/english-improvement-consultant/SKILL.en.md) |
 | [`skills/english-to-chinese-and-english-dictionary/`](skills/english-to-chinese-and-english-dictionary/README.md) | 將英文單字、片語、慣用語、句子或段落翻譯成繁體中文，並附英英釋義。單字或片語做深度解析（模式 A，含 KK 音標、劍橋／牛津風格定義、字根與搭配詞）；句子或段落提供流暢譯文、文法結構拆解與核心詞彙（模式 B）。 | [閱讀](skills/english-to-chinese-and-english-dictionary/README.md) · [SKILL.md](skills/english-to-chinese-and-english-dictionary/SKILL.md) | [Read](skills/english-to-chinese-and-english-dictionary/README.en.md) · [SKILL.en.md](skills/english-to-chinese-and-english-dictionary/SKILL.en.md) |
-| [`skills/personal-bookkeeping/`](skills/personal-bookkeeping/README.md) | BookKeeping 個人記帳。白天把文字或收據寫進暫存區，每日 01:00 批次寫入 Google Sheets 年度帳本，並產出固定範本的週報、月報、年報。資料留在使用者自己的 Google 帳號。 | [閱讀](skills/personal-bookkeeping/README.md) · [SKILL.md](skills/personal-bookkeeping/SKILL.md) | [Read](skills/personal-bookkeeping/README.en.md) · [SKILL.en.md](skills/personal-bookkeeping/SKILL.en.md) |
+| [`skills/personal-bookkeeping/`](skills/personal-bookkeeping/README.md) | BookKeeping 個人記帳。白天把文字或收據寫進暫存區，每日 01:00 批次寫入 Google Sheets 年度帳本，並產出固定範本的週報、月報、年報。每筆帶來源編號，不會重複入帳。資料留在使用者自己的 Google 帳號。 | [閱讀](skills/personal-bookkeeping/README.md) · [SKILL.md](skills/personal-bookkeeping/SKILL.md) | [Read](skills/personal-bookkeeping/README.en.md) · [SKILL.en.md](skills/personal-bookkeeping/SKILL.en.md) |
 
 ## 用 Claude Code 安裝
 
@@ -29,7 +29,7 @@
 /plugin install personal-bookkeeping@chongyie-skills
 ```
 
-第二行換成目錄表裡的其他 skill 名稱就能裝別的。外掛裝的是繁中版 `SKILL.md`；要英文版請直接用各資料夾的 `SKILL.en.md`。記帳 skill 裝好後，還要先照它的 README 跑一次安裝提示詞，建好 Google Drive 裡的帳本與環境檔。
+第二行換成目錄表裡的其他 skill 名稱就能裝別的。外掛裝的是繁中版 `SKILL.md`；要英文版請直接用各資料夾的 `SKILL.en.md`。記帳 skill 裝好後，還要先照它的 README 跑一次安裝提示詞，建好 Google Drive 裡的帳本與環境檔。已在用舊版記帳的人，換成 2612200156 版後要重跑新版安裝提示詞，帳本才會換成有來源編號的新格式。
 
 ## 倉庫結構
 

@@ -33,6 +33,8 @@ BookKeeping 個人記帳。用 AI 加上 Google Workspace（Drive、Sheets、Gma
 - **零心算**：加總、結餘、分類小計與預算剩餘都從帳本公式讀出，不自己算。
 - **環境檔**：所有檔案 ID 只寫在記帳根目錄的「環境」試算表。打不開或類型不對就停下來回報。
 - **固定範本報表**：週報、月報、年報只替換 HTML 範本裡的資料區。明細加總對不上帳本時，報表會顯示錯誤。
+- **不重複入帳**：每筆都帶來源編號（Gmail 郵件 ID 或暫存編號），寫進帳本 O 欄「來源編號」。同一個來源只會入帳一次，排程重跑也不會重複。內容一樣但來源不同的扣款（例如同一天自動加值又升級方案）照常入帳，只標「疑似重複」提醒，不會自動刪。
+- **資料量大也不拖慢**：重複判斷改成隱藏分頁「重複」查表，不再整欄逐列比對。在 Google 試算表實測 1 萬筆、3 萬筆仍正常；帳本仍用整欄參照，沒有固定列數上限。
 - **不覆蓋舊檔**：產出檔名加 `_YYMMDDhhmm`，舊版改名 `old_` 後移進同一層的 `phasedOut/`。
 
 ## 事前準備
@@ -51,7 +53,10 @@ BookKeeping 個人記帳。用 AI 加上 Google Workspace（Drive、Sheets、Gma
 > **⚡ 使用 Google Keep 加速（推薦）**
 > 如果你的環境支援 Google Keep（例如 Gemini），**強烈建議在呼叫技能時一併加上 `用 Keep`（範例：`@personal-bookkeeping 用 Keep`）**，第一輪就會立刻啟用 Keep 暫存，**寫入速度比暫存試算表快非常多**。
 
-第一次安裝請從繁中系統 README [`zh-TW/README_2612191517.md`](./zh-TW/README_2612191517.md) 開始，再把 [`zh-TW/初始化安裝提示詞_2612191249.md`](./zh-TW/初始化安裝提示詞_2612191249.md) 整段貼給助理。英文安裝見 [`en/README_2612191517.md`](./en/README_2612191517.md) 與 [`en/Setup_Prompt_2612192349.md`](./en/Setup_Prompt_2612192349.md)。
+第一次安裝請從繁中系統 README [`zh-TW/README_2612200156.md`](./zh-TW/README_2612200156.md) 開始，再把 [`zh-TW/初始化安裝提示詞_2612200156.md`](./zh-TW/初始化安裝提示詞_2612200156.md) 整段貼給助理。英文安裝見 [`en/README_2612200156.md`](./en/README_2612200156.md) 與 [`en/Setup_Prompt_2612200156.md`](./en/Setup_Prompt_2612200156.md)。
+
+> [!IMPORTANT]
+> **已經在用舊版的人**：2612200156 的帳本多了 O 欄「來源編號」。請把新版檔案放進 Design，再重跑一次新版 [`初始化安裝提示詞_2612200156.md`](./zh-TW/初始化安裝提示詞_2612200156.md)。它會比對今年帳本的格式，不同就換成新範本、搬入舊資料，對帳相符才切換，舊帳本加 `old_` 保留；也要換成新版 Skill，否則舊 Skill 不會寫來源編號。
 
 ## 使用案例
 
@@ -83,16 +88,16 @@ UC 循序圖中英文共用同一組檔案，放在 [`assets/`](assets/)。
 
 | 檔案 | 說明 |
 | --- | --- |
-| [`README_2612191517.md`](zh-TW/README_2612191517.md) | 系統 README：安裝、目錄與檔案職責 |
-| [`BookKeeping 系統設計文件_2612191527.md`](<zh-TW/BookKeeping 系統設計文件_2612191527.md>) | 為什麼這樣設計、讀取鏈 |
-| [`BookKeeping Skill 定義檔_2612192349.md`](<zh-TW/BookKeeping Skill 定義檔_2612192349.md>) | 安裝用 Skill 定義檔，環境檔 ID 仍為 `{{環境檔ID}}` |
-| [`初始化安裝提示詞_2612191249.md`](zh-TW/初始化安裝提示詞_2612191249.md) | 安裝、升級、驗證提示詞 |
-| [`每日0100排程指令_2612191527.md`](zh-TW/每日0100排程指令_2612191527.md) | 每日 01:00 排程完整程序 |
+| [`README_2612200156.md`](zh-TW/README_2612200156.md) | 系統 README：安裝、目錄與檔案職責 |
+| [`BookKeeping 系統設計文件_2612200156.md`](<zh-TW/BookKeeping 系統設計文件_2612200156.md>) | 為什麼這樣設計、讀取鏈 |
+| [`BookKeeping Skill 定義檔_2612200156.md`](<zh-TW/BookKeeping Skill 定義檔_2612200156.md>) | 安裝用 Skill 定義檔，環境檔 ID 仍為 `{{環境檔ID}}` |
+| [`初始化安裝提示詞_2612200156.md`](zh-TW/初始化安裝提示詞_2612200156.md) | 安裝、升級、驗證提示詞 |
+| [`每日0100排程指令_2612200156.md`](zh-TW/每日0100排程指令_2612200156.md) | 每日 01:00 排程完整程序 |
 | [`rules_2612191249.md`](zh-TW/rules_2612191249.md) | 語氣與客製規則 |
-| [`history_2612190045.md`](zh-TW/history_2612190045.md) | 設計變更紀錄 |
+| [`history_2612200156.md`](zh-TW/history_2612200156.md) | 設計變更紀錄 |
 | [`LICENSE_2612190005.md`](zh-TW/LICENSE_2612190005.md) | MIT 授權全文 |
 | [`填報表_2612190704.py`](zh-TW/填報表_2612190704.py) | 把帳本數字填進報表範本 |
-| [`範本_年度帳本_2612190045.xlsx`](zh-TW/範本_年度帳本_2612190045.xlsx) | 年度帳本範本 |
+| [`範本_年度帳本_2612200156.xlsx`](zh-TW/範本_年度帳本_2612200156.xlsx) | 年度帳本範本 |
 | [`範本_週報_2612190644.html`](zh-TW/範本_週報_2612190644.html) | 週報 HTML 範本 |
 | [`範本_月報_2612190644.html`](zh-TW/範本_月報_2612190644.html) | 月報 HTML 範本 |
 | [`範本_年報_2612190644.html`](zh-TW/範本_年報_2612190644.html) | 年報 HTML 範本 |
@@ -107,16 +112,16 @@ UC 循序圖中英文共用同一組檔案，放在 [`assets/`](assets/)。
 
 | File | What it is |
 | --- | --- |
-| [`README_2612191517.md`](en/README_2612191517.md) | System README |
-| [`BookKeeping_System_Design_2612191527.md`](en/BookKeeping_System_Design_2612191527.md) | System design |
-| [`BookKeeping_Skill_Definition_2612192349.md`](en/BookKeeping_Skill_Definition_2612192349.md) | Skill definition; Environment ID remains `{{ENV_SHEET_ID}}` |
-| [`Setup_Prompt_2612192349.md`](en/Setup_Prompt_2612192349.md) | Setup and upgrade prompt |
-| [`Daily_0100_Schedule_Instructions_2612191536.md`](en/Daily_0100_Schedule_Instructions_2612191536.md) | Daily 01:00 schedule instructions |
+| [`README_2612200156.md`](en/README_2612200156.md) | System README |
+| [`BookKeeping_System_Design_2612200156.md`](en/BookKeeping_System_Design_2612200156.md) | System design |
+| [`BookKeeping_Skill_Definition_2612200156.md`](en/BookKeeping_Skill_Definition_2612200156.md) | Skill definition; Environment ID remains `{{ENV_SHEET_ID}}` |
+| [`Setup_Prompt_2612200156.md`](en/Setup_Prompt_2612200156.md) | Setup and upgrade prompt |
+| [`Daily_0100_Schedule_Instructions_2612200156.md`](en/Daily_0100_Schedule_Instructions_2612200156.md) | Daily 01:00 schedule instructions |
 | [`rules_2612191249.md`](en/rules_2612191249.md) | Tone and custom rules |
-| [`history_2612190957.md`](en/history_2612190957.md) | Change log |
+| [`history_2612200156.md`](en/history_2612200156.md) | Change log |
 | [`LICENSE_2612190005.md`](en/LICENSE_2612190005.md) | MIT License text |
 | [`fill_report_2612190957.py`](en/fill_report_2612190957.py) | Report filler script |
-| [`template_annual_ledger_2612190957.xlsx`](en/template_annual_ledger_2612190957.xlsx) | Annual ledger template |
+| [`template_annual_ledger_2612200156.xlsx`](en/template_annual_ledger_2612200156.xlsx) | Annual ledger template |
 | [`template_weekly_report_2612190957.html`](en/template_weekly_report_2612190957.html) | Weekly report template |
 | [`template_monthly_report_2612190957.html`](en/template_monthly_report_2612190957.html) | Monthly report template |
 | [`template_yearly_report_2612190957.html`](en/template_yearly_report_2612190957.html) | Yearly report template |
@@ -136,6 +141,13 @@ UC 循序圖中英文共用同一組檔案，放在 [`assets/`](assets/)。
 | [`UC5_Dashboards_2612190100.png`](assets/UC5_Dashboards_2612190100.png) | UC5 儀表板 |
 
 ## 修訂紀錄
+
+### v2612200156 (2026-12-20)
+
+- 來源編號去重：暫存每筆帶暫存編號、Gmail 收據用郵件 ID，匯入時寫進帳本新的 O 欄「來源編號」，同一個編號已在帳本就跳過。檢核欄 N 多一種「來源重複」（算待修）；「疑似重複」只提醒、不刪。
+- 帳本範本改為 `範本_年度帳本_2612200156.xlsx`／`template_annual_ledger_2612200156.xlsx`：加 O 欄與隱藏分頁「重複」（QUERY 群組清單＋XMATCH 查表），取代整欄 COUNTIFS；實測 1 萬筆、3 萬筆。週彙總、日彙總保留，填報表腳本不變。
+- Skill 定義檔、每日排程指令、系統設計文件、README、初始化安裝提示詞、history 中英文都換成 2612200156 版；`SKILL.md`、`SKILL.en.md` 用 `tools/sync_skill.py` 重新產生。
+- 已在用舊版的人要重跑新版初始化安裝提示詞，帳本才會換成新格式。
 
 ### v2612200045 (2026-12-20)
 

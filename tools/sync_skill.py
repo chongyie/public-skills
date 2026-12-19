@@ -21,7 +21,7 @@ JOBS = [
     {
         "glob": os.path.join(SKILL_DIR, "zh-TW", "BookKeeping Skill 定義檔_*.md"),
         "out": os.path.join(SKILL_DIR, "SKILL.md"),
-        "heading": "## SKILL.md 完整內容",
+        "heading": "SKILL.md 完整內容",
         "placeholder": "{{環境檔ID}}",
         "id_line": "- 環境檔 ID：",
         "note_start": "- 外掛版補充",
@@ -35,7 +35,7 @@ JOBS = [
     {
         "glob": os.path.join(SKILL_DIR, "en", "BookKeeping_Skill_Definition_*.md"),
         "out": os.path.join(SKILL_DIR, "SKILL.en.md"),
-        "heading": "## Full `SKILL.md` Content",
+        "heading": "Full `SKILL.md` Content",
         "placeholder": "{{ENV_SHEET_ID}}",
         "id_line": "- Environment Sheet ID:",
         "note_start": "- Plugin note",
@@ -59,9 +59,14 @@ def newest(pattern):
 
 
 def build(text, job):
-    if job["heading"] not in text:
+    # 標題的 # 層級或粗體可能隨匯出方式不同，只比對文字 / match the heading text, ignoring # level and bold
+    all_lines = text.splitlines()
+    plain = lambda l: l.strip().lstrip("#").strip().strip("*").strip()
+    idx = next((i for i, l in enumerate(all_lines)
+                if l.lstrip().startswith("#") and plain(l) == job["heading"]), None)
+    if idx is None:
         sys.exit("找不到標題 / heading not found: " + job["heading"])
-    lines = text.split(job["heading"], 1)[1].splitlines()
+    lines = all_lines[idx + 1:]
     start = next(i for i, l in enumerate(lines) if l.strip() == "---")
     lines = lines[start:]
     # 去掉包住 SKILL 內容的 ``` 圍欄 / drop the code fence around the SKILL content

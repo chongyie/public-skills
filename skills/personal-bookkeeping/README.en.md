@@ -33,6 +33,8 @@ Traditional Chinese overview cards:
 - **Zero mental math.** Totals, balances, category subtotals, and remaining budgets are read from ledger formulas.
 - **Environment sheet.** Every file ID lives in one Environment spreadsheet at the bookkeeping root. If an ID fails to open or has the wrong type, the run stops and reports it.
 - **Fixed report templates.** Weekly, monthly, and yearly reports only replace the data block in a locked HTML template. If detail totals do not match the ledger, the report shows an error.
+- **No double-booking.** Every row carries a Source ID (Gmail message ID or Staging ID), written to ledger column O `Source ID`. Each source is booked only once, even when the schedule reruns. Charges with identical content but different sources (e.g. an auto top-up and a plan upgrade on the same day) still import and are only flagged `Possible Duplicate`; nothing is deleted automatically.
+- **Stays fast with lots of data.** Duplicate detection now looks up a hidden `Duplicates` tab instead of comparing every row against the whole column. Tested on Google Sheets at 10k and 30k rows; the ledger still uses whole-column references, so there is no fixed row limit.
 - **Never overwrite.** Output files carry a `_YYMMDDhhmm` stamp. Superseded files are renamed with an `old_` prefix and moved into the same-level `phasedOut/` folder.
 
 ## Prerequisites
@@ -51,7 +53,10 @@ Hand [`SKILL.en.md`](./SKILL.en.md) to your assistant to read and install as a s
 > **⚡ Speed up with Google Keep (recommended)**
 > If your environment supports Google Keep (e.g., Gemini), **include `use Keep` right when invoking the skill (e.g., `@personal-bookkeeping use Keep`)** so Keep staging activates immediately on Turn 1—**significantly faster than the Staging Sheet**.
 
-For a first install, start with the English system README [`en/README_2612191517.md`](./en/README_2612191517.md), then paste [`en/Setup_Prompt_2612192349.md`](./en/Setup_Prompt_2612192349.md) to the assistant. The Traditional Chinese install path is [`zh-TW/README_2612191517.md`](./zh-TW/README_2612191517.md) and [`zh-TW/初始化安裝提示詞_2612191249.md`](./zh-TW/初始化安裝提示詞_2612191249.md).
+For a first install, start with the English system README [`en/README_2612200156.md`](./en/README_2612200156.md), then paste [`en/Setup_Prompt_2612200156.md`](./en/Setup_Prompt_2612200156.md) to the assistant. The Traditional Chinese install path is [`zh-TW/README_2612200156.md`](./zh-TW/README_2612200156.md) and [`zh-TW/初始化安裝提示詞_2612200156.md`](./zh-TW/初始化安裝提示詞_2612200156.md).
+
+> [!IMPORTANT]
+> **Already using an older version?** The 2612200156 ledger adds column O `Source ID`. Put the new files into Design and rerun the new [`Setup_Prompt_2612200156.md`](./en/Setup_Prompt_2612200156.md). It compares this year's ledger with the template; if they differ, it switches to the new template, migrates your data, and switches over only when the totals match, keeping the old ledger with an `old_` prefix. Also replace the Skill with the new version, or the old Skill won't write Source IDs.
 
 ## Use cases
 
@@ -83,16 +88,16 @@ The UC sequence diagrams are shared by both languages and live in [`assets/`](as
 
 | File | What it is |
 | --- | --- |
-| [`README_2612191517.md`](en/README_2612191517.md) | System README: install, layout, and file roles |
-| [`BookKeeping_System_Design_2612191527.md`](en/BookKeeping_System_Design_2612191527.md) | Why the system is designed this way |
-| [`BookKeeping_Skill_Definition_2612192349.md`](en/BookKeeping_Skill_Definition_2612192349.md) | Setup-time skill definition; Environment ID remains `{{ENV_SHEET_ID}}` |
-| [`Setup_Prompt_2612192349.md`](en/Setup_Prompt_2612192349.md) | Install, upgrade, and verification prompt |
-| [`Daily_0100_Schedule_Instructions_2612191536.md`](en/Daily_0100_Schedule_Instructions_2612191536.md) | Full daily 01:00 procedure |
+| [`README_2612200156.md`](en/README_2612200156.md) | System README: install, layout, and file roles |
+| [`BookKeeping_System_Design_2612200156.md`](en/BookKeeping_System_Design_2612200156.md) | Why the system is designed this way |
+| [`BookKeeping_Skill_Definition_2612200156.md`](en/BookKeeping_Skill_Definition_2612200156.md) | Setup-time skill definition; Environment ID remains `{{ENV_SHEET_ID}}` |
+| [`Setup_Prompt_2612200156.md`](en/Setup_Prompt_2612200156.md) | Install, upgrade, and verification prompt |
+| [`Daily_0100_Schedule_Instructions_2612200156.md`](en/Daily_0100_Schedule_Instructions_2612200156.md) | Full daily 01:00 procedure |
 | [`rules_2612191249.md`](en/rules_2612191249.md) | Tone and custom rules |
-| [`history_2612190957.md`](en/history_2612190957.md) | Design change log |
+| [`history_2612200156.md`](en/history_2612200156.md) | Design change log |
 | [`LICENSE_2612190005.md`](en/LICENSE_2612190005.md) | MIT License text |
 | [`fill_report_2612190957.py`](en/fill_report_2612190957.py) | Fills ledger numbers into the report templates |
-| [`template_annual_ledger_2612190957.xlsx`](en/template_annual_ledger_2612190957.xlsx) | Annual ledger template |
+| [`template_annual_ledger_2612200156.xlsx`](en/template_annual_ledger_2612200156.xlsx) | Annual ledger template |
 | [`template_weekly_report_2612190957.html`](en/template_weekly_report_2612190957.html) | Weekly HTML template |
 | [`template_monthly_report_2612190957.html`](en/template_monthly_report_2612190957.html) | Monthly HTML template |
 | [`template_yearly_report_2612190957.html`](en/template_yearly_report_2612190957.html) | Yearly HTML template |
@@ -107,16 +112,16 @@ Filenames keep the `_YYMMDDhhmm` stamps because Setup Prompt prefix matching, th
 
 | File | What it is |
 | --- | --- |
-| [`README_2612191517.md`](zh-TW/README_2612191517.md) | System README |
-| [`BookKeeping 系統設計文件_2612191527.md`](<zh-TW/BookKeeping 系統設計文件_2612191527.md>) | System design |
-| [`BookKeeping Skill 定義檔_2612192349.md`](<zh-TW/BookKeeping Skill 定義檔_2612192349.md>) | Skill definition; Environment ID remains `{{環境檔ID}}` |
-| [`初始化安裝提示詞_2612191249.md`](zh-TW/初始化安裝提示詞_2612191249.md) | Setup prompt |
-| [`每日0100排程指令_2612191527.md`](zh-TW/每日0100排程指令_2612191527.md) | Daily schedule instructions |
+| [`README_2612200156.md`](zh-TW/README_2612200156.md) | System README |
+| [`BookKeeping 系統設計文件_2612200156.md`](<zh-TW/BookKeeping 系統設計文件_2612200156.md>) | System design |
+| [`BookKeeping Skill 定義檔_2612200156.md`](<zh-TW/BookKeeping Skill 定義檔_2612200156.md>) | Skill definition; Environment ID remains `{{環境檔ID}}` |
+| [`初始化安裝提示詞_2612200156.md`](zh-TW/初始化安裝提示詞_2612200156.md) | Setup prompt |
+| [`每日0100排程指令_2612200156.md`](zh-TW/每日0100排程指令_2612200156.md) | Daily schedule instructions |
 | [`rules_2612191249.md`](zh-TW/rules_2612191249.md) | Tone and custom rules |
-| [`history_2612190045.md`](zh-TW/history_2612190045.md) | Change log |
+| [`history_2612200156.md`](zh-TW/history_2612200156.md) | Change log |
 | [`LICENSE_2612190005.md`](zh-TW/LICENSE_2612190005.md) | MIT License text |
 | [`填報表_2612190704.py`](zh-TW/填報表_2612190704.py) | Report filler script |
-| [`範本_年度帳本_2612190045.xlsx`](zh-TW/範本_年度帳本_2612190045.xlsx) | Annual ledger template |
+| [`範本_年度帳本_2612200156.xlsx`](zh-TW/範本_年度帳本_2612200156.xlsx) | Annual ledger template |
 | [`範本_週報_2612190644.html`](zh-TW/範本_週報_2612190644.html) | Weekly HTML template |
 | [`範本_月報_2612190644.html`](zh-TW/範本_月報_2612190644.html) | Monthly HTML template |
 | [`範本_年報_2612190644.html`](zh-TW/範本_年報_2612190644.html) | Yearly HTML template |
@@ -136,6 +141,13 @@ Filenames keep the `_YYMMDDhhmm` stamps because Setup Prompt prefix matching, th
 | [`UC5_Dashboards_2612190100.png`](assets/UC5_Dashboards_2612190100.png) | UC5 dashboards |
 
 ## Changelog
+
+### v2612200156 (2026-12-20)
+
+- Source ID dedup: each staged entry carries a Staging ID and Gmail receipts use the message ID; import writes it to the new ledger column O `Source ID` and skips any ID already in the ledger. Check column N gains `Source Duplicate` (a pending fix); `Possible Duplicate` is a reminder only and nothing is deleted.
+- Ledger templates are now `範本_年度帳本_2612200156.xlsx` / `template_annual_ledger_2612200156.xlsx`: column O plus a hidden `Duplicates` tab (QUERY group list with XMATCH lookup) replace whole-column COUNTIFS; tested at 10k and 30k rows. Weekly and daily summary tabs stay; the report filler script is unchanged.
+- Skill Definition, Daily Schedule Instructions, System Design, README, Setup Prompt and history are now version 2612200156 in both languages; `SKILL.md` and `SKILL.en.md` are regenerated with `tools/sync_skill.py`.
+- Existing users must rerun the new Setup Prompt to switch their ledger to the new format.
 
 ### v2612200045 (2026-12-20)
 
