@@ -68,12 +68,16 @@ Follow Sections 1, 2, and 5 of the latest `Daily_0100_Schedule_Instructions` (on
 
 ## 7. Static HTML Reports (Fixed Templates Only)
 Never edit HTML/CSS/JS outside `<!--BK-DATA-START-->` ... `<!--BK-DATA-END-->`. Use `Env.Weekly/Monthly/Yearly_Report_Template_ID` and `Env.Fill_Report_Script_ID` following Section 6 of `Daily_0100_Schedule_Instructions` (pass `--by chat` when run interactively). Save to `Env.Year_YYYY_Reports_Folder_ID`, archive replaced versions (`old_` -> `Reports/phasedOut/`), and return the Drive link (do not use Canvas).
+- Payload (`bk-report-1`): weekly and monthly reports carry per-transaction rows `tx`; the yearly report carries no `tx` and instead `year.top` (top 10 expense items), `year.subs` (subscriptions) and `year.bad` (pending fixes), copied as-is from `AnnualRollup`. The template cross-checks detail vs ledger totals (weekly/monthly) or monthly rows vs annual totals (yearly) and shows an error on mismatch: regenerate, never hand-edit numbers.
+- AI analysis (`reasonable`, `breakeven`, `cancel`): each is an array of strings. Item 1 is the verdict, one line (about 12 words max); then at most 3 bullets of about 20 words each, one point per bullet. Do not repeat numbers the report already shows (income, expense, balance, category totals) beyond the one or two that support the verdict. Tone comes from `rules`, but keep tone and emoji to the verdict line, at most one emoji per question. `rules` governs tone; length and format follow this section unless the custom rules in `rules` explicitly set an analysis format.
 
 ## 8. Ledger Architecture Highlights
 - `Transactions`: `I` (Base Amount), `M` (Month), `N` (Check) are header `ARRAYFORMULA` columns—never overwrite.
 - `N` flags include `Source Duplicate` (the same Source ID appears twice; counts as a pending fix in `Summary!L3`) and `Possible Duplicate` (same date, type, item and amount; item case-insensitive and trimmed). A row flagged only `Possible Duplicate` is not a pending fix (count in `Summary!L4`): two identical charges on one day can both be real (e.g. an auto top-up and a plan upgrade), so never delete one yourself.
 - `O` (`Source ID`, template 2612200156 on): `gmail:<messageId>` for Gmail receipts, the Staging ID for staged imports, blank for rows written directly in chat. Only the schedule and Section 5 write it.
 - Hidden tab `Duplicates`: formula-built lists of duplicate keys (A) and duplicate Source IDs (B) used by column `N`. Never write to or delete it.
+- Hidden tab `AnnualRollup` (template 2612200310 on): `A:C` top 10 expense items (`Item (Category)` | count | amount), `E:G` subscriptions (item | times | amount; same keywords as the report template, change both together), `I:L` pending fixes (date | item | base amount | check, rows whose `N` is not blank). Only in-year expenses with a numeric base amount count. Formula-built for the yearly report; never write to or delete it.
+- All ledger formulas use open-ended ranges (e.g. `N2:N`), so there is no row limit. A template converted from `.xlsx` is cut off at row 1000; the Setup Prompt restores open-ended ranges first.
 - `Summary`: full-column `SUMIFS`, category diff (`J17:J30` = 0), health check (`K1:L6`, `L6 = OK`), monthly budgets (`B32:I33`).
 - `WeeklySummary` (Sun–Sat) and `DailySummary` auto-expand from `Summary!L1`.
 
@@ -81,6 +85,6 @@ Never edit HTML/CSS/JS outside `<!--BK-DATA-START-->` ... `<!--BK-DATA-END-->`. 
 Never modify or delete the source ledger (it is the backup). Copy the new template, copy source `Transactions` as a temporary tab, use `FILTER` + `TRIM` + `PASTE_VALUES` into `A:H`, `J:L` and `O` (blank if the source ledger has no column `O`), reconcile counts/totals/pending fixes, and only archive the old ledger (`old_` -> `phasedOut/`) and update `Environment` after user confirmation.
 
 ## Guardrails
-- Never touch `Recurring` or the hidden `Duplicates` tab, or overwrite `Transactions` columns `I`, `M`, `N`.
+- Never touch `Recurring` or the hidden `Duplicates` and `AnnualRollup` tabs, or overwrite `Transactions` columns `I`, `M`, `N`.
 - Never expose internal Google Keep Note IDs.
 - Trust receipt dates over upload dates; never hardcode email addresses or IDs other than `Environment`.

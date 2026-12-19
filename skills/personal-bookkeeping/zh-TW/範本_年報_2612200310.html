@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="bk-template" content="範本_月報_2612190644">
-<title>記帳月報</title>
+<meta name="bk-template" content="範本_年報_2612200310">
+<title>記帳年報</title>
 <style>:root{--bg:#f4f5f9;--card:#fff;--ink:#1f2330;--mut:#6b7080;--pos:#13804b;--neg:#c62828;--acc:#3f6ee8;--acc2:#f0a12b;--line:#e6e8ef}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.5;font-size:15px}
@@ -27,12 +27,13 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}td.w{color:var(--ne
 .legend{font-size:12px;color:var(--mut)}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 10px;vertical-align:-1px}
 svg text{font-family:inherit}
 .ai p{margin:6px 0}
+.ai .q{padding:10px 0;border-top:1px solid var(--line)}.ai .q:first-child{border-top:0;padding-top:2px}.ai h3{font-size:13px;margin:0 0 4px;color:var(--mut);font-weight:600}.ai .v{margin:0 0 4px;font-weight:700;font-size:16px;line-height:1.45}.ai ul{margin:4px 0 0;padding-left:20px}.ai li{margin:4px 0}
 footer{color:var(--mut);font-size:12px;margin:24px 0 8px}
 @media print{body{background:#fff;font-size:12px}.filters{display:none}main{max-width:none}.card,.box,section{break-inside:avoid}#txt tr{display:table-row!important}}
 </style></head>
 <body><main id="app"></main>
 <!-- 只有 BK-DATA-START 到 BK-DATA-END 之間可以替換，其餘一字不改。格式見 Skill 定義檔第 7 節（bk-report-1）。 -->
-<!--BK-DATA-START--><script id="bk-data" type="application/json">{"schema":"bk-report-1","kind":"month","empty":true}</script><!--BK-DATA-END-->
+<!--BK-DATA-START--><script id="bk-data" type="application/json">{"schema":"bk-report-1","kind":"year","empty":true}</script><!--BK-DATA-END-->
 <script>(function(){
 "use strict";
 var D;try{D=JSON.parse(document.getElementById('bk-data').textContent);}catch(e){D=null;}
@@ -81,10 +82,14 @@ if(kind==='week'){
 }
 /* checks */
 if(D.check&&D.check[3]&&String(D.check[3]).indexOf('正常')<0)warn('warn','帳本檢核：'+D.check[3]+'（待修 '+fmt(nz(D.check[0]))+' 筆，疑似重複 '+fmt(nz(D.check[1]))+' 筆）');
+var YR=kind==='year'&&D.year&&D.year.top?D.year:null;
+function rows3(l){return (l||[]).filter(function(r){return r&&String(r[0]==null?'':r[0]).trim()!=='';}).map(function(r){return {k:String(r[0]),n:nz(r[1]),a:nz(r[2])};});}
 var se=sum(EXP),si=sum(INC);
-if(Math.round(se)!==Math.round(T.exp)||Math.round(si)!==Math.round(T.inc))warn('err','明細加總（收入 '+fmt(si)+'，支出 '+fmt(se)+'）與帳本總計（收入 '+fmt(T.inc)+'，支出 '+fmt(T.exp)+'）不符：這份報表可能漏抄或多抄了明細，請重新產出。');
+if(YR){var ms={inc:0,exp:0},cs2=0;D.year.summary.slice(0,12).forEach(function(r){ms.inc+=nz(r[1]);ms.exp+=nz(r[2]);});D.year.cat.slice(0,12).forEach(function(r){cs2+=nz(r[8]);});
+ if(Math.round(ms.inc)!==Math.round(T.inc)||Math.round(ms.exp)!==Math.round(T.exp)||Math.round(cs2)!==Math.round(nz(D.year.cat[D.year.cat.length-1][8])))warn('err','每月合計與全年合計對不上（收入 '+fmt(ms.inc)+'／'+fmt(T.inc)+'，支出 '+fmt(ms.exp)+'／'+fmt(T.exp)+'，類別合計 '+fmt(cs2)+'／'+fmt(nz(D.year.cat[D.year.cat.length-1][8]))+'）：這份報表可能抄錯了 Summary，請重新產出。');}
+else if(Math.round(se)!==Math.round(T.exp)||Math.round(si)!==Math.round(T.inc))warn('err','明細加總（收入 '+fmt(si)+'，支出 '+fmt(se)+'）與帳本總計（收入 '+fmt(T.inc)+'，支出 '+fmt(T.exp)+'）不符：這份報表可能漏抄或多抄了明細，請重新產出。');
 if(Math.round(T.diff)!==0)warn('warn','有 '+fmt(T.diff)+' 元的支出沒有落在七個類別，通常是類別打錯，請看明細的檢核欄。');
-var bad=TX.filter(function(x){return x.k;});
+var bad=YR?(YR.bad||[]).filter(function(r){return r&&(String(r[1]==null?'':r[1]).trim()!==''||String(r[3]==null?'':r[3]).trim()!=='');}).map(function(r){return {d:dstr(r[0]),i:String(r[1]==null?'':r[1]),raw:r[2],k:String(r[3]==null?'':r[3]).trim()};}):TX.filter(function(x){return x.k;});
 document.title='記帳'+KIND[kind]+' '+T.period;
 /* header */
 var hd=el('header',{},[el('h1',{text:'記帳'+KIND[kind]+'　'+T.period}),el('div',{class:'sub',text:(D.ledger||'')+(D.prev&&D.prev.ledger?' ＋ '+D.prev.ledger:'')+'｜產出 '+(D.generatedAt||'')+'｜'+(D.generatedBy||'')})]);
@@ -143,18 +148,20 @@ if(kind==='month'){
 /* top N */
 var N=kind==='week'?3:kind==='month'?5:10;
 var s8,ol=el('ol',{class:'box'}),top;
-if(kind==='year'){s8=sec('top','全年花最多的 '+N+' 個品項');var gi={},go=[];EXP.forEach(function(x){var k=x.i+'（'+x.c+'）';if(!gi[k]){gi[k]={n:0,a:0};go.push(k);}gi[k].n++;gi[k].a+=x.a;});
+if(YR){s8=sec('top','全年花最多的 '+N+' 個品項');top=rows3(YR.top).slice(0,N);top.forEach(function(x){ol.appendChild(el('li',{text:x.k+'　'+fmt(x.n)+' 筆　'+fmt(x.a)}));});}
+else if(kind==='year'){s8=sec('top','全年花最多的 '+N+' 個品項');var gi={},go=[];EXP.forEach(function(x){var k=x.i+'（'+x.c+'）';if(!gi[k]){gi[k]={n:0,a:0};go.push(k);}gi[k].n++;gi[k].a+=x.a;});
  top=go.sort(function(a,b){return gi[b].a-gi[a].a;}).slice(0,N);top.forEach(function(k){ol.appendChild(el('li',{text:k+'　'+gi[k].n+' 筆　'+fmt(gi[k].a)}));});}
 else{s8=sec('top','最大筆支出前 '+N+' 名');top=EXP.slice().sort(function(a,b){return b.a-a.a||(a.d<b.d?-1:1);}).slice(0,N);
  top.forEach(function(x){ol.appendChild(el('li',{text:x.d.slice(5)+'　'+x.i+'（'+x.c+'）　'+fmt(x.a)}));});}if(!top.length)ol.appendChild(el('li',{text:'沒有支出'}));s8.appendChild(ol);
 /* subscriptions */
 var subs=EXP.filter(isSub);var s9=sec('subs',kind==='year'?'全年訂閱費用':'訂閱費用');var grp={},order=[];
 subs.forEach(function(x){var k=x.i;if(!grp[k]){grp[k]={n:0,a:0};order.push(k);}grp[k].n++;grp[k].a+=x.a;});
+if(YR){grp={};order=[];var subT=0;rows3(YR.subs).forEach(function(x){grp[x.k]={n:x.n,a:x.a};order.push(x.k);subT+=x.a;});}
 var sb=el('div',{class:'box'});order.forEach(function(k){sb.appendChild(el('div',{class:'cat'},[el('span',{style:'flex:1',text:k+(grp[k].n>1?'（'+grp[k].n+' 次）':'')}),el('span',{class:'r',text:fmt(grp[k].a)})]));});
-sb.appendChild(el('div',{class:'cat'},[el('b',{style:'flex:1',text:'小計'}),el('b',{class:'r',text:fmt(sum(subs))})]));s9.appendChild(sb);
+sb.appendChild(el('div',{class:'cat'},[el('b',{style:'flex:1',text:'小計'}),el('b',{class:'r',text:fmt(YR?subT:sum(subs))})]));s9.appendChild(sb);
 /* analysis */
 var A=D.analysis||{};var s10=sec('ai','AI 分析');var ab=el('div',{class:'box ai'});
-[['reasonable','支出合理嗎？'],['breakeven','收支打平了嗎？'],['cancel','有可以取消的訂閱或費用嗎？']].forEach(function(q){ab.appendChild(el('p',{},[el('b',{text:q[1]+' '}),document.createTextNode(A[q[0]]||'（本次未提供）')]));});
+[['reasonable','支出合理嗎？'],['breakeven','收支打平了嗎？'],['cancel','有可以取消的訂閱或費用嗎？']].forEach(function(q){var v=A[q[0]],l=(Array.isArray(v)?v:String(v==null?'':v).split(/\n+/)).map(function(x){return String(x==null?'':x).trim();}).filter(function(x){return x!=='';});var d=el('div',{class:'q'},[el('h3',{text:q[1]})]);if(!l.length)d.appendChild(el('p',{class:'sub',text:'（本次未提供）'}));else{d.appendChild(el('p',{class:(Array.isArray(v)||l.length>1)?'v':'',text:l[0]}));if(l.length>1){var u=el('ul');l.slice(1).forEach(function(x){u.appendChild(el('li',{text:x.replace(/^[-•・*]\s*/,'')}));});d.appendChild(u);}}ab.appendChild(d);});
 s10.appendChild(ab);
 /* detail */
 if(kind!=='year'){

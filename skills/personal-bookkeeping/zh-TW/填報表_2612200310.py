@@ -5,7 +5,7 @@
 用法：
   python3 fill.py --kind week  --period 2026-03-01 --ledger 帳本.xlsx [--prev 前一年帳本.xlsx] --template 範本_週報_X.html --out 週報.html --by 排程 --name 帳本_2026_X [--analysis a.json]
   --kind month --period 2026-03 ； --kind year --period 2026
-analysis.json：{"reasonable":"…","breakeven":"…","cancel":"…"}
+analysis.json：{"reasonable":["一行結論","重點","重點"],"breakeven":[…],"cancel":[…]}（每題第一項是結論，其餘是條列重點；舊的整段文字也可以）
 """
 import argparse, json, re, sys, zipfile, datetime as dt
 import xml.etree.ElementTree as ET
@@ -91,7 +91,7 @@ def main():
     a.add_argument('--prev'); a.add_argument('--prev-name',default=''); a.add_argument('--analysis'); a.add_argument('--at')
     o=a.parse_args()
     load=read_xlsx(o.ledger); S=load('Summary')
-    data={'schema':'bk-report-1','kind':o.kind,'generatedAt':o.at or dt.datetime.utcnow().replace(microsecond=0).__add__(dt.timedelta(hours=8)).strftime('%Y-%m-%d %H:%M'),
+    data={'schema':'bk-report-1','kind':o.kind,'generatedAt':o.at or dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).replace(microsecond=0).strftime('%Y-%m-%d %H:%M'),
           'generatedBy':o.by,'ledger':o.name,'check':[cell(S,r,11) for r in range(2,6)]}
     if o.kind=='week':
         start=dt.date.fromisoformat(o.period); end=start+dt.timedelta(days=6)
@@ -114,10 +114,19 @@ def main():
         data['month']={'row':rng(S,m,m,0,6)[0],'cat':rng(S,16+m,16+m,0,9)[0],'budget':rng(S,31,32,1,8),'trend':rng(S,1,12,0,3),'weeks':weeks}
         data['tx']=tx_rows(T,first.isoformat(),last.isoformat())
     else:
-        T=load('Transactions')
+        # 年報不帶逐筆明細：品項排行、訂閱、待修清單讀隱藏分頁「年報彙整」（帳本公式算好的）。
+        R=load('年報彙整')
+        def block(c0,c1):
+            out=[]
+            for r in range(1,len(R)):
+                row=[cell(R,r,c) for c in range(c0,c1+1)]
+                if all(v=='' for v in row): continue
+                out.append(row)
+            return out
+        bad=block(8,11)
+        for b in bad: b[0]=ds(b[0])
         data['period']={'year':o.period}
-        data['year']={'summary':rng(S,1,13,0,6),'cat':rng(S,17,29,0,9)}
-        data['tx']=tx_rows(T,o.period+'-01-01',o.period+'-12-31')
+        data['year']={'summary':rng(S,1,13,0,6),'cat':rng(S,17,29,0,9),'top':block(0,2)[:10],'subs':block(4,6),'bad':bad}
     data['analysis']=json.load(open(o.analysis,encoding='utf-8')) if o.analysis else {}
     js=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026')
     html=open(o.template,encoding='utf-8').read()
@@ -125,5 +134,5 @@ def main():
     block=START+'<script id="bk-data" type="application/json">'+js+'</script>'
     open(o.out,'w',encoding='utf-8').write(html[:i]+block+html[j:])
     out=html[:i]+block+html[j:]
-    print(json.dumps({'out':o.out,'tx':len(data['tx']),'bytes':len(out.encode('utf-8'))},ensure_ascii=False))
+    print(json.dumps({'out':o.out,'tx':len(data.get('tx',[])),'bytes':len(out.encode('utf-8'))},ensure_ascii=False))
 main()

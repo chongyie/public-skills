@@ -394,7 +394,7 @@ Reports are decoupled into fixed, self-contained HTML templates (`bk-report-1` s
 
 * **Method A (Python Filler - Preferred):** A deterministic Python runner (`fill_report.py`) reads ledger formula summaries, validates structural invariants, extracts data slices, and populates the fixed HTML template placeholder blocks. The Python script only slices data—it performs zero arithmetic aggregations.
 * **Method B (Direct Read - Lightweight):** For environments lacking local Python execution, the AI model directly reads pre-computed summary formula cells from the annual ledger and injects values into the HTML template without modifying markup structure.
-* **Template Self-Check:** The HTML template contains client-side JavaScript that performs an immediate browser-level check: comparing the sum of rendered detail rows against the ledger-provided total cell. A visual warning appears if numbers mismatch.
+* **Template Self-Check:** The HTML template contains client-side JavaScript that performs an immediate browser-level check: comparing the sum of rendered detail rows against the ledger-provided total cell (weekly/monthly), or monthly rows against annual totals (yearly, see 7.3). A visual warning appears if numbers mismatch.
 
 ## **Trade-offs / What Was Given Up**
 
@@ -451,6 +451,60 @@ v2's script-side computation is not adopted. Performance was tested only up to 3
 ## **When to Reconsider**
 
 When real ledger size pushes a single-cell edit in Google Sheets past 30 seconds, or when every scheduling platform can run Python reliably. Always measure on Google Sheets; numbers from other spreadsheet software are only relative.
+
+# **7.3 The Yearly Report Carries No Per-Transaction Rows; It Reads `AnnualRollup` (2026-12-20)**
+
+## **Background**
+
+The yearly report never listed every transaction on screen, only the few pending fixes. Its payload still held every row of the year, just to compute three things: the top 10 items, annual subscriptions, and the detail-vs-ledger cross-check. Method A did not care; Method B (e.g. Gemini without Python) had to read thousands of rows and copy them into JSON, which is slow and error-prone, and one failed cross-check meant copying everything again, so the yearly report might never get produced.
+
+## **Choice**
+
+The ledger gains a hidden `AnnualRollup` tab whose `QUERY`/`FILTER` formulas compute the top 10 expense items, subscription totals and the pending-fix list. The yearly payload holds only `Summary` plus those few dozen rows; the cross-check becomes monthly rows vs annual totals and monthly category totals vs the annual category total. Weekly and monthly reports keep their detail rows, because they list them on screen and a month is only a few hundred rows.
+
+## **Trade-offs / What Was Given Up**
+
+The subscription keywords now live in two places (template JS and the `AnnualRollup` formula) and must change together. The yearly report can no longer cross-check every row: a miscopied `Summary` is caught, a miscopied item ranking is not. The ledger gains a tab, so existing ledgers migrate once.
+
+## **When to Reconsider**
+
+When the yearly report needs a new per-transaction statistic, first try to compute it in `AnnualRollup`; only carry detail rows again if that is impossible and Method B can still copy them.
+
+# **7.4 AI Analysis Fixed to "One Verdict Line Plus Up to Three Bullets" (2026-12-20)**
+
+## **Background**
+
+In a real weekly report each of the three analysis answers was one long paragraph that repeated numbers already shown on the cards, with tone phrases mixed in between; the owner called it nearly unreadable. `rules` sets tone but not length, and a dramatic tone naturally grows longer.
+
+## **Choice**
+
+Each analysis answer becomes an array of strings: a one-line verdict first (about 12 words in English, 25 characters in Chinese), then at most three short bullets; quote only the one or two numbers that support the verdict; keep tone and emoji to the verdict line. The template shows the verdict in bold and the rest as bullets. The format lives in the Skill Definition and Schedule Instructions; `rules` still governs tone only, and custom rules that explicitly set an analysis format win. Old single-paragraph text still renders.
+
+## **Trade-offs / What Was Given Up**
+
+Less room for the playful guilt-trip build-up; word limits are approximate and the AI may overshoot.
+
+## **When to Reconsider**
+
+If a user wants long-form analysis, write it into the custom rules in `rules`; no template change is needed.
+
+# **7.5 Ledger Template Published as `.xlsx`; Setup Converts It and Restores Open-Ended Ranges (2026-12-20)**
+
+## **Background**
+
+Ledger formulas use open-ended ranges with no row limit, but GitHub can only hold an `.xlsx`, and `.xlsx` cannot store open-ended ranges, so the export writes them as ending at row 1000. Uploading that `.xlsx` and converting it to a Google Sheet was tested: the base amount, month and check columns came back wrapped in `ARRAY_CONSTRAIN(..., 1000, 1)`, and the pending-fix count and duplicate lists also stopped at row 1000. With 1,250 fake transactions, annual income counted only the first 999 rows (940,488 instead of 1,264,929) while the check status still said OK, because the missing rate and duplicates after row 1000 were never seen. After restoring open-ended ranges the totals matched an independent computation. A typical user logs about 1,100 to 3,000 rows a year and would hit this in about four months.
+
+## **Choice**
+
+Do not switch the template to a fixed 5,000 or 10,000 rows (see 7.2: a fixed row count silently undercounts later). The Setup Prompt runs a "Template check" when it locates the template: convert an `.xlsx` to a Google Sheet, remove `ARRAY_CONSTRAIN` and turn ranges ending at row 1000 back into open-ended ranges in 10 formula cells, then read them back. The ledger schema check and new-year creation check the same 10 cells and treat a cut-off as outdated or fix it on the spot.
+
+## **Trade-offs / What Was Given Up**
+
+One more setup step; the fix relies on the AI editing formulas literally, so it is limited to two mechanical rules with a mandatory read-back. Publishing a public Google Sheet to copy would keep formulas intact but requires sharing a file publicly from the author's Drive and adds one more thing to keep in sync, so it is not adopted for now.
+
+## **When to Reconsider**
+
+If Google's conversion stops cutting off open-ended ranges, or the project switches to publishing a Google Sheet copy link.
 
 # **8. Thin Schedule Prompt**
 
@@ -520,7 +574,7 @@ Deploying an autonomous bookkeeping architecture on top of conversational LLMs a
 * **Cross-Year Filtering In Staging:** If the staging buffer contains mixed dates from multiple years, the import routine must explicitly partition rows by year before writing to prevent cross-contamination.
 * **Stale Skill Cache:** If a user runs an older skill configuration pointing to an archived staging sheet, writes divert into limbo; the nightly health check must flag orphaned staging activity.
 * **`append` Row-Shift Hazards:** Inserting rows dynamically in formula-heavy sheets can shift relative formula coordinates (`$A1` vs `$A$1`). Ledgers must use explicit whole-column array references (`A:A`) to maintain formula integrity.
-* **`.xlsx` Export Writes Whole Columns as Row 1000:** When a sheet is exported to `.xlsx`, a whole-column reference such as `N2:N` is written as ending at row 1000. That is only the export's notation; the formula in the sheet is still whole-column.
+* **`.xlsx` Export Writes Whole Columns as Row 1000:** When a sheet is exported to `.xlsx`, a whole-column reference such as `N2:N` is written as ending at row 1000. The original sheet is unaffected, but converting that `.xlsx` back to a Google Sheet really does stop at row 1000, and `ARRAYFORMULA` columns get wrapped in `ARRAY_CONSTRAIN(..., 1000, 1)`; installing from `.xlsx` must restore open-ended ranges first (see 7.5).
 * **Use `XMATCH`, Not `MATCH`, for Text Lookup:** `MATCH` treats `*` and `?` as wildcards, so an item containing them can match the wrong row.
 
 # **11.1 Two Rules for Maintainability**
