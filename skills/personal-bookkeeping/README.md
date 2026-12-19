@@ -109,7 +109,7 @@ UC 循序圖中英文共用同一組檔案，放在 [`assets/`](assets/)。
 | [`BookKeeping_System_Design_2612191527.md`](en/BookKeeping_System_Design_2612191527.md) | System design |
 | [`BookKeeping_Skill_Definition_2612191437.md`](en/BookKeeping_Skill_Definition_2612191437.md) | Skill definition; Environment ID remains `{{ENV_SHEET_ID}}` |
 | [`Setup_Prompt_2612191249.md`](en/Setup_Prompt_2612191249.md) | Setup and upgrade prompt |
-| [`Daily_0100_Schedule_Instructions_2612191527.md`](en/Daily_0100_Schedule_Instructions_2612191527.md) | Daily 01:00 schedule instructions |
+| [`Daily_0100_Schedule_Instructions_2612191536.md`](en/Daily_0100_Schedule_Instructions_2612191536.md) | Daily 01:00 schedule instructions |
 | [`rules_2612191249.md`](en/rules_2612191249.md) | Tone and custom rules |
 | [`history_2612190957.md`](en/history_2612190957.md) | Change log |
 | [`LICENSE_2612190005.md`](en/LICENSE_2612190005.md) | MIT License text |
@@ -134,6 +134,10 @@ UC 循序圖中英文共用同一組檔案，放在 [`assets/`](assets/)。
 | [`UC5_Dashboards_2612190100.png`](assets/UC5_Dashboards_2612190100.png) | UC5 儀表板 |
 
 ## 修訂紀錄
+
+### v2612191536 (2026-12-19)
+
+- 英文每日 01:00 排程指令改為 `en/Daily_0100_Schedule_Instructions_2612191536.md`，檔名與版號對齊已修正的 Google Drive 來源文件（`Read Rules` 行已核對完整）。
 
 ### v2612191527 (2026-12-19)
 
