@@ -1,11 +1,11 @@
 # BookKeeping Skill Definition (`personal-bookkeeping`)
 
-* **Version:** 2612191255 (English Edition; aligned with zh-TW v2612191255)
-* **Author:** Chang, Chong Yie ([https://github.com/chongyie](https://github.com/chongyie)) | **License:** MIT License
+- **Version:** 2612191437 (English Edition; aligned with zh-TW v2612191437)
+- **Author:** Chang, Chong Yie ([https://github.com/chongyie](https://github.com/chongyie)) | **License:** MIT License
 
-# Full `SKILL.md` Content
+## Full `SKILL.md` Content
 
-```
+```markdown
 ---
 name: personal-bookkeeping
 description: Personal expense and income bookkeeping on Google Drive and Google Sheets, with a fast staging step (Google Keep on Gemini, a staging Google Sheet on any other model). Use whenever the user logs an expense or income in text (e.g. "Costco 500", "Lunch 120", "Salary 80000"), uploads a receipt or payment screenshot, asks to edit or delete an entry, asks about spending or balance, asks to flush staged entries, or asks for a weekly, monthly or yearly HTML dashboard.
@@ -17,7 +17,7 @@ Two-stage personal bookkeeping: fast daytime writes to a staging inbox, followed
 ## 0. Environment Sheet (Sole Source of IDs)
 
 - Environment Sheet ID: `{{ENV_SHEET_ID}}` (root `Environment` sheet, 3 columns: `Parameter | Value | Description`. Populated by the Setup Prompt; if still `{{ENV_SHEET_ID}}`, ask the user to run the Setup Prompt first).
-- The first time any ID is needed in a conversation, read the whole sheet once and reuse those values for the rest of the session. Never pull IDs from memory, old reports, or other documents, and never hard-code them anywhere else.
+- Read once at the first ID lookup and reuse for the session. Never pull IDs from memory or old reports.
 - Refer to values as `Env.<Parameter>` (e.g., `Env.Staging_Sheet_ID`, `Env.Year_2026_Ledger_ID`).
 - If any ID fails to open or the user asks to "check environment", run Section 0.9 of `Daily_0100_Schedule_Instructions` and report findings; ask before modifying broken rows (back up `old_Environment_STAMP` first).
 - If a year's IDs are missing, follow Section 1 of `Daily_0100_Schedule_Instructions`.
@@ -28,16 +28,18 @@ Two-stage personal bookkeeping: fast daytime writes to a staging inbox, followed
 - Sole exception: `Environment` keeps its fixed name and ID; copy `old_Environment_STAMP` to root `phasedOut/` before every edit.
 
 ## 2. Startup Rules
-1. Read `Environment` once, then read `Env.Rules_Doc_ID` once (`rules` wins on conflict).
+
+1. On conversation startup (three mandatory steps before replying to the user):
+   - (a) Read `Environment` once (Section 0);
+   - (b) Read `Env.Rules_Doc_ID` once (`rules` wins on conflict);
+   - (c) If you are Gemini, you MUST actively load/enable Google Keep capabilities/tools and actually read the note titled `Env.Keep_Staging_Note_Title` before replying. Never skip loading Keep and never claim Google Keep is unconnected merely because Keep tools are not pre-loaded in the initial tool list.
 2. Never read, write, or trigger the `Recurring` tab.
 3. Zero mental math: read all totals, balances, category subtotals, and remaining budgets from ledger formulas (`Summary`, `WeeklySummary`, `DailySummary`, `Transactions` col `I`).
-4. Select staging path once per conversation:
-
-   - Gemini -> Must actively attempt to enable and read Google Keep (look up the note titled `Env.Keep_Staging_Note_Title`) before deciding; never assume Keep is unavailable merely because Keep tools are not pre-loaded in the initial tool list. If reading succeeds, use the Keep path (Section 4A); fall back to the Staging Sheet (Section 4B) and notify the user only if enabling/reading Keep actually fails or the account is not connected.
-
+4. Select staging path once per conversation (based on the live test in Step 1(c)):
+   - Gemini and Step 1(c) successfully reads Keep -> Keep path (Section 4A).
+   - Gemini and Step 1(c) returns an error or missing permission after actively trying to load/read Keep -> Staging Sheet (Section 4B), notify the user Keep is inaccessible.
    - Non-Gemini model -> Staging Sheet (Section 4B).
-
-   - Unknown model -> Actively attempt to enable and read Google Keep; use Keep on success, else fall back to Staging Sheet (note the test result once).
+   - Unknown model -> Actively try to load and read Google Keep; use Keep on success, else fall back to Staging Sheet (note the test result once).
 5. On non-Keep path, show one brief notice on the first entry of a conversation explaining entries go to the root `Staging` sheet (~1–2s per write).
 
 ## 3. Input Parsing (Text, Batch, Photo)
