@@ -1,6 +1,6 @@
 # BookKeeping System Design Document (English Edition)
 
-Version: 2612190957 (aligned with zh-TW v2612190902) | Author: [Chang, Chong Yie](https://github.com/chongyie) | MIT License
+Version: 2612191447 (aligned with zh-TW v2612191447) | Author: [Chang, Chong Yie](https://github.com/chongyie) | MIT License
 
 This document explains **why** the system is designed this way: context, choices, trade-offs, and when to reconsider. For **how** it runs, refer directly to the Skill Definition, Daily 01:00 Schedule Instructions, HTML Report Templates, and `fill_report.py`.
 
@@ -108,6 +108,24 @@ Different LLMs interact with Google Workspace through varying tool implementatio
 ## When to Reconsider
 
 Reconsider if a single conversational provider offers an end-to-end proprietary ledger ecosystem that obsoletes decoupled file storage while preserving local data ownership.
+
+# 2.1 Why Startup Actively Probes Google Keep Instead of Checking the Tool List
+
+## Background
+
+Some AI platforms (including Gemini) load connected tools lazily (on-demand) rather than pre-loading every tool at the start of a new conversation. Combined with the inherent unpredictability of LLM tool-calling behavior, instructions that merely ask the model to "check if Keep tools are available"—or place Keep detection later in the startup sequence—frequently cause the model to inspect its initial tool list, see no Keep tool yet, and falsely conclude Keep is unconnected. This triggers an unnecessary fallback to the Staging Sheet and splits entries across Keep and Sheets.
+
+## Choice
+
+Elevate "actively load/enable Google Keep and run a live read of the staging note (`Env.Keep_Staging_Note_Title`)" into Step 1 of conversation startup (mandatory before replying to the user) and nightly scheduling. Explicitly forbid skipping tool loading or inferring unavailability from the initial tool list; fall back to the Staging Sheet only if actively loading or reading Keep returns an error or missing permission.
+
+## Trade-offs / What Was Given Up
+
+Adds one lightweight Keep read call (~1 second) at the start of each new Gemini bookkeeping session, in exchange for deterministic staging-path routing and preventing entries from scattering across two stores.
+
+## When to Reconsider
+
+Reconsider if AI platforms guarantee that all connected tools are pre-loaded on Turn 1 without requiring explicit on-demand activation.
 
 # 3. Why Stage First and Batch-Import Nightly
 
