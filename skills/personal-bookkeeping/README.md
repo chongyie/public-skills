@@ -46,7 +46,10 @@ BookKeeping 個人記帳。用 AI 加上 Google Workspace（Drive、Sheets、Gma
 把本目錄的 [`SKILL.md`](./SKILL.md) 交給助理讀取並安裝成技能。
 
 - **日常記帳建議**：每次開啟新對話時，建議主動呼叫技能 `@personal-bookkeeping`，再打字（例如「Costco 500」、「午餐 120」）或上傳收據照片。
-- **使用 Google Keep 加速（推薦）**：如果你的環境支援 Google Keep（例如 Gemini），建議在呼叫技能時一併加上 `用 Keep`（範例：`@personal-bookkeeping 用 Keep`），第一輪就會立刻啟用 Keep 暫存，寫入速度比暫存試算表快非常多。
+
+> [!TIP]
+> **⚡ 使用 Google Keep 加速（推薦）**
+> 如果你的環境支援 Google Keep（例如 Gemini），**強烈建議在呼叫技能時一併加上 `用 Keep`（範例：`@personal-bookkeeping 用 Keep`）**，第一輪就會立刻啟用 Keep 暫存，**寫入速度比暫存試算表快非常多**。
 
 第一次安裝請從繁中系統 README [`zh-TW/README_2612191517.md`](./zh-TW/README_2612191517.md) 開始，再把 [`zh-TW/初始化安裝提示詞_2612191249.md`](./zh-TW/初始化安裝提示詞_2612191249.md) 整段貼給助理。英文安裝見 [`en/README_2612191517.md`](./en/README_2612191517.md) 與 [`en/Setup_Prompt_2612191249.md`](./en/Setup_Prompt_2612191249.md)。
 
