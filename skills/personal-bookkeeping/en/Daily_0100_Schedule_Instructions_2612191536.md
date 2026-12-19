@@ -1,6 +1,6 @@
 # Daily 01:00 Schedule Instructions
 
-**Version:** 2612191527 (English Edition; aligned with zh-TW v2612191527) | MIT License — Copyright (c) 2026 Chang, Chong Yie (https://github.com/chongyie)
+**Version:** 2612191536 (English Edition; aligned with zh-TW v2612191527) | MIT License — Copyright (c) 2026 Chang, Chong Yie (https://github.com/chongyie)
 
 **Thin Schedule Prompt (single sentence):** `Read the latest non-old_ document starting with Daily_0100_Schedule_Instructions_ in the Design folder (ID: <Design_Folder_ID>) and execute it.` To change nightly behavior, edit this document—never the schedule itself.
 

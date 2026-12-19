@@ -85,7 +85,7 @@ The UC sequence diagrams are shared by both languages and live in [`assets/`](as
 | [`BookKeeping_System_Design_2612191527.md`](en/BookKeeping_System_Design_2612191527.md) | Why the system is designed this way |
 | [`BookKeeping_Skill_Definition_2612191437.md`](en/BookKeeping_Skill_Definition_2612191437.md) | Setup-time skill definition; Environment ID remains `{{ENV_SHEET_ID}}` |
 | [`Setup_Prompt_2612191249.md`](en/Setup_Prompt_2612191249.md) | Install, upgrade, and verification prompt |
-| [`Daily_0100_Schedule_Instructions_2612191527.md`](en/Daily_0100_Schedule_Instructions_2612191527.md) | Full daily 01:00 procedure |
+| [`Daily_0100_Schedule_Instructions_2612191536.md`](en/Daily_0100_Schedule_Instructions_2612191536.md) | Full daily 01:00 procedure |
 | [`rules_2612191249.md`](en/rules_2612191249.md) | Tone and custom rules |
 | [`history_2612190957.md`](en/history_2612190957.md) | Design change log |
 | [`LICENSE_2612190005.md`](en/LICENSE_2612190005.md) | MIT License text |
@@ -134,6 +134,10 @@ Filenames keep the `_YYMMDDhhmm` stamps because Setup Prompt prefix matching, th
 | [`UC5_Dashboards_2612190100.png`](assets/UC5_Dashboards_2612190100.png) | UC5 dashboards |
 
 ## Changelog
+
+### v2612191536 (2026-12-19)
+
+- English daily 01:00 schedule instructions are now `en/Daily_0100_Schedule_Instructions_2612191536.md`, aligning the filename and version with the fixed Google Drive source document (`Read Rules` line verified intact).
 
 ### v2612191527 (2026-12-19)
 
