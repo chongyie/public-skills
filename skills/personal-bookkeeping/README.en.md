@@ -14,7 +14,7 @@ The Traditional Chinese overview is [README.md](README.md). The Traditional Chin
 
 ![Purpose and Google Workspace](en/OG_01_Purpose_and_Google_Workspace_2612190957.jpg)
 
-![How to log expenses](en/OG_02_How_to_Log_Expenses_2612190957.jpg)
+![How to log expenses](en/OG_02_How_to_Log_Expenses_2612191502.jpg)
 
 ![Daily 01:00 schedule](en/OG_03_Daily_0100_Schedule_2612190957.jpg)
 
@@ -23,7 +23,7 @@ The Traditional Chinese overview is [README.md](README.md). The Traditional Chin
 Traditional Chinese overview cards:
 
 - [OG_01 系統目的與 Workspace 角色](zh-TW/OG_01_系統目的與Workspace角色_2612190955.jpg)
-- [OG_02 白天怎麼記帳](zh-TW/OG_02_白天怎麼記帳_2612190955.jpg)
+- [OG_02 每天怎麼記帳](zh-TW/OG_02_每天怎麼記帳_2612191505.jpg)
 - [OG_03 凌晨 01:00 自動排程](zh-TW/OG_03_凌晨0100自動排程_2612190955.jpg)
 - [OG_04 使用者會獲得什麼](zh-TW/OG_04_使用者會獲得什麼_2612190955.jpg)
 
@@ -45,7 +45,7 @@ Traditional Chinese overview cards:
 
 Give the assistant [`SKILL.en.md`](SKILL.en.md) in this directory. After setup, type an entry such as "Costco 500" or "Lunch 120", or upload a receipt photo, and the assistant follows that skill.
 
-For a first install, start with the English system README [`en/README_2612190957.md`](en/README_2612190957.md), then paste [`en/Setup_Prompt_2612191249.md`](en/Setup_Prompt_2612191249.md) to the assistant. The Traditional Chinese install path is [`zh-TW/README_2612190902.md`](zh-TW/README_2612190902.md) and [`zh-TW/初始化安裝提示詞_2612191249.md`](zh-TW/初始化安裝提示詞_2612191249.md).
+For a first install, start with the English system README [`en/README_2612191502.md`](en/README_2612191502.md), then paste [`en/Setup_Prompt_2612191249.md`](en/Setup_Prompt_2612191249.md) to the assistant. The Traditional Chinese install path is [`zh-TW/README_2612191502.md`](zh-TW/README_2612191502.md) and [`zh-TW/初始化安裝提示詞_2612191249.md`](zh-TW/初始化安裝提示詞_2612191249.md).
 
 ## Use cases
 
@@ -75,8 +75,8 @@ The UC sequence diagrams are shared by both languages and live in [`assets/`](as
 
 | File | What it is |
 | --- | --- |
-| [`README_2612190957.md`](en/README_2612190957.md) | System README: install, layout, and file roles |
-| [`BookKeeping_System_Design_2612191447.md`](en/BookKeeping_System_Design_2612191447.md) | Why the system is designed this way |
+| [`README_2612191502.md`](en/README_2612191502.md) | System README: install, layout, and file roles |
+| [`BookKeeping_System_Design_2612191502.md`](en/BookKeeping_System_Design_2612191502.md) | Why the system is designed this way |
 | [`BookKeeping_Skill_Definition_2612191437.md`](en/BookKeeping_Skill_Definition_2612191437.md) | Setup-time skill definition; Environment ID remains `{{ENV_SHEET_ID}}` |
 | [`Setup_Prompt_2612191249.md`](en/Setup_Prompt_2612191249.md) | Install, upgrade, and verification prompt |
 | [`Daily_0100_Schedule_Instructions_2612191255.md`](en/Daily_0100_Schedule_Instructions_2612191255.md) | Full daily 01:00 procedure |
@@ -89,7 +89,7 @@ The UC sequence diagrams are shared by both languages and live in [`assets/`](as
 | [`template_monthly_report_2612190957.html`](en/template_monthly_report_2612190957.html) | Monthly HTML template |
 | [`template_yearly_report_2612190957.html`](en/template_yearly_report_2612190957.html) | Yearly HTML template |
 | [`OG_01_Purpose_and_Google_Workspace_2612190957.jpg`](en/OG_01_Purpose_and_Google_Workspace_2612190957.jpg) | Overview card 1 |
-| [`OG_02_How_to_Log_Expenses_2612190957.jpg`](en/OG_02_How_to_Log_Expenses_2612190957.jpg) | Overview card 2 |
+| [`OG_02_How_to_Log_Expenses_2612191502.jpg`](en/OG_02_How_to_Log_Expenses_2612191502.jpg) | Overview card 2 |
 | [`OG_03_Daily_0100_Schedule_2612190957.jpg`](en/OG_03_Daily_0100_Schedule_2612190957.jpg) | Overview card 3 |
 | [`OG_04_What_You_Get_2612190957.jpg`](en/OG_04_What_You_Get_2612190957.jpg) | Overview card 4 |
 
@@ -99,8 +99,8 @@ Filenames keep the `_YYMMDDhhmm` stamps because Setup Prompt prefix matching, th
 
 | File | What it is |
 | --- | --- |
-| [`README_2612190902.md`](zh-TW/README_2612190902.md) | System README |
-| [`BookKeeping 系統設計文件_2612191447.md`](<zh-TW/BookKeeping 系統設計文件_2612191447.md>) | System design |
+| [`README_2612191502.md`](zh-TW/README_2612191502.md) | System README |
+| [`BookKeeping 系統設計文件_2612191502.md`](<zh-TW/BookKeeping 系統設計文件_2612191502.md>) | System design |
 | [`BookKeeping Skill 定義檔_2612191437.md`](<zh-TW/BookKeeping Skill 定義檔_2612191437.md>) | Skill definition; Environment ID remains `{{環境檔ID}}` |
 | [`初始化安裝提示詞_2612191249.md`](zh-TW/初始化安裝提示詞_2612191249.md) | Setup prompt |
 | [`每日0100排程指令_2612191255.md`](zh-TW/每日0100排程指令_2612191255.md) | Daily schedule instructions |
@@ -113,7 +113,7 @@ Filenames keep the `_YYMMDDhhmm` stamps because Setup Prompt prefix matching, th
 | [`範本_月報_2612190644.html`](zh-TW/範本_月報_2612190644.html) | Monthly HTML template |
 | [`範本_年報_2612190644.html`](zh-TW/範本_年報_2612190644.html) | Yearly HTML template |
 | [`OG_01_系統目的與Workspace角色_2612190955.jpg`](zh-TW/OG_01_系統目的與Workspace角色_2612190955.jpg) | Overview card 1 |
-| [`OG_02_白天怎麼記帳_2612190955.jpg`](zh-TW/OG_02_白天怎麼記帳_2612190955.jpg) | Overview card 2 |
+| [`OG_02_每天怎麼記帳_2612191505.jpg`](zh-TW/OG_02_每天怎麼記帳_2612191505.jpg) | Overview card 2 |
 | [`OG_03_凌晨0100自動排程_2612190955.jpg`](zh-TW/OG_03_凌晨0100自動排程_2612190955.jpg) | Overview card 3 |
 | [`OG_04_使用者會獲得什麼_2612190955.jpg`](zh-TW/OG_04_使用者會獲得什麼_2612190955.jpg) | Overview card 4 |
 
@@ -128,6 +128,10 @@ Filenames keep the `_YYMMDDhhmm` stamps because Setup Prompt prefix matching, th
 | [`UC5_Dashboards_2612190100.png`](assets/UC5_Dashboards_2612190100.png) | UC5 dashboards |
 
 ## Changelog
+
+### v2612191502 (2026-12-19)
+
+- System READMEs are now `README_2612191502.md` in both languages, and they add the Gemini App tip to start a new chat with `@personal-bookkeeping use keep` so Keep activates immediately. System design documents are `BookKeeping 系統設計文件_2612191502.md` and `BookKeeping_System_Design_2612191502.md`; Section 2.1 records the same tip. Bilingual OG_02 overview cards are now `OG_02_每天怎麼記帳_2612191505.jpg` and `OG_02_How_to_Log_Expenses_2612191502.jpg`, and the Traditional Chinese card title is now 「每天怎麼記帳？」. The Environment sheet ID stays `{{環境檔ID}}` / `{{ENV_SHEET_ID}}`.
 
 ### v2612191447 (2026-12-19)
 
