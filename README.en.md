@@ -20,6 +20,17 @@ What lives here is what actually gets used day to day: which job goes to which A
 | [`skills/english-to-chinese-and-english-dictionary/`](skills/english-to-chinese-and-english-dictionary/README.en.md) | Turn English words, phrases, idioms, sentences, or paragraphs into Traditional Chinese, with an English definition. A word or phrase gets a deep dive (Mode A: KK phonetics, a Cambridge- or Oxford-style definition, roots, and collocations). A sentence or paragraph gets a fluent translation, a grammatical breakdown, and the key vocabulary (Mode B). | [閱讀](skills/english-to-chinese-and-english-dictionary/README.md) · [SKILL.md](skills/english-to-chinese-and-english-dictionary/SKILL.md) | [Read](skills/english-to-chinese-and-english-dictionary/README.en.md) · [SKILL.en.md](skills/english-to-chinese-and-english-dictionary/SKILL.en.md) |
 | [`skills/personal-bookkeeping/`](skills/personal-bookkeeping/README.en.md) | BookKeeping personal finance. Daytime text or receipt entries go to a staging inbox; a daily 01:00 run writes them into a Google Sheets annual ledger and produces fixed-template weekly, monthly, and yearly reports. The data stays in the user's own Google account. | [閱讀](skills/personal-bookkeeping/README.md) · [SKILL.md](skills/personal-bookkeeping/SKILL.md) | [Read](skills/personal-bookkeeping/README.en.md) · [SKILL.en.md](skills/personal-bookkeeping/SKILL.en.md) |
 
+## Install with Claude Code
+
+This repository is also a Claude Code plugin marketplace (`.claude-plugin/marketplace.json`). Each skill is its own plugin, so you can install only what you need. In Claude Code, type:
+
+```
+/plugin marketplace add chongyie/public-skills
+/plugin install personal-bookkeeping@chongyie-skills
+```
+
+Swap the name in the second line for any other skill in the table. A plugin installs the Traditional Chinese `SKILL.md`; for English, use the `SKILL.en.md` in each folder directly. For the bookkeeping skill, also run its Setup Prompt once, as its README describes, to create the ledger and the Environment sheet in Google Drive.
+
 ## Repository layout
 
 - `guides/` holds practical playbooks and experience sharing. Each piece is a way of working you can follow, including the tradeoffs.

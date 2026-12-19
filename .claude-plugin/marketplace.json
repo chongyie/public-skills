@@ -1,0 +1,137 @@
+{
+  "name": "chongyie-skills",
+  "owner": {
+    "name": "Chang, Chong Yie",
+    "url": "https://github.com/chongyie"
+  },
+  "metadata": {
+    "description": "Chang, Chong Yie 的公開 skill 專區，可自由取用。Free AI skills by Chang, Chong Yie."
+  },
+  "plugins": [
+    {
+      "name": "biz-card-scanner",
+      "source": "./skills/biz-card-scanner",
+      "description": "掃描名片照片，配對正反面，把中英文資料寫進 Google Contacts。Scan business cards into Google Contacts.",
+      "author": {
+        "name": "Chang, Chong Yie",
+        "url": "https://github.com/chongyie"
+      },
+      "homepage": "https://github.com/chongyie/public-skills/tree/main/skills/biz-card-scanner",
+      "license": "MIT",
+      "category": "productivity",
+      "keywords": [
+        "名片",
+        "contacts",
+        "ocr"
+      ],
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "calendar-assistant",
+      "source": "./skills/calendar-assistant",
+      "description": "從截圖、海報、信件或邀約文字解析活動，寫進 Google Calendar 並驗證。Turn screenshots or invites into Google Calendar events.",
+      "author": {
+        "name": "Chang, Chong Yie",
+        "url": "https://github.com/chongyie"
+      },
+      "homepage": "https://github.com/chongyie/public-skills/tree/main/skills/calendar-assistant",
+      "license": "MIT",
+      "category": "productivity",
+      "keywords": [
+        "行事曆",
+        "calendar"
+      ],
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "chinese-to-english-translator",
+      "source": "./skills/chinese-to-english-translator",
+      "description": "把中文單字、片語、句子或段落翻成自然道地的英文。Natural Chinese-to-English translation.",
+      "author": {
+        "name": "Chang, Chong Yie",
+        "url": "https://github.com/chongyie"
+      },
+      "homepage": "https://github.com/chongyie/public-skills/tree/main/skills/chinese-to-english-translator",
+      "license": "MIT",
+      "category": "language",
+      "keywords": [
+        "翻譯",
+        "translation",
+        "english"
+      ],
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "english-improvement-consultant",
+      "source": "./skills/english-improvement-consultant",
+      "description": "修正英文文法與用字，提供日常、商務、精簡三種改寫。Fix and rewrite English in three styles.",
+      "author": {
+        "name": "Chang, Chong Yie",
+        "url": "https://github.com/chongyie"
+      },
+      "homepage": "https://github.com/chongyie/public-skills/tree/main/skills/english-improvement-consultant",
+      "license": "MIT",
+      "category": "language",
+      "keywords": [
+        "英文",
+        "writing",
+        "english"
+      ],
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "english-to-chinese-and-english-dictionary",
+      "source": "./skills/english-to-chinese-and-english-dictionary",
+      "description": "英翻繁中並附英英釋義，單字做深度解析。English to Traditional Chinese dictionary with English definitions.",
+      "author": {
+        "name": "Chang, Chong Yie",
+        "url": "https://github.com/chongyie"
+      },
+      "homepage": "https://github.com/chongyie/public-skills/tree/main/skills/english-to-chinese-and-english-dictionary",
+      "license": "MIT",
+      "category": "language",
+      "keywords": [
+        "字典",
+        "dictionary",
+        "english"
+      ],
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "personal-bookkeeping",
+      "source": "./skills/personal-bookkeeping",
+      "description": "個人記帳：白天寫進暫存區，每日 01:00 批次寫入 Google Sheets 年度帳本，產出週報、月報、年報。Personal bookkeeping on Google Drive and Sheets.",
+      "author": {
+        "name": "Chang, Chong Yie",
+        "url": "https://github.com/chongyie"
+      },
+      "homepage": "https://github.com/chongyie/public-skills/tree/main/skills/personal-bookkeeping",
+      "license": "MIT",
+      "category": "productivity",
+      "keywords": [
+        "記帳",
+        "bookkeeping",
+        "google-sheets"
+      ],
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    }
+  ]
+}

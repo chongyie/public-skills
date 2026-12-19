@@ -1,6 +1,6 @@
 # BookKeeping Skill Definition (`personal-bookkeeping`)
 
-- **Version:** 2612191437 (English Edition; aligned with zh-TW v2612191437)
+- **Version:** 2612192349 (English Edition; aligned with zh-TW v2612192349)
 - **Author:** Chang, Chong Yie ([https://github.com/chongyie](https://github.com/chongyie)) | **License:** MIT License
 
 ## Full `SKILL.md` Content
@@ -17,6 +17,7 @@ Two-stage personal bookkeeping: fast daytime writes to a staging inbox, followed
 ## 0. Environment Sheet (Sole Source of IDs)
 
 - Environment Sheet ID: `{{ENV_SHEET_ID}}` (root `Environment` sheet, 3 columns: `Parameter | Value | Description`. Populated by the Setup Prompt; if still `{{ENV_SHEET_ID}}`, ask the user to run the Setup Prompt first).
+- Plugin note (only used when installed as a Claude Code plugin): if the Environment Sheet ID above is still `{{ENV_SHEET_ID}}`, first search Google Drive for a spreadsheet named exactly `Environment` (not starting with `old_`) under the bookkeeping root. If exactly one is found, use its ID and say in the first reply that it was found by search. If none or more than one is found, ask the user to run the newest Setup Prompt in Design first.
 - Read once at the first ID lookup and reuse for the session. Never pull IDs from memory or old reports.
 - Refer to values as `Env.<Parameter>` (e.g., `Env.Staging_Sheet_ID`, `Env.Year_2026_Ledger_ID`).
 - If any ID fails to open or the user asks to "check environment", run Section 0.9 of `Daily_0100_Schedule_Instructions` and report findings; ask before modifying broken rows (back up `old_Environment_STAMP` first).

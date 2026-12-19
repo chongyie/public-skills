@@ -20,6 +20,17 @@
 | [`skills/english-to-chinese-and-english-dictionary/`](skills/english-to-chinese-and-english-dictionary/README.md) | 將英文單字、片語、慣用語、句子或段落翻譯成繁體中文，並附英英釋義。單字或片語做深度解析（模式 A，含 KK 音標、劍橋／牛津風格定義、字根與搭配詞）；句子或段落提供流暢譯文、文法結構拆解與核心詞彙（模式 B）。 | [閱讀](skills/english-to-chinese-and-english-dictionary/README.md) · [SKILL.md](skills/english-to-chinese-and-english-dictionary/SKILL.md) | [Read](skills/english-to-chinese-and-english-dictionary/README.en.md) · [SKILL.en.md](skills/english-to-chinese-and-english-dictionary/SKILL.en.md) |
 | [`skills/personal-bookkeeping/`](skills/personal-bookkeeping/README.md) | BookKeeping 個人記帳。白天把文字或收據寫進暫存區，每日 01:00 批次寫入 Google Sheets 年度帳本，並產出固定範本的週報、月報、年報。資料留在使用者自己的 Google 帳號。 | [閱讀](skills/personal-bookkeeping/README.md) · [SKILL.md](skills/personal-bookkeeping/SKILL.md) | [Read](skills/personal-bookkeeping/README.en.md) · [SKILL.en.md](skills/personal-bookkeeping/SKILL.en.md) |
 
+## 用 Claude Code 安裝
+
+這個倉庫也是 Claude Code 的外掛清單（`.claude-plugin/marketplace.json`），每個 skill 是一個外掛，可以只裝需要的。在 Claude Code 輸入：
+
+```
+/plugin marketplace add chongyie/public-skills
+/plugin install personal-bookkeeping@chongyie-skills
+```
+
+第二行換成目錄表裡的其他 skill 名稱就能裝別的。外掛裝的是繁中版 `SKILL.md`；要英文版請直接用各資料夾的 `SKILL.en.md`。記帳 skill 裝好後，還要先照它的 README 跑一次安裝提示詞，建好 Google Drive 裡的帳本與環境檔。
+
 ## 倉庫結構
 
 - `guides/`：實戰手冊與經驗分享。每一篇都是可以照著做的做法與取捨。

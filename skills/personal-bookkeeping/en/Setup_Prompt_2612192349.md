@@ -1,6 +1,6 @@
 # BookKeeping Personal Finance System — Initial Setup & Upgrade Prompt (MIT License)
 
-Version: 2612191249 (English Edition; aligned with zh-TW v2612190902) | MIT License — Copyright (c) 2026 Chang, Chong Yie (https://github.com/chongyie)
+Version: 2612192349 (English Edition; aligned with zh-TW v2612190902) | MIT License — Copyright (c) 2026 Chang, Chong Yie (https://github.com/chongyie)
 
 Prerequisites: A Google account with your AI connected to Google Drive, Docs, and Sheets (plus Google Keep if using Gemini). Your root folder must contain the project's Design/ folder (rules, template_annual_ledger, template_weekly_report.html, template_monthly_report.html, template_yearly_report.html, fill_report.py, Daily_0100_Schedule_Instructions, BookKeeping_Skill_Definition, and this Setup Prompt).
 

@@ -51,7 +51,7 @@ BookKeeping 個人記帳。用 AI 加上 Google Workspace（Drive、Sheets、Gma
 > **⚡ 使用 Google Keep 加速（推薦）**
 > 如果你的環境支援 Google Keep（例如 Gemini），**強烈建議在呼叫技能時一併加上 `用 Keep`（範例：`@personal-bookkeeping 用 Keep`）**，第一輪就會立刻啟用 Keep 暫存，**寫入速度比暫存試算表快非常多**。
 
-第一次安裝請從繁中系統 README [`zh-TW/README_2612191517.md`](./zh-TW/README_2612191517.md) 開始，再把 [`zh-TW/初始化安裝提示詞_2612191249.md`](./zh-TW/初始化安裝提示詞_2612191249.md) 整段貼給助理。英文安裝見 [`en/README_2612191517.md`](./en/README_2612191517.md) 與 [`en/Setup_Prompt_2612191249.md`](./en/Setup_Prompt_2612191249.md)。
+第一次安裝請從繁中系統 README [`zh-TW/README_2612191517.md`](./zh-TW/README_2612191517.md) 開始，再把 [`zh-TW/初始化安裝提示詞_2612191249.md`](./zh-TW/初始化安裝提示詞_2612191249.md) 整段貼給助理。英文安裝見 [`en/README_2612191517.md`](./en/README_2612191517.md) 與 [`en/Setup_Prompt_2612192349.md`](./en/Setup_Prompt_2612192349.md)。
 
 ## 使用案例
 
@@ -83,7 +83,7 @@ UC 循序圖中英文共用同一組檔案，放在 [`assets/`](assets/)。
 | --- | --- |
 | [`README_2612191517.md`](zh-TW/README_2612191517.md) | 系統 README：安裝、目錄與檔案職責 |
 | [`BookKeeping 系統設計文件_2612191527.md`](<zh-TW/BookKeeping 系統設計文件_2612191527.md>) | 為什麼這樣設計、讀取鏈 |
-| [`BookKeeping Skill 定義檔_2612191437.md`](<zh-TW/BookKeeping Skill 定義檔_2612191437.md>) | 安裝用 Skill 定義檔，環境檔 ID 仍為 `{{環境檔ID}}` |
+| [`BookKeeping Skill 定義檔_2612192349.md`](<zh-TW/BookKeeping Skill 定義檔_2612192349.md>) | 安裝用 Skill 定義檔，環境檔 ID 仍為 `{{環境檔ID}}` |
 | [`初始化安裝提示詞_2612191249.md`](zh-TW/初始化安裝提示詞_2612191249.md) | 安裝、升級、驗證提示詞 |
 | [`每日0100排程指令_2612191527.md`](zh-TW/每日0100排程指令_2612191527.md) | 每日 01:00 排程完整程序 |
 | [`rules_2612191249.md`](zh-TW/rules_2612191249.md) | 語氣與客製規則 |
@@ -107,8 +107,8 @@ UC 循序圖中英文共用同一組檔案，放在 [`assets/`](assets/)。
 | --- | --- |
 | [`README_2612191517.md`](en/README_2612191517.md) | System README |
 | [`BookKeeping_System_Design_2612191527.md`](en/BookKeeping_System_Design_2612191527.md) | System design |
-| [`BookKeeping_Skill_Definition_2612191437.md`](en/BookKeeping_Skill_Definition_2612191437.md) | Skill definition; Environment ID remains `{{ENV_SHEET_ID}}` |
-| [`Setup_Prompt_2612191249.md`](en/Setup_Prompt_2612191249.md) | Setup and upgrade prompt |
+| [`BookKeeping_Skill_Definition_2612192349.md`](en/BookKeeping_Skill_Definition_2612192349.md) | Skill definition; Environment ID remains `{{ENV_SHEET_ID}}` |
+| [`Setup_Prompt_2612192349.md`](en/Setup_Prompt_2612192349.md) | Setup and upgrade prompt |
 | [`Daily_0100_Schedule_Instructions_2612191536.md`](en/Daily_0100_Schedule_Instructions_2612191536.md) | Daily 01:00 schedule instructions |
 | [`rules_2612191249.md`](en/rules_2612191249.md) | Tone and custom rules |
 | [`history_2612190957.md`](en/history_2612190957.md) | Change log |
@@ -134,6 +134,10 @@ UC 循序圖中英文共用同一組檔案，放在 [`assets/`](assets/)。
 | [`UC5_Dashboards_2612190100.png`](assets/UC5_Dashboards_2612190100.png) | UC5 儀表板 |
 
 ## 修訂紀錄
+
+### v2612192349 (2026-12-19)
+
+- 技能入口 `SKILL.md`、`SKILL.en.md` 與兩份 Skill 定義檔第 0 節加「外掛版補充」：以 Claude Code 外掛安裝時，環境檔 ID 還是大括號，先在 Google Drive 搜尋記帳根目錄的「環境」試算表。Skill 定義檔改為 `BookKeeping Skill 定義檔_2612192349.md` 與 `BookKeeping_Skill_Definition_2612192349.md`，英文安裝提示詞改為 `Setup_Prompt_2612192349.md`，與 Google Drive 來源文件同版。
 
 ### v2612191727 (2026-12-19)
 
@@ -161,7 +165,7 @@ UC 循序圖中英文共用同一組檔案，放在 [`assets/`](assets/)。
 
 ### v2612191437 (2026-12-19)
 
-- 啟動規則改為回覆前必做三件事：讀環境檔、讀規則文件，以及 Gemini 必須主動載入 Google Keep 並實際讀取 `環境.Keep暫存記事標題`。暫存路徑改依這次 Keep 實測結果決定。定義檔改為 `BookKeeping Skill 定義檔_2612191437.md` 與 `BookKeeping_Skill_Definition_2612191437.md`。環境檔 ID 仍為 `{{環境檔ID}}`／`{{ENV_SHEET_ID}}`。
+- 啟動規則改為回覆前必做三件事：讀環境檔、讀規則文件，以及 Gemini 必須主動載入 Google Keep 並實際讀取 `環境.Keep暫存記事標題`。暫存路徑改依這次 Keep 實測結果決定。定義檔改為 `BookKeeping Skill 定義檔_2612192349.md` 與 `BookKeeping_Skill_Definition_2612192349.md`。環境檔 ID 仍為 `{{環境檔ID}}`／`{{ENV_SHEET_ID}}`。
 
 ### v1.0 (2026-12-19)
 
