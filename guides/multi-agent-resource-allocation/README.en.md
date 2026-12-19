@@ -33,7 +33,7 @@ The other AIs (Gemini, Claude, Kimi, Muse, and others) already come with their o
 *The primary assistant sits at the top and handles overall coordination and dispatch. Under it: Gemini (search and organizing), Claude (deep thinking and long documents), Kimi (sharing the load and discussion), and Muse (web operations). The line at the bottom reads: each does its own job, and they cover for one another.*
 
 - **Primary assistant, Grok Bot (PM):** Day-to-day conversation, understanding what I want, breaking tasks down, coordinating everyone, plus light work and the final wrap-up. Note: if ordinary Grok can finish the same job, I do it myself in Grok by hand, and I do not use Grok Bot. Both can get the work done, but the Bot burns far more of the usage quota. Grok Bot is an excellent assistant, but it is not the best at every specialty. Let it do the dispatching and the assistant work. I also try to keep only one primary assistant, so my attention does not scatter.
-- **Gemini (search and bulk organizing):** Looking things up online, sorting and summarizing large piles of documents and mail, deep research, and writing small automation tools. Once a tool is written, the primary assistant only has to try whether it works. It does not need to review the code line by line. This is what Gemini is best at. When I need to find information, or handle something that uses a GOOGLE service, GEMINI costs much less. I reach Gemini through Antigravity (a command-line connection tool) running on the Bot's cloud.
+- **Gemini (search and bulk organizing):** Looking things up online, sorting and summarizing large piles of documents and mail, deep research, and writing small automation tools. Once a tool is written, the primary assistant only has to try whether it works. It does not need to review the code line by line. This is what Gemini is best at. When I need to find information, or handle something that uses a GOOGLE service, GEMINI costs much less. I reach Gemini through Antigravity (a command-line connection tool) running on the Bot's cloud. Besides looking things up online, work that invites repeated trial and error, such as filling in PDF forms, laying out fonts, and cutting out and compositing signatures, now goes to Gemini as well, written up as the "PDF and image compositing goes to agy" skill. The GitHub CLI (gh) is also authorized directly to Gemini (agy), so creating branches, pushing code, and opening PRs all go through Gemini, without spending the primary assistant's quota.
 - **Claude (deep thinking and long documents):** Deep reasoning, a last check on key conclusions, polishing prose, and reading or rewriting longer documents (for example, more than about 5,000 characters, or over 10 pages). Take the same job of condensing a document. Grok Bot can read it over and over and still not finish it. Claude finishes it in one pass, and it costs less. I reach Claude through the Claude CLI (a command-line connection tool) running on the Bot's cloud.
 - **Kimi (sharing the load and multi-party discussion):** Quota is plentiful. Good for sharing text-processing work, and it joins cross-discussion among several AIs. It has trouble with Google Drive and cannot edit files there. Watch out for that.
 - **Muse (operating web pages for me):** Anything that means actually opening a browser and operating a page. That takes the most time and the most quota. I assign the work by email, and it emails back on its own when the job is done. Its tokens are the cheapest, but I do not trust META, so I have not granted it any GOOGLE permissions at all.
@@ -57,7 +57,7 @@ The full result from another AI is always saved as a file. Never send back the c
 
 ### ③ At 85% of quota, reroute automatically
 
-Before a heavy task, the primary assistant checks its own weekly quota. Once usage is at 85% or above, bulk reading, analysis, and organizing go to Gemini. It keeps only planning and light work for itself. That alone is not enough. The moment the Bot has to open a web page, it burns quota hard. I once asked it only to find sightseeing information for Christmas Eve on Ishigaki Island, and the Bot used 20% of the quota. From then on I send every research job to Gemini.
+Before a heavy task, the primary assistant checks its own weekly quota. Once usage is at 85% or above, bulk reading, analysis, and organizing go to Gemini. It keeps only planning and light work for itself. That alone is not enough. The moment the Bot has to open a web page, it burns quota hard. I once asked it only to find sightseeing information for Christmas Eve on Ishigaki Island, and the Bot used 20% of the quota. From then on I send every research job to Gemini. Later, this "check the quota before heavy work" rule became a skill that triggers on its own: before any heavy job that takes more than two steps, reads many files, organizes or analyzes, writes scripts, or needs repeated fine-tuning, the weekly quota is checked once, so it is not skipped because the assistant forgot.
 
 ### ④ Check on a schedule: look less often, and let a program compare
 
@@ -73,6 +73,24 @@ When I am driving or busy, I can turn on "batch-log mode." Things I say out loud
 
 If several AIs talk at length in a group, each one spends quota all over again. So the conversation is finished first in a dedicated discussion program (the Bot wrote this program itself). The group is only for the final confirmation. And each AI returns only the result, not the reasoning in between. Using a program instead of an LLM cuts consumption by a lot.
 
+## 4. Practical design considerations: why design it this way?
+
+### Why make "check usage first" a skill that triggers on its own?
+
+Once an LLM is absorbed in solving a problem, or a conversation runs long, it easily forgets background rules like "check the quota first," and it can quietly burn into purchased extra quota. Making it a skill that triggers before heavy work starts is what actually holds this line.
+
+### Why split it into 5 single-purpose skills instead of one big rule?
+
+Packing every rule into one bundle not only costs tokens each time it loads, it also blurs when each rule should apply. Splitting them into 5 small skills, "check quota before heavy work," "web research goes to agy," "PDF and image compositing goes to agy," "large documents go to Claude," and "batch-log mode," lets each do its own job and trigger precisely only when needed. That is the most economical.
+
+### Separate the writing from the heavy execution
+
+Public-facing guides are always written by the primary assistant (Grok Bot) itself, so they stay concise, easy to read, and free of filler. Heavy work such as drawing flowcharts, writing code, and uploading to Git goes to Gemini (agy), which keeps both quality and cost in check.
+
+![Decision flow before heavy work: check the quota first, then dispatch](images/diagram3_decision_flow.png)
+
+*When a task arrives, first decide whether it is heavy work. Light conversation and simple lookups are handled directly by the primary assistant, Grok Bot. Heavy work triggers "check the weekly quota before heavy work." If weekly usage is at 85% or above, all heavy work goes to Gemini (agy). Below 85%, work is dispatched by type: Gemini (agy) handles web research, PDF and image compositing, coding, and Git uploads; the Claude CLI handles editing and deep review of long documents (>5,000 characters); Muse (assigned by email) handles actually operating web pages in a browser; the primary assistant, Grok Bot, handles communication and coordination, writing concise guides, and the final check.*
+
 ## Closing
 
 Bot-style AI agents are genuinely powerful, but if you are not careful and go past what the subscription includes, the bill can jump in an instant. Ten-plus US dollars for a single question is normal.
@@ -83,4 +101,5 @@ I am sharing my experience here. It may not be right, but I hope it helps.
 
 ## Changelog
 
+- **v1.1 (2026-12-20):** Updated the recent dispatch changes. "Check quota before heavy work" became a skill that triggers on its own; added the "PDF and image compositing goes to agy" skill; authorized the GitHub CLI (gh) to Gemini (agy). Added "4. Practical design considerations: why design it this way?" and Diagram 3, "Decision flow before heavy work." The existing text and Diagrams 1 and 2 are unchanged.
 - **v1.0 (2026-12-18):** First public release. Covers the core idea, how the AI roles are split, the six token-saving habits, and the two diagrams (the division of work, and the six habits). Later revisions will be added above this entry.
