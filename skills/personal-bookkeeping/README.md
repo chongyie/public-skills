@@ -1,0 +1,134 @@
+**繁體中文** | [English](README.en.md)
+
+[← 返回首頁](../../README.md)
+
+# personal-bookkeeping
+
+BookKeeping 個人記帳。用 AI 加上 Google Workspace（Drive、Sheets、Gmail；Gemini 另可用 Keep）記帳與產報表，資料留在使用者自己的 Google 帳號。
+
+技能本身不綁定任何個人帳號或試算表 ID。發行版只保留佔位符 `{{環境檔ID}}`，安裝提示詞會在使用者的 Drive 建立「環境」試算表後再填入。
+
+英文說明見 [README.en.md](README.en.md)，英文流程見 [`SKILL.en.md`](SKILL.en.md)。英文 OG 總覽卡在 [`en/`](en/) 目錄。
+
+## 總覽卡
+
+![系統目的與 Workspace 角色](zh-TW/OG_01_系統目的與Workspace角色_2612190955.jpg)
+
+![白天怎麼記帳](zh-TW/OG_02_白天怎麼記帳_2612190955.jpg)
+
+![凌晨 01:00 自動排程](zh-TW/OG_03_凌晨0100自動排程_2612190955.jpg)
+
+![使用者會獲得什麼](zh-TW/OG_04_使用者會獲得什麼_2612190955.jpg)
+
+英文總覽卡：
+
+- [OG_01 Purpose and Google Workspace](en/OG_01_Purpose_and_Google_Workspace_2612190957.jpg)
+- [OG_02 How to Log Expenses](en/OG_02_How_to_Log_Expenses_2612190957.jpg)
+- [OG_03 Daily 01:00 Schedule](en/OG_03_Daily_0100_Schedule_2612190957.jpg)
+- [OG_04 What You Get](en/OG_04_What_You_Get_2612190957.jpg)
+
+## 這個技能做什麼
+
+- **兩段式記帳**：白天把文字或收據快速寫進暫存區；每天 01:00 排程批次寫進年度帳本，並對 Gmail、產報表。
+- **零心算**：加總、結餘、分類小計與預算剩餘都從帳本公式讀出，不自己算。
+- **環境檔**：所有檔案 ID 只寫在記帳根目錄的「環境」試算表。打不開或類型不對就停下來回報。
+- **固定範本報表**：週報、月報、年報只替換 HTML 範本裡的資料區。明細加總對不上帳本時，報表會顯示錯誤。
+- **不覆蓋舊檔**：產出檔名加 `_YYMMDDhhmm`，舊版改名 `old_` 後移進同一層的 `phasedOut/`。
+
+## 事前準備
+
+- Google 帳號，且助理已連上 Google Drive、Docs、Sheets、Gmail。
+- 使用 Gemini 時可另開 Google Keep；其他模型改寫記帳根目錄的暫存試算表。
+- 把本目錄的 `zh-TW/`（或 `en/`）檔案放進 Google Drive 的 `BookKeeping/Design/`，再依安裝提示詞完成環境檔、Skill 與每日排程。
+
+## 怎麼用
+
+把本目錄的 [`SKILL.md`](SKILL.md) 交給助理讀取。安裝完成後，直接打字（例如「Costco 500」、「午餐 120」）或上傳收據照片，助理就會照這份技能記帳。
+
+第一次安裝請從繁中系統 README [`zh-TW/README_2612190902.md`](zh-TW/README_2612190902.md) 開始，再把 [`zh-TW/初始化安裝提示詞_2612191249.md`](zh-TW/初始化安裝提示詞_2612191249.md) 整段貼給助理。英文安裝見 [`en/README_2612190957.md`](en/README_2612190957.md) 與 [`en/Setup_Prompt_2612191249.md`](en/Setup_Prompt_2612191249.md)。
+
+## 使用案例
+
+![UC1 初始安裝](assets/UC1_Initial_Setup_2612190100.png)
+
+![UC2 文字記帳](assets/UC2_Text_Entry_2612190100.png)
+
+![UC3 照片記帳](assets/UC3_Photo_Entry_2612190100.png)
+
+![UC4 夜間排程](assets/UC4_Nightly_Run_2612190100.png)
+
+![UC5 儀表板](assets/UC5_Dashboards_2612190100.png)
+
+UC 循序圖中英文共用同一組檔案，放在 [`assets/`](assets/)。
+
+## 檔案索引
+
+### 技能入口
+
+| 檔案 | 說明 |
+| --- | --- |
+| [`SKILL.md`](SKILL.md) | 繁體中文技能本體 |
+| [`SKILL.en.md`](SKILL.en.md) | English skill |
+| [`LICENSE`](LICENSE) | MIT License，作者 Chang, Chong Yie（https://github.com/chongyie） |
+
+### 繁體中文（`zh-TW/`）
+
+| 檔案 | 說明 |
+| --- | --- |
+| [`README_2612190902.md`](zh-TW/README_2612190902.md) | 系統 README：安裝、目錄與檔案職責 |
+| [`BookKeeping 系統設計文件_2612190902.md`](<zh-TW/BookKeeping 系統設計文件_2612190902.md>) | 為什麼這樣設計、讀取鏈 |
+| [`BookKeeping Skill 定義檔_2612191255.md`](<zh-TW/BookKeeping Skill 定義檔_2612191255.md>) | 安裝用 Skill 定義檔，環境檔 ID 仍為 `{{環境檔ID}}` |
+| [`初始化安裝提示詞_2612191249.md`](zh-TW/初始化安裝提示詞_2612191249.md) | 安裝、升級、驗證提示詞 |
+| [`每日0100排程指令_2612191255.md`](zh-TW/每日0100排程指令_2612191255.md) | 每日 01:00 排程完整程序 |
+| [`rules_2612191249.md`](zh-TW/rules_2612191249.md) | 語氣與客製規則 |
+| [`history_2612190045.md`](zh-TW/history_2612190045.md) | 設計變更紀錄 |
+| [`LICENSE_2612190005.md`](zh-TW/LICENSE_2612190005.md) | MIT 授權全文 |
+| [`填報表_2612190704.py`](zh-TW/填報表_2612190704.py) | 把帳本數字填進報表範本 |
+| [`範本_年度帳本_2612190045.xlsx`](zh-TW/範本_年度帳本_2612190045.xlsx) | 年度帳本範本 |
+| [`範本_週報_2612190644.html`](zh-TW/範本_週報_2612190644.html) | 週報 HTML 範本 |
+| [`範本_月報_2612190644.html`](zh-TW/範本_月報_2612190644.html) | 月報 HTML 範本 |
+| [`範本_年報_2612190644.html`](zh-TW/範本_年報_2612190644.html) | 年報 HTML 範本 |
+| [`OG_01_系統目的與Workspace角色_2612190955.jpg`](zh-TW/OG_01_系統目的與Workspace角色_2612190955.jpg) | 總覽卡 1 |
+| [`OG_02_白天怎麼記帳_2612190955.jpg`](zh-TW/OG_02_白天怎麼記帳_2612190955.jpg) | 總覽卡 2 |
+| [`OG_03_凌晨0100自動排程_2612190955.jpg`](zh-TW/OG_03_凌晨0100自動排程_2612190955.jpg) | 總覽卡 3 |
+| [`OG_04_使用者會獲得什麼_2612190955.jpg`](zh-TW/OG_04_使用者會獲得什麼_2612190955.jpg) | 總覽卡 4 |
+
+檔名保留 `_YYMMDDhhmm` 版號，因為安裝提示詞、排程的前綴比對，以及 HTML 的 `bk-template` meta 都靠這些檔名。
+
+### English (`en/`)
+
+| File | What it is |
+| --- | --- |
+| [`README_2612190957.md`](en/README_2612190957.md) | System README |
+| [`BookKeeping_System_Design_2612190957.md`](en/BookKeeping_System_Design_2612190957.md) | System design |
+| [`BookKeeping_Skill_Definition_2612191255.md`](en/BookKeeping_Skill_Definition_2612191255.md) | Skill definition; Environment ID remains `{{ENV_SHEET_ID}}` |
+| [`Setup_Prompt_2612191249.md`](en/Setup_Prompt_2612191249.md) | Setup and upgrade prompt |
+| [`Daily_0100_Schedule_Instructions_2612191255.md`](en/Daily_0100_Schedule_Instructions_2612191255.md) | Daily 01:00 schedule instructions |
+| [`rules_2612191249.md`](en/rules_2612191249.md) | Tone and custom rules |
+| [`history_2612190957.md`](en/history_2612190957.md) | Change log |
+| [`LICENSE_2612190005.md`](en/LICENSE_2612190005.md) | MIT License text |
+| [`fill_report_2612190957.py`](en/fill_report_2612190957.py) | Report filler script |
+| [`template_annual_ledger_2612190957.xlsx`](en/template_annual_ledger_2612190957.xlsx) | Annual ledger template |
+| [`template_weekly_report_2612190957.html`](en/template_weekly_report_2612190957.html) | Weekly report template |
+| [`template_monthly_report_2612190957.html`](en/template_monthly_report_2612190957.html) | Monthly report template |
+| [`template_yearly_report_2612190957.html`](en/template_yearly_report_2612190957.html) | Yearly report template |
+| [`OG_01_Purpose_and_Google_Workspace_2612190957.jpg`](en/OG_01_Purpose_and_Google_Workspace_2612190957.jpg) | Overview card 1 |
+| [`OG_02_How_to_Log_Expenses_2612190957.jpg`](en/OG_02_How_to_Log_Expenses_2612190957.jpg) | Overview card 2 |
+| [`OG_03_Daily_0100_Schedule_2612190957.jpg`](en/OG_03_Daily_0100_Schedule_2612190957.jpg) | Overview card 3 |
+| [`OG_04_What_You_Get_2612190957.jpg`](en/OG_04_What_You_Get_2612190957.jpg) | Overview card 4 |
+
+### 共用圖檔（`assets/`）
+
+| 檔案 | 說明 |
+| --- | --- |
+| [`UC1_Initial_Setup_2612190100.png`](assets/UC1_Initial_Setup_2612190100.png) | UC1 初始安裝 |
+| [`UC2_Text_Entry_2612190100.png`](assets/UC2_Text_Entry_2612190100.png) | UC2 文字記帳 |
+| [`UC3_Photo_Entry_2612190100.png`](assets/UC3_Photo_Entry_2612190100.png) | UC3 照片記帳 |
+| [`UC4_Nightly_Run_2612190100.png`](assets/UC4_Nightly_Run_2612190100.png) | UC4 夜間排程 |
+| [`UC5_Dashboards_2612190100.png`](assets/UC5_Dashboards_2612190100.png) | UC5 儀表板 |
+
+## 修訂紀錄
+
+### v1.0 (2026-12-19)
+
+- 初版。公開 BookKeeping 雙語技能包：繁中與英文的 Skill、系統文件、安裝提示詞、每日排程指令、rules、帳本與 HTML 報表範本、填報表腳本、OG 總覽卡，以及共用的 UC1–UC5 循序圖。環境檔 ID 維持 `{{環境檔ID}}`／`{{ENV_SHEET_ID}}`，不綁定任何個人帳號。
