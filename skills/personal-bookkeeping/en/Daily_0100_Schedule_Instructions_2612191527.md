@@ -1,6 +1,6 @@
 # Daily 01:00 Schedule Instructions
 
-**Version:** 2612191255 (English Edition; aligned with zh-TW v2612191255) | MIT License — Copyright (c) 2026 Chang, Chong Yie (https://github.com/chongyie)
+**Version:** 2612191527 (English Edition; aligned with zh-TW v2612191527) | MIT License — Copyright (c) 2026 Chang, Chong Yie (https://github.com/chongyie)
 
 **Thin Schedule Prompt (single sentence):** `Read the latest non-old_ document starting with Daily_0100_Schedule_Instructions_ in the Design folder (ID: <Design_Folder_ID>) and execute it.` To change nightly behavior, edit this document—never the schedule itself.
 
@@ -9,10 +9,10 @@
 * **Read Environment Sheet Once**: Access Environment Sheet ID: `{{ENV_SHEET_ID}}` (root `Environment` sheet, tab `Environment`, columns `Parameter | Value | Description`; populated by Setup Prompt—if still `{{ENV_SHEET_ID}}`, stop and report setup incomplete). Use `Env.<Parameter>` throughout this execution run.
 * **Read Rules**: Read `Env.Rules_Doc_ID`. Follow tone and custom operational directives; `rules` strictly overrides this document in cases of conflict.
 * **Time Context**: Use `Env.Timezone` (`Asia/Taipei`). `Today` = run date; `Yesterday` = `Today - 1 day`; `STAMP` = `YYMMDDhhmm` generated at execution start.
-* **Staging Path Selection**:
-  * Gemini -> Actively attempt to enable and read the Google Keep note titled `Env.Keep_Staging_Note_Title` before deciding; never assume Keep is unavailable merely because Keep tools are not pre-loaded.
-  * Fallback (if enabling/reading Keep fails or non-Gemini model) -> `Env.Staging_Sheet_ID` tab `Staging`.
-  * Maintain as a single unified cross-year staging store.
+* **Dual-Source Staging Check (Both Keep & Staging Sheet)**: Because LLM tool calling can be inconsistent across sessions (e.g., some chats write to Keep while another chat falls back to the Staging Sheet, or the user switches between Gemini and another model on the same day), the nightly schedule does NOT pick only one store. Every run MUST check BOTH staging stores:
+  * Google Keep staging note titled `Env.Keep_Staging_Note_Title` (on Gemini, actively enable and attempt to read Keep—never assume it is unavailable from the initial tool list).
+  * Staging Sheet (`Env.Staging_Sheet_ID`, tab `Staging!A2:K`).
+  * Both stores are single cross-year buffers. If either or both contain pending entries, merge and process all qualifying entries in the same nightly run. If running on a non-Gemini model or if Keep access fails, process the Staging Sheet and note in the report that Keep could not be accessed.
 * **Year Mapping**: Resolve runtime references via `Env.Year_YYYY_Ledger_ID`, `Year_YYYY_Folder_ID`, `Year_YYYY_Receipts_Folder_ID`, and `Year_YYYY_Reports_Folder_ID`.
 * **Zero Mental Math**: Never calculate balances or aggregates manually. Always extract pre-computed totals directly from ledger formula cells (`Summary`, `WeeklySummary`, `DailySummary`).
 * **Protected Ranges (Do Not Touch)**:
@@ -48,16 +48,20 @@
 
 # 2. Import Staged Entries
 
-* Read all pending staged entries from the designated staging store (Keep lines or `Staging!A2:K`).
+* **Read All Staged Entries from Both Sources**: Simultaneously read content lines from the Google Keep staging note AND rows from `Staging!A2:K` in the Staging Sheet. Track each entry's source (Keep or Staging Sheet) and merge them into one combined pending list. If both stores have entries, report the per-source counts (e.g., Keep: N, Staging Sheet: M).
 * **Partition Entries**:
   * **Import Set**: Entries dated before `Today`, possessing a valid amount, and not dated in the future.
-  * **Retained Set**: Entries dated `Today` (including transactions between `00:00` and `01:00`), missing an amount, or bearing future dates. (Log missing-amount and future-dated entries in the report for manual user review).
-* Group the Import Set by each row's respective transaction date year. Append entries in batches once per target year to the `Transactions` sheet:
+  * **Retained Set**: Entries dated `Today` (including transactions between `00:00` and `01:00`), missing an amount, or bearing future dates. Keep retained entries in their respective original staging store, and log missing-amount or future-dated entries in the report for user review.
+* Group the merged Import Set (across both Keep and Staging Sheet) by each row's transaction date year. Append entries in batches once per target year to the `Transactions` sheet:
   * Populate columns `A:H` and `J:L` only.
   * Leave column `I` empty.
   * Never write to formula columns `M` and `N`.
-  * Format Transaction IDs sequentially as `STAMP-NN`.
-* **State Synchronization**: Only after confirming that all annual appends have succeeded without error, re-read the staging store to preserve any incoming rows added mid-execution, purge the processed rows, and rewrite the Retained Set. If any write operation fails, do not clear the staging store and report the failure immediately.
+  * Format Transaction IDs sequentially as `STAMP-NN` across years and sources.
+* **State Synchronization (Clear Each Source Independently)**: Only after confirming that all annual ledger appends have succeeded without error, clear each staging store that contributed imported rows:
+  * **Keep**: Re-read before clearing, remove imported lines, and preserve the header, Keep retained rows, and any new rows added mid-run (separate multiple entries with blank lines so Keep does not merge lines).
+  * **Staging Sheet**: Re-read `Staging!A2:K` before clearing to preserve any rows added mid-execution alongside Staging Sheet retained rows, clear `A2:K`, and write back the retained rows.
+  * If any annual ledger write fails, do NOT clear either staging store and report the failure immediately.
+* If one staging store is inaccessible or missing (e.g., non-Gemini without Keep), continue processing the other store and note it in the report; if neither store can be accessed, report it and continue to Step 3.
 
 # 3. Gmail Previous-Day Scan
 

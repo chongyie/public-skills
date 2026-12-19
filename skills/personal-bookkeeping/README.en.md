@@ -82,10 +82,10 @@ The UC sequence diagrams are shared by both languages and live in [`assets/`](as
 | File | What it is |
 | --- | --- |
 | [`README_2612191517.md`](en/README_2612191517.md) | System README: install, layout, and file roles |
-| [`BookKeeping_System_Design_2612191502.md`](en/BookKeeping_System_Design_2612191502.md) | Why the system is designed this way |
+| [`BookKeeping_System_Design_2612191527.md`](en/BookKeeping_System_Design_2612191527.md) | Why the system is designed this way |
 | [`BookKeeping_Skill_Definition_2612191437.md`](en/BookKeeping_Skill_Definition_2612191437.md) | Setup-time skill definition; Environment ID remains `{{ENV_SHEET_ID}}` |
 | [`Setup_Prompt_2612191249.md`](en/Setup_Prompt_2612191249.md) | Install, upgrade, and verification prompt |
-| [`Daily_0100_Schedule_Instructions_2612191255.md`](en/Daily_0100_Schedule_Instructions_2612191255.md) | Full daily 01:00 procedure |
+| [`Daily_0100_Schedule_Instructions_2612191527.md`](en/Daily_0100_Schedule_Instructions_2612191527.md) | Full daily 01:00 procedure |
 | [`rules_2612191249.md`](en/rules_2612191249.md) | Tone and custom rules |
 | [`history_2612190957.md`](en/history_2612190957.md) | Design change log |
 | [`LICENSE_2612190005.md`](en/LICENSE_2612190005.md) | MIT License text |
@@ -106,10 +106,10 @@ Filenames keep the `_YYMMDDhhmm` stamps because Setup Prompt prefix matching, th
 | File | What it is |
 | --- | --- |
 | [`README_2612191517.md`](zh-TW/README_2612191517.md) | System README |
-| [`BookKeeping 系統設計文件_2612191502.md`](<zh-TW/BookKeeping 系統設計文件_2612191502.md>) | System design |
+| [`BookKeeping 系統設計文件_2612191527.md`](<zh-TW/BookKeeping 系統設計文件_2612191527.md>) | System design |
 | [`BookKeeping Skill 定義檔_2612191437.md`](<zh-TW/BookKeeping Skill 定義檔_2612191437.md>) | Skill definition; Environment ID remains `{{環境檔ID}}` |
 | [`初始化安裝提示詞_2612191249.md`](zh-TW/初始化安裝提示詞_2612191249.md) | Setup prompt |
-| [`每日0100排程指令_2612191255.md`](zh-TW/每日0100排程指令_2612191255.md) | Daily schedule instructions |
+| [`每日0100排程指令_2612191527.md`](zh-TW/每日0100排程指令_2612191527.md) | Daily schedule instructions |
 | [`rules_2612191249.md`](zh-TW/rules_2612191249.md) | Tone and custom rules |
 | [`history_2612190045.md`](zh-TW/history_2612190045.md) | Change log |
 | [`LICENSE_2612190005.md`](zh-TW/LICENSE_2612190005.md) | MIT License text |
@@ -134,6 +134,10 @@ Filenames keep the `_YYMMDDhhmm` stamps because Setup Prompt prefix matching, th
 | [`UC5_Dashboards_2612190100.png`](assets/UC5_Dashboards_2612190100.png) | UC5 dashboards |
 
 ## Changelog
+
+### v2612191527 (2026-12-19)
+
+- Nightly 01:00 schedule instructions are now `每日0100排程指令_2612191527.md` and `Daily_0100_Schedule_Instructions_2612191527.md`. Every run now checks BOTH Google Keep and the Staging Sheet, merging pending rows from each source and clearing each staging source after ledger writes succeed. System design documents are now `BookKeeping 系統設計文件_2612191527.md` and `BookKeeping_System_Design_2612191527.md`; both add Section 2.2 explaining this dual-staging check design. The Environment sheet ID stays `{{環境檔ID}}` / `{{ENV_SHEET_ID}}`.
 
 ### v2612191517 (2026-12-19)
 
