@@ -1,6 +1,6 @@
 # BookKeeping System Design Document (English Edition)
 
-Version: 2612191447 (aligned with zh-TW v2612191447) | Author: [Chang, Chong Yie](https://github.com/chongyie) | MIT License
+Version: 2612191502 (aligned with zh-TW v2612191502) | Author: [Chang, Chong Yie](https://github.com/chongyie) | MIT License
 
 This document explains **why** the system is designed this way: context, choices, trade-offs, and when to reconsider. For **how** it runs, refer directly to the Skill Definition, Daily 01:00 Schedule Instructions, HTML Report Templates, and `fill_report.py`.
 
@@ -113,11 +113,11 @@ Reconsider if a single conversational provider offers an end-to-end proprietary 
 
 ## Background
 
-Some AI platforms (including Gemini) load connected tools lazily (on-demand) rather than pre-loading every tool at the start of a new conversation. Combined with the inherent unpredictability of LLM tool-calling behavior, instructions that merely ask the model to "check if Keep tools are available"—or place Keep detection later in the startup sequence—frequently cause the model to inspect its initial tool list, see no Keep tool yet, and falsely conclude Keep is unconnected. This triggers an unnecessary fallback to the Staging Sheet and splits entries across Keep and Sheets.
+Some AI platforms (including Gemini) load connected tools lazily (on-demand) rather than pre-loading every tool at the start of a new conversation. Combined with the inherent unpredictability of LLM tool-calling behavior, instructions that merely ask the model to "check if Keep tools are available"—or place Keep detection later in the startup sequence—frequently cause the model to inspect its initial tool list, see no Keep tool yet, and falsely conclude Keep is unconnected. This triggers an unnecessary fallback to the Staging Sheet and splits entries across Keep and Sheets. Field testing on the Gemini mobile app (2026-12-19) further confirmed that sending only `@personal-bookkeeping` on Turn 1 may not trigger platform-level Keep tool mounting, whereas including the keyword `keep` (e.g., `@personal-bookkeeping use keep`) immediately activates Keep on Turn 1—delivering noticeably faster writes than the Staging Sheet.
 
 ## Choice
 
-Elevate "actively load/enable Google Keep and run a live read of the staging note (`Env.Keep_Staging_Note_Title`)" into Step 1 of conversation startup (mandatory before replying to the user) and nightly scheduling. Explicitly forbid skipping tool loading or inferring unavailability from the initial tool list; fall back to the Staging Sheet only if actively loading or reading Keep returns an error or missing permission.
+Elevate "actively load/enable Google Keep and run a live read of the staging note (`Env.Keep_Staging_Note_Title`)" into Step 1 of conversation startup (mandatory before replying to the user) and nightly scheduling. Explicitly forbid skipping tool loading or inferring unavailability from the initial tool list; fall back to the Staging Sheet only if actively loading or reading Keep returns an error or missing permission. In addition, document in the README and user-facing quick-start graphics that Gemini users should start a new chat with `@personal-bookkeeping use keep` to guarantee Turn-1 Keep activation and faster logging.
 
 ## Trade-offs / What Was Given Up
 

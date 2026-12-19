@@ -14,7 +14,7 @@ BookKeeping 個人記帳。用 AI 加上 Google Workspace（Drive、Sheets、Gma
 
 ![系統目的與 Workspace 角色](zh-TW/OG_01_系統目的與Workspace角色_2612190955.jpg)
 
-![白天怎麼記帳](zh-TW/OG_02_白天怎麼記帳_2612190955.jpg)
+![每天怎麼記帳](zh-TW/OG_02_每天怎麼記帳_2612191505.jpg)
 
 ![凌晨 01:00 自動排程](zh-TW/OG_03_凌晨0100自動排程_2612190955.jpg)
 
@@ -23,7 +23,7 @@ BookKeeping 個人記帳。用 AI 加上 Google Workspace（Drive、Sheets、Gma
 英文總覽卡：
 
 - [OG_01 Purpose and Google Workspace](en/OG_01_Purpose_and_Google_Workspace_2612190957.jpg)
-- [OG_02 How to Log Expenses](en/OG_02_How_to_Log_Expenses_2612190957.jpg)
+- [OG_02 How to Log Expenses](en/OG_02_How_to_Log_Expenses_2612191502.jpg)
 - [OG_03 Daily 01:00 Schedule](en/OG_03_Daily_0100_Schedule_2612190957.jpg)
 - [OG_04 What You Get](en/OG_04_What_You_Get_2612190957.jpg)
 
@@ -45,7 +45,7 @@ BookKeeping 個人記帳。用 AI 加上 Google Workspace（Drive、Sheets、Gma
 
 把本目錄的 [`SKILL.md`](SKILL.md) 交給助理讀取。安裝完成後，直接打字（例如「Costco 500」、「午餐 120」）或上傳收據照片，助理就會照這份技能記帳。
 
-第一次安裝請從繁中系統 README [`zh-TW/README_2612190902.md`](zh-TW/README_2612190902.md) 開始，再把 [`zh-TW/初始化安裝提示詞_2612191249.md`](zh-TW/初始化安裝提示詞_2612191249.md) 整段貼給助理。英文安裝見 [`en/README_2612190957.md`](en/README_2612190957.md) 與 [`en/Setup_Prompt_2612191249.md`](en/Setup_Prompt_2612191249.md)。
+第一次安裝請從繁中系統 README [`zh-TW/README_2612191502.md`](zh-TW/README_2612191502.md) 開始，再把 [`zh-TW/初始化安裝提示詞_2612191249.md`](zh-TW/初始化安裝提示詞_2612191249.md) 整段貼給助理。英文安裝見 [`en/README_2612191502.md`](en/README_2612191502.md) 與 [`en/Setup_Prompt_2612191249.md`](en/Setup_Prompt_2612191249.md)。
 
 ## 使用案例
 
@@ -75,8 +75,8 @@ UC 循序圖中英文共用同一組檔案，放在 [`assets/`](assets/)。
 
 | 檔案 | 說明 |
 | --- | --- |
-| [`README_2612190902.md`](zh-TW/README_2612190902.md) | 系統 README：安裝、目錄與檔案職責 |
-| [`BookKeeping 系統設計文件_2612191447.md`](<zh-TW/BookKeeping 系統設計文件_2612191447.md>) | 為什麼這樣設計、讀取鏈 |
+| [`README_2612191502.md`](zh-TW/README_2612191502.md) | 系統 README：安裝、目錄與檔案職責 |
+| [`BookKeeping 系統設計文件_2612191502.md`](<zh-TW/BookKeeping 系統設計文件_2612191502.md>) | 為什麼這樣設計、讀取鏈 |
 | [`BookKeeping Skill 定義檔_2612191437.md`](<zh-TW/BookKeeping Skill 定義檔_2612191437.md>) | 安裝用 Skill 定義檔，環境檔 ID 仍為 `{{環境檔ID}}` |
 | [`初始化安裝提示詞_2612191249.md`](zh-TW/初始化安裝提示詞_2612191249.md) | 安裝、升級、驗證提示詞 |
 | [`每日0100排程指令_2612191255.md`](zh-TW/每日0100排程指令_2612191255.md) | 每日 01:00 排程完整程序 |
@@ -89,7 +89,7 @@ UC 循序圖中英文共用同一組檔案，放在 [`assets/`](assets/)。
 | [`範本_月報_2612190644.html`](zh-TW/範本_月報_2612190644.html) | 月報 HTML 範本 |
 | [`範本_年報_2612190644.html`](zh-TW/範本_年報_2612190644.html) | 年報 HTML 範本 |
 | [`OG_01_系統目的與Workspace角色_2612190955.jpg`](zh-TW/OG_01_系統目的與Workspace角色_2612190955.jpg) | 總覽卡 1 |
-| [`OG_02_白天怎麼記帳_2612190955.jpg`](zh-TW/OG_02_白天怎麼記帳_2612190955.jpg) | 總覽卡 2 |
+| [`OG_02_每天怎麼記帳_2612191505.jpg`](zh-TW/OG_02_每天怎麼記帳_2612191505.jpg) | 總覽卡 2 |
 | [`OG_03_凌晨0100自動排程_2612190955.jpg`](zh-TW/OG_03_凌晨0100自動排程_2612190955.jpg) | 總覽卡 3 |
 | [`OG_04_使用者會獲得什麼_2612190955.jpg`](zh-TW/OG_04_使用者會獲得什麼_2612190955.jpg) | 總覽卡 4 |
 
@@ -99,8 +99,8 @@ UC 循序圖中英文共用同一組檔案，放在 [`assets/`](assets/)。
 
 | File | What it is |
 | --- | --- |
-| [`README_2612190957.md`](en/README_2612190957.md) | System README |
-| [`BookKeeping_System_Design_2612191447.md`](en/BookKeeping_System_Design_2612191447.md) | System design |
+| [`README_2612191502.md`](en/README_2612191502.md) | System README |
+| [`BookKeeping_System_Design_2612191502.md`](en/BookKeeping_System_Design_2612191502.md) | System design |
 | [`BookKeeping_Skill_Definition_2612191437.md`](en/BookKeeping_Skill_Definition_2612191437.md) | Skill definition; Environment ID remains `{{ENV_SHEET_ID}}` |
 | [`Setup_Prompt_2612191249.md`](en/Setup_Prompt_2612191249.md) | Setup and upgrade prompt |
 | [`Daily_0100_Schedule_Instructions_2612191255.md`](en/Daily_0100_Schedule_Instructions_2612191255.md) | Daily 01:00 schedule instructions |
@@ -113,7 +113,7 @@ UC 循序圖中英文共用同一組檔案，放在 [`assets/`](assets/)。
 | [`template_monthly_report_2612190957.html`](en/template_monthly_report_2612190957.html) | Monthly report template |
 | [`template_yearly_report_2612190957.html`](en/template_yearly_report_2612190957.html) | Yearly report template |
 | [`OG_01_Purpose_and_Google_Workspace_2612190957.jpg`](en/OG_01_Purpose_and_Google_Workspace_2612190957.jpg) | Overview card 1 |
-| [`OG_02_How_to_Log_Expenses_2612190957.jpg`](en/OG_02_How_to_Log_Expenses_2612190957.jpg) | Overview card 2 |
+| [`OG_02_How_to_Log_Expenses_2612191502.jpg`](en/OG_02_How_to_Log_Expenses_2612191502.jpg) | Overview card 2 |
 | [`OG_03_Daily_0100_Schedule_2612190957.jpg`](en/OG_03_Daily_0100_Schedule_2612190957.jpg) | Overview card 3 |
 | [`OG_04_What_You_Get_2612190957.jpg`](en/OG_04_What_You_Get_2612190957.jpg) | Overview card 4 |
 
@@ -128,6 +128,10 @@ UC 循序圖中英文共用同一組檔案，放在 [`assets/`](assets/)。
 | [`UC5_Dashboards_2612190100.png`](assets/UC5_Dashboards_2612190100.png) | UC5 儀表板 |
 
 ## 修訂紀錄
+
+### v2612191502 (2026-12-19)
+
+- 系統 README 改為 `README_2612191502.md`（繁中與英文），並補上 Gemini App 小技巧：開新對話時輸入 `@personal-bookkeeping 用 keep`，可立即喚醒 Keep。系統設計文件改為 `BookKeeping 系統設計文件_2612191502.md` 與 `BookKeeping_System_Design_2612191502.md`，第 2.1 節同步記錄這項提示。雙語 OG_02 總覽卡改為 `OG_02_每天怎麼記帳_2612191505.jpg` 與 `OG_02_How_to_Log_Expenses_2612191502.jpg`，繁中圖卡標題改為「每天怎麼記帳？」。環境檔 ID 仍為 `{{環境檔ID}}`／`{{ENV_SHEET_ID}}`。
 
 ### v2612191447 (2026-12-19)
 
