@@ -43,9 +43,12 @@ Traditional Chinese overview cards:
 
 ## How to use
 
-Give the assistant [`SKILL.en.md`](SKILL.en.md) in this directory. After setup, type an entry such as "Costco 500" or "Lunch 120", or upload a receipt photo, and the assistant follows that skill.
+Hand [`SKILL.en.md`](./SKILL.en.md) to your assistant to read and install as a skill.
 
-For a first install, start with the English system README [`en/README_2612191502.md`](en/README_2612191502.md), then paste [`en/Setup_Prompt_2612191249.md`](en/Setup_Prompt_2612191249.md) to the assistant. The Traditional Chinese install path is [`zh-TW/README_2612191502.md`](zh-TW/README_2612191502.md) and [`zh-TW/初始化安裝提示詞_2612191249.md`](zh-TW/初始化安裝提示詞_2612191249.md).
+- **Daily bookkeeping tip**: Whenever you start a new chat, explicitly invoke `@personal-bookkeeping`, then type your entry (e.g., `Costco 500`, `Lunch 120`) or upload a receipt photo.
+- **Speed up with Google Keep (recommended)**: If your environment supports Google Keep (e.g., Gemini), include `use Keep` when invoking the skill (e.g., `@personal-bookkeeping use Keep`) so Keep staging activates immediately on Turn 1—significantly faster than the Staging Sheet.
+
+For a first install, start with the English system README [`en/README_2612191517.md`](./en/README_2612191517.md), then paste [`en/Setup_Prompt_2612191249.md`](./en/Setup_Prompt_2612191249.md) to the assistant. The Traditional Chinese install path is [`zh-TW/README_2612191517.md`](./zh-TW/README_2612191517.md) and [`zh-TW/初始化安裝提示詞_2612191249.md`](./zh-TW/初始化安裝提示詞_2612191249.md).
 
 ## Use cases
 
@@ -75,7 +78,7 @@ The UC sequence diagrams are shared by both languages and live in [`assets/`](as
 
 | File | What it is |
 | --- | --- |
-| [`README_2612191502.md`](en/README_2612191502.md) | System README: install, layout, and file roles |
+| [`README_2612191517.md`](en/README_2612191517.md) | System README: install, layout, and file roles |
 | [`BookKeeping_System_Design_2612191502.md`](en/BookKeeping_System_Design_2612191502.md) | Why the system is designed this way |
 | [`BookKeeping_Skill_Definition_2612191437.md`](en/BookKeeping_Skill_Definition_2612191437.md) | Setup-time skill definition; Environment ID remains `{{ENV_SHEET_ID}}` |
 | [`Setup_Prompt_2612191249.md`](en/Setup_Prompt_2612191249.md) | Install, upgrade, and verification prompt |
@@ -99,7 +102,7 @@ Filenames keep the `_YYMMDDhhmm` stamps because Setup Prompt prefix matching, th
 
 | File | What it is |
 | --- | --- |
-| [`README_2612191502.md`](zh-TW/README_2612191502.md) | System README |
+| [`README_2612191517.md`](zh-TW/README_2612191517.md) | System README |
 | [`BookKeeping 系統設計文件_2612191502.md`](<zh-TW/BookKeeping 系統設計文件_2612191502.md>) | System design |
 | [`BookKeeping Skill 定義檔_2612191437.md`](<zh-TW/BookKeeping Skill 定義檔_2612191437.md>) | Skill definition; Environment ID remains `{{環境檔ID}}` |
 | [`初始化安裝提示詞_2612191249.md`](zh-TW/初始化安裝提示詞_2612191249.md) | Setup prompt |
@@ -128,6 +131,10 @@ Filenames keep the `_YYMMDDhhmm` stamps because Setup Prompt prefix matching, th
 | [`UC5_Dashboards_2612190100.png`](assets/UC5_Dashboards_2612190100.png) | UC5 dashboards |
 
 ## Changelog
+
+### v2612191517 (2026-12-19)
+
+- System READMEs are now `README_2612191517.md` in both languages. The directory README How to use section now recommends invoking `@personal-bookkeeping` at the start of each new chat, and adding `use Keep` (for example `@personal-bookkeeping use Keep`) when the environment supports Google Keep. The Environment sheet ID stays `{{環境檔ID}}` / `{{ENV_SHEET_ID}}`.
 
 ### v2612191502 (2026-12-19)
 

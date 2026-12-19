@@ -43,9 +43,12 @@ BookKeeping 個人記帳。用 AI 加上 Google Workspace（Drive、Sheets、Gma
 
 ## 怎麼用
 
-把本目錄的 [`SKILL.md`](SKILL.md) 交給助理讀取。安裝完成後，直接打字（例如「Costco 500」、「午餐 120」）或上傳收據照片，助理就會照這份技能記帳。
+把本目錄的 [`SKILL.md`](./SKILL.md) 交給助理讀取並安裝成技能。
 
-第一次安裝請從繁中系統 README [`zh-TW/README_2612191502.md`](zh-TW/README_2612191502.md) 開始，再把 [`zh-TW/初始化安裝提示詞_2612191249.md`](zh-TW/初始化安裝提示詞_2612191249.md) 整段貼給助理。英文安裝見 [`en/README_2612191502.md`](en/README_2612191502.md) 與 [`en/Setup_Prompt_2612191249.md`](en/Setup_Prompt_2612191249.md)。
+- **日常記帳建議**：每次開啟新對話時，建議主動呼叫技能 `@personal-bookkeeping`，再打字（例如「Costco 500」、「午餐 120」）或上傳收據照片。
+- **使用 Google Keep 加速（推薦）**：如果你的環境支援 Google Keep（例如 Gemini），建議在呼叫技能時一併加上 `用 Keep`（範例：`@personal-bookkeeping 用 Keep`），第一輪就會立刻啟用 Keep 暫存，寫入速度比暫存試算表快非常多。
+
+第一次安裝請從繁中系統 README [`zh-TW/README_2612191517.md`](./zh-TW/README_2612191517.md) 開始，再把 [`zh-TW/初始化安裝提示詞_2612191249.md`](./zh-TW/初始化安裝提示詞_2612191249.md) 整段貼給助理。英文安裝見 [`en/README_2612191517.md`](./en/README_2612191517.md) 與 [`en/Setup_Prompt_2612191249.md`](./en/Setup_Prompt_2612191249.md)。
 
 ## 使用案例
 
@@ -75,7 +78,7 @@ UC 循序圖中英文共用同一組檔案，放在 [`assets/`](assets/)。
 
 | 檔案 | 說明 |
 | --- | --- |
-| [`README_2612191502.md`](zh-TW/README_2612191502.md) | 系統 README：安裝、目錄與檔案職責 |
+| [`README_2612191517.md`](zh-TW/README_2612191517.md) | 系統 README：安裝、目錄與檔案職責 |
 | [`BookKeeping 系統設計文件_2612191502.md`](<zh-TW/BookKeeping 系統設計文件_2612191502.md>) | 為什麼這樣設計、讀取鏈 |
 | [`BookKeeping Skill 定義檔_2612191437.md`](<zh-TW/BookKeeping Skill 定義檔_2612191437.md>) | 安裝用 Skill 定義檔，環境檔 ID 仍為 `{{環境檔ID}}` |
 | [`初始化安裝提示詞_2612191249.md`](zh-TW/初始化安裝提示詞_2612191249.md) | 安裝、升級、驗證提示詞 |
@@ -99,7 +102,7 @@ UC 循序圖中英文共用同一組檔案，放在 [`assets/`](assets/)。
 
 | File | What it is |
 | --- | --- |
-| [`README_2612191502.md`](en/README_2612191502.md) | System README |
+| [`README_2612191517.md`](en/README_2612191517.md) | System README |
 | [`BookKeeping_System_Design_2612191502.md`](en/BookKeeping_System_Design_2612191502.md) | System design |
 | [`BookKeeping_Skill_Definition_2612191437.md`](en/BookKeeping_Skill_Definition_2612191437.md) | Skill definition; Environment ID remains `{{ENV_SHEET_ID}}` |
 | [`Setup_Prompt_2612191249.md`](en/Setup_Prompt_2612191249.md) | Setup and upgrade prompt |
@@ -128,6 +131,10 @@ UC 循序圖中英文共用同一組檔案，放在 [`assets/`](assets/)。
 | [`UC5_Dashboards_2612190100.png`](assets/UC5_Dashboards_2612190100.png) | UC5 儀表板 |
 
 ## 修訂紀錄
+
+### v2612191517 (2026-12-19)
+
+- 系統 README 改為 `README_2612191517.md`（繁中與英文）。目錄 README 的 `## 怎麼用` 改為建議每次開新對話時主動呼叫 `@personal-bookkeeping`，若環境支援 Google Keep 則加上 `用 Keep`（例如 `@personal-bookkeeping 用 Keep`）。環境檔 ID 仍為 `{{環境檔ID}}`／`{{ENV_SHEET_ID}}`。
 
 ### v2612191502 (2026-12-19)
 
