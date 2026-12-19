@@ -460,7 +460,7 @@ The yearly report never listed every transaction on screen, only the few pending
 
 ## **Choice**
 
-The ledger gains a hidden `AnnualRollup` tab whose `QUERY`/`FILTER` formulas compute the top 10 expense items, subscription totals and the pending-fix list. The yearly payload holds only `Summary` plus those few dozen rows; the cross-check becomes monthly rows vs annual totals and monthly category totals vs the annual category total. Weekly and monthly reports keep their detail rows, because they list them on screen and a month is only a few hundred rows.
+The ledger gains an `AnnualRollup` tab whose `QUERY`/`FILTER` formulas compute the top 10 expense items, subscription totals and the pending-fix list. The yearly payload holds only `Summary` plus those few dozen rows; the cross-check becomes monthly rows vs annual totals and monthly category totals vs the annual category total. Weekly and monthly reports keep their detail rows, because they list them on screen and a month is only a few hundred rows.
 
 ## **Trade-offs / What Was Given Up**
 
@@ -468,7 +468,18 @@ The subscription keywords now live in two places (template JS and the `AnnualRol
 
 ## **When to Reconsider**
 
-When the yearly report needs a new per-transaction statistic, first try to compute it in `AnnualRollup`; only carry detail rows again if that is impossible and Method B can still copy them.
+When the yearly report needs a new per-transaction statistic, first try to compute it in `AnnualRollup`; only carry detail rows again if that is impossible and Method B can still copy them. If ledger size pushes a single-cell edit toward 30 seconds, drop the subscription formula first (compute it in the template instead) or write the formulas only when producing the yearly report.
+
+## **Visible with Warning-Only Protection (2612200345)**
+
+The first version hid the tab like `Duplicates`. It is now visible: `Duplicates` is a technical lookup list for column `N` and means nothing to a person, whereas `AnnualRollup` holds things people want to see any time (item ranking, subscriptions, pending fixes); hidden, they only showed up in the January report. Hiding is not protection either, since anyone can open hidden sheets. So the tab is visible with warning-only protection on the whole sheet: typing there blocks the formula output, so Google warns before a manual edit, without blocking normal use by the AI or the user. Copying the template in Drive keeps the protection; exporting to `.xlsx` keeps the tab visible but drops the protection, so setup adds it back.
+
+## **Benchmark (2026-12-20, Google Sheets via the Claude connector, test folder, fake data; calls run back to back, timed from request to read-back, baseline overhead about 0.5 s)**
+
+* Bulk paste plus read-back: 10k rows, old template (2612200156) 2.9 s vs new 5.2 s; 30k rows, old 7.7 s vs new 13.7 s.
+* Edit one cell plus read-back (two runs each): 10k rows, old 2.0 / 1.8 s vs new 3.7 / 3.3 s; 30k rows, old 4.8 / 4.5 s vs new 8.4 / 9.9 s.
+* Breakdown at 30k rows on the same file: all three formulas about 9 s; without the pending-fix list 8.3 s; top items only 7.0 s; none 6.7 s. In the same period the old-template file measured 5.3 / 4.2 s and the stripped file 6.3 / 6.7 s, so files differ by 1.5 to 2 s on their own.
+* Conclusion: at 30k rows `AnnualRollup` adds about 2.5 s per edit (up to about 4.5 s across files), about 1.5 s at 10k rows, and under 1 s for a typical personal year of 1,100 to 3,000 rows. That is far from the 30-second threshold in 7.2, so it is adopted. The subscription formula (`REGEXMATCH` over the whole column) costs the most, then the pending-fix list.
 
 # **7.4 AI Analysis Fixed to "One Verdict Line Plus Up to Three Bullets" (2026-12-20)**
 
