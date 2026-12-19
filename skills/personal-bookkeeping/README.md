@@ -77,6 +77,8 @@ UC 循序圖中英文共用同一組檔案，放在 [`assets/`](assets/)。
 | [`SKILL.en.md`](SKILL.en.md) | English skill |
 | [`LICENSE`](LICENSE) | MIT License，作者 Chang, Chong Yie（https://github.com/chongyie） |
 
+**維護：** `SKILL.md` 與 `SKILL.en.md` 的內文由兩份 Skill 定義檔產生，不要直接改。改 Skill 只改最新的 Skill 定義檔，再在 repo 根目錄執行 `python3 tools/sync_skill.py`；只想檢查是否一致就加 `--check`。開頭的 name／description 會保留 SKILL.md 原本的。定義檔一律保留 `{{環境檔ID}}`／`{{ENV_SHEET_ID}}`，填了真的 ID 程式會停下來。
+
 ### 繁體中文（`zh-TW/`）
 
 | 檔案 | 說明 |
@@ -134,6 +136,10 @@ UC 循序圖中英文共用同一組檔案，放在 [`assets/`](assets/)。
 | [`UC5_Dashboards_2612190100.png`](assets/UC5_Dashboards_2612190100.png) | UC5 儀表板 |
 
 ## 修訂紀錄
+
+### v2612200045 (2026-12-20)
+
+- 新增 repo 根目錄的 `tools/sync_skill.py`：由最新的 Skill 定義檔重新產生 `SKILL.md`、`SKILL.en.md`，`--check` 只檢查。`SKILL.en.md` 第 0 節一句改回與英文 Skill 定義檔相同的寫法。
 
 ### v2612192349 (2026-12-19)
 

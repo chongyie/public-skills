@@ -35,3 +35,5 @@
 
 - `guides/`：實戰手冊與經驗分享。每一篇都是可以照著做的做法與取捨。
 - `skills/`：可重用的 `SKILL.md` 模組。助理可以直接讀取這些模組來做特定的事。
+- `tools/`：維護用的小程式。`sync_skill.py` 由記帳技能的 Skill 定義檔重新產生 `SKILL.md`（用法見該技能的 README）。
+- `.claude-plugin/marketplace.json`：Claude Code 外掛清單，每個技能是一個外掛。

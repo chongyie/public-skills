@@ -35,3 +35,5 @@ Swap the name in the second line for any other skill in the table. A plugin inst
 
 - `guides/` holds practical playbooks and experience sharing. Each piece is a way of working you can follow, including the tradeoffs.
 - `skills/` holds reusable `SKILL.md` modules. An assistant can read a module and carry out that specific job.
+- `tools/` holds small maintenance scripts. `sync_skill.py` regenerates the bookkeeping skill's `SKILL.md` from its Skill Definitions (see that skill's README).
+- `.claude-plugin/marketplace.json` is the Claude Code plugin list; each skill is one plugin.

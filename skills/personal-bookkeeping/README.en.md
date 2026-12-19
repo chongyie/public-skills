@@ -77,6 +77,8 @@ The UC sequence diagrams are shared by both languages and live in [`assets/`](as
 | [`SKILL.en.md`](SKILL.en.md) | English skill |
 | [`LICENSE`](LICENSE) | MIT License, author Chang, Chong Yie (https://github.com/chongyie) |
 
+**Maintenance:** the body of `SKILL.md` and `SKILL.en.md` is generated from the two Skill Definitions, so don't edit it directly. Edit the newest Skill Definition, then run `python3 tools/sync_skill.py` from the repo root; add `--check` to only check. The name/description frontmatter already in SKILL.md is kept. Definitions must keep `{{環境檔ID}}` / `{{ENV_SHEET_ID}}`; the script stops if it finds a real ID.
+
 ### English (`en/`)
 
 | File | What it is |
@@ -134,6 +136,10 @@ Filenames keep the `_YYMMDDhhmm` stamps because Setup Prompt prefix matching, th
 | [`UC5_Dashboards_2612190100.png`](assets/UC5_Dashboards_2612190100.png) | UC5 dashboards |
 
 ## Changelog
+
+### v2612200045 (2026-12-20)
+
+- Added `tools/sync_skill.py` at the repo root: regenerates `SKILL.md` and `SKILL.en.md` from the newest Skill Definitions; `--check` only checks. One sentence in Section 0 of `SKILL.en.md` now matches the English Skill Definition.
 
 ### v2612192349 (2026-12-19)
 
