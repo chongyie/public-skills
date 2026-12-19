@@ -29,7 +29,7 @@
 /plugin install personal-bookkeeping@chongyie-skills
 ```
 
-第二行換成目錄表裡的其他 skill 名稱就能裝別的。外掛裝的是繁中版 `SKILL.md`；要英文版請直接用各資料夾的 `SKILL.en.md`。記帳 skill 裝好後，還要先照它的 README 跑一次安裝提示詞，建好 Google Drive 裡的帳本與環境檔。已在用舊版記帳的人，換成 2612200156 版後要重跑新版安裝提示詞，帳本才會換成有來源編號的新格式。
+第二行換成目錄表裡的其他 skill 名稱就能裝別的。外掛裝的是繁中版 `SKILL.md`；要英文版請直接用各資料夾的 `SKILL.en.md`。記帳 skill 裝好後，還要先照它的 README 跑一次安裝提示詞，建好 Google Drive 裡的帳本與環境檔。已在用舊版記帳的人，更新後照記帳 README 的「從舊版升級」做。
 
 ## 倉庫結構
 
