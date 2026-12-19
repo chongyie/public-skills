@@ -10,6 +10,15 @@ The skill is not tied to any personal account or spreadsheet ID. The published f
 
 The Traditional Chinese overview is [README.md](README.md). The Traditional Chinese procedure is [`SKILL.md`](SKILL.md). Traditional Chinese overview cards are in [`zh-TW/`](zh-TW/).
 
+## What's new in 2612200156 (2026-12-20)
+
+- **No double-booking**: every row carries a Source ID (Gmail message ID or Staging ID) in the new ledger column O `Source ID`. Each source is booked once, even when the schedule reruns.
+- **Possible duplicates are only flagged**: charges with the same date, type, item and amount but different sources (e.g. an auto top-up and a plan upgrade on the same day) still import and are flagged `Possible Duplicate`; nothing is deleted or blocked.
+- **Stays fast with lots of data**: duplicate detection looks up a hidden `Duplicates` tab instead of scanning the whole column; tested at 10k and 30k rows.
+- **Existing users must upgrade**: rerun the new [`Setup_Prompt_2612200156.md`](./en/Setup_Prompt_2612200156.md) so the ledger switches to the new format with column O, and replace the Skill with the new version.
+
+Full history is in the [Changelog](#changelog).
+
 ## Overview cards
 
 ![Purpose and Google Workspace](en/OG_01_Purpose_and_Google_Workspace_2612190957.jpg)
