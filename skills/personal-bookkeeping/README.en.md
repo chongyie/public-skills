@@ -14,7 +14,7 @@ The Traditional Chinese overview is [README.md](README.md). The Traditional Chin
 
 ![Purpose and Google Workspace](en/OG_01_Purpose_and_Google_Workspace_2612190957.jpg)
 
-![How to log expenses](en/OG_02_How_to_Log_Expenses_2612191502.jpg)
+![How to log expenses](en/OG_02_How_to_Log_Expenses_2612191727.jpg)
 
 ![Daily 01:00 schedule](en/OG_03_Daily_0100_Schedule_2612190957.jpg)
 
@@ -23,7 +23,7 @@ The Traditional Chinese overview is [README.md](README.md). The Traditional Chin
 Traditional Chinese overview cards:
 
 - [OG_01 系統目的與 Workspace 角色](zh-TW/OG_01_系統目的與Workspace角色_2612190955.jpg)
-- [OG_02 每天怎麼記帳](zh-TW/OG_02_每天怎麼記帳_2612191505.jpg)
+- [OG_02 每天怎麼記帳](zh-TW/OG_02_每天怎麼記帳_2612191727.jpg)
 - [OG_03 凌晨 01:00 自動排程](zh-TW/OG_03_凌晨0100自動排程_2612190955.jpg)
 - [OG_04 使用者會獲得什麼](zh-TW/OG_04_使用者會獲得什麼_2612190955.jpg)
 
@@ -95,7 +95,7 @@ The UC sequence diagrams are shared by both languages and live in [`assets/`](as
 | [`template_monthly_report_2612190957.html`](en/template_monthly_report_2612190957.html) | Monthly HTML template |
 | [`template_yearly_report_2612190957.html`](en/template_yearly_report_2612190957.html) | Yearly HTML template |
 | [`OG_01_Purpose_and_Google_Workspace_2612190957.jpg`](en/OG_01_Purpose_and_Google_Workspace_2612190957.jpg) | Overview card 1 |
-| [`OG_02_How_to_Log_Expenses_2612191502.jpg`](en/OG_02_How_to_Log_Expenses_2612191502.jpg) | Overview card 2 |
+| [`OG_02_How_to_Log_Expenses_2612191727.jpg`](en/OG_02_How_to_Log_Expenses_2612191727.jpg) | Overview card 2 |
 | [`OG_03_Daily_0100_Schedule_2612190957.jpg`](en/OG_03_Daily_0100_Schedule_2612190957.jpg) | Overview card 3 |
 | [`OG_04_What_You_Get_2612190957.jpg`](en/OG_04_What_You_Get_2612190957.jpg) | Overview card 4 |
 
@@ -119,7 +119,7 @@ Filenames keep the `_YYMMDDhhmm` stamps because Setup Prompt prefix matching, th
 | [`範本_月報_2612190644.html`](zh-TW/範本_月報_2612190644.html) | Monthly HTML template |
 | [`範本_年報_2612190644.html`](zh-TW/範本_年報_2612190644.html) | Yearly HTML template |
 | [`OG_01_系統目的與Workspace角色_2612190955.jpg`](zh-TW/OG_01_系統目的與Workspace角色_2612190955.jpg) | Overview card 1 |
-| [`OG_02_每天怎麼記帳_2612191505.jpg`](zh-TW/OG_02_每天怎麼記帳_2612191505.jpg) | Overview card 2 |
+| [`OG_02_每天怎麼記帳_2612191727.jpg`](zh-TW/OG_02_每天怎麼記帳_2612191727.jpg) | Overview card 2 |
 | [`OG_03_凌晨0100自動排程_2612190955.jpg`](zh-TW/OG_03_凌晨0100自動排程_2612190955.jpg) | Overview card 3 |
 | [`OG_04_使用者會獲得什麼_2612190955.jpg`](zh-TW/OG_04_使用者會獲得什麼_2612190955.jpg) | Overview card 4 |
 
@@ -134,6 +134,10 @@ Filenames keep the `_YYMMDDhhmm` stamps because Setup Prompt prefix matching, th
 | [`UC5_Dashboards_2612190100.png`](assets/UC5_Dashboards_2612190100.png) | UC5 dashboards |
 
 ## Changelog
+
+### v2612191727 (2026-12-19)
+
+- Bilingual OG_02 overview cards are now `OG_02_每天怎麼記帳_2612191727.jpg` and `OG_02_How_to_Log_Expenses_2612191727.jpg`. The Gemini Keep tip now uses `用 Keep` / `use Keep`, matching the directory README invocation.
 
 ### v2612191536 (2026-12-19)
 
