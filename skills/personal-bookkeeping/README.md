@@ -82,10 +82,10 @@ UC 循序圖中英文共用同一組檔案，放在 [`assets/`](assets/)。
 | 檔案 | 說明 |
 | --- | --- |
 | [`README_2612191517.md`](zh-TW/README_2612191517.md) | 系統 README：安裝、目錄與檔案職責 |
-| [`BookKeeping 系統設計文件_2612191502.md`](<zh-TW/BookKeeping 系統設計文件_2612191502.md>) | 為什麼這樣設計、讀取鏈 |
+| [`BookKeeping 系統設計文件_2612191527.md`](<zh-TW/BookKeeping 系統設計文件_2612191527.md>) | 為什麼這樣設計、讀取鏈 |
 | [`BookKeeping Skill 定義檔_2612191437.md`](<zh-TW/BookKeeping Skill 定義檔_2612191437.md>) | 安裝用 Skill 定義檔，環境檔 ID 仍為 `{{環境檔ID}}` |
 | [`初始化安裝提示詞_2612191249.md`](zh-TW/初始化安裝提示詞_2612191249.md) | 安裝、升級、驗證提示詞 |
-| [`每日0100排程指令_2612191255.md`](zh-TW/每日0100排程指令_2612191255.md) | 每日 01:00 排程完整程序 |
+| [`每日0100排程指令_2612191527.md`](zh-TW/每日0100排程指令_2612191527.md) | 每日 01:00 排程完整程序 |
 | [`rules_2612191249.md`](zh-TW/rules_2612191249.md) | 語氣與客製規則 |
 | [`history_2612190045.md`](zh-TW/history_2612190045.md) | 設計變更紀錄 |
 | [`LICENSE_2612190005.md`](zh-TW/LICENSE_2612190005.md) | MIT 授權全文 |
@@ -106,10 +106,10 @@ UC 循序圖中英文共用同一組檔案，放在 [`assets/`](assets/)。
 | File | What it is |
 | --- | --- |
 | [`README_2612191517.md`](en/README_2612191517.md) | System README |
-| [`BookKeeping_System_Design_2612191502.md`](en/BookKeeping_System_Design_2612191502.md) | System design |
+| [`BookKeeping_System_Design_2612191527.md`](en/BookKeeping_System_Design_2612191527.md) | System design |
 | [`BookKeeping_Skill_Definition_2612191437.md`](en/BookKeeping_Skill_Definition_2612191437.md) | Skill definition; Environment ID remains `{{ENV_SHEET_ID}}` |
 | [`Setup_Prompt_2612191249.md`](en/Setup_Prompt_2612191249.md) | Setup and upgrade prompt |
-| [`Daily_0100_Schedule_Instructions_2612191255.md`](en/Daily_0100_Schedule_Instructions_2612191255.md) | Daily 01:00 schedule instructions |
+| [`Daily_0100_Schedule_Instructions_2612191527.md`](en/Daily_0100_Schedule_Instructions_2612191527.md) | Daily 01:00 schedule instructions |
 | [`rules_2612191249.md`](en/rules_2612191249.md) | Tone and custom rules |
 | [`history_2612190957.md`](en/history_2612190957.md) | Change log |
 | [`LICENSE_2612190005.md`](en/LICENSE_2612190005.md) | MIT License text |
@@ -134,6 +134,10 @@ UC 循序圖中英文共用同一組檔案，放在 [`assets/`](assets/)。
 | [`UC5_Dashboards_2612190100.png`](assets/UC5_Dashboards_2612190100.png) | UC5 儀表板 |
 
 ## 修訂紀錄
+
+### v2612191527 (2026-12-19)
+
+- 每日 01:00 排程指令改為 `每日0100排程指令_2612191527.md` 與 `Daily_0100_Schedule_Instructions_2612191527.md`：每次執行同時檢查 Google Keep 與暫存試算表，合併兩邊待匯入列；帳本寫入成功後各自清除已匯入列。系統設計文件改為 `BookKeeping 系統設計文件_2612191527.md` 與 `BookKeeping_System_Design_2612191527.md`，新增第 2.2 節說明這項雙暫存檢查設計。環境檔 ID 仍為 `{{環境檔ID}}`／`{{ENV_SHEET_ID}}`。
 
 ### v2612191517 (2026-12-19)
 

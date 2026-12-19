@@ -1,6 +1,6 @@
 # BookKeeping System Design Document (English Edition)
 
-Version: 2612191502 (aligned with zh-TW v2612191502) | Author: [Chang, Chong Yie](https://github.com/chongyie) | MIT License
+Version: 2612191527 (aligned with zh-TW v2612191527) | Author: [Chang, Chong Yie](https://github.com/chongyie) | MIT License
 
 This document explains **why** the system is designed this way: context, choices, trade-offs, and when to reconsider. For **how** it runs, refer directly to the Skill Definition, Daily 01:00 Schedule Instructions, HTML Report Templates, and `fill_report.py`.
 
@@ -126,6 +126,24 @@ Adds one lightweight Keep read call (~1 second) at the start of each new Gemini 
 ## When to Reconsider
 
 Reconsider if AI platforms guarantee that all connected tools are pre-loaded on Turn 1 without requiring explicit on-demand activation.
+
+# 2.2 Why the Nightly Schedule Checks Both Google Keep and the Staging Sheet
+
+## Background
+
+Even with mandatory Turn-1 Keep probing and user prompts to include the keep keyword, real-world sessions cannot guarantee 100% single-store routing. LLM tool calling remains inherently non-deterministic: a session may fail to mount Keep on Turn 1 and fall back to the Staging Sheet, a user may occasionally omit "use Keep", or a user may log transactions across both Gemini (Keep) and another LLM such as Claude (Staging Sheet) on the same day. If the nightly 01:00 schedule reads only one staging store, entries sitting in the other store will be left behind and omitted from the ledger and reports.
+
+## Choice
+
+The nightly 01:00 schedule checks BOTH staging stores on every run—reading the Google Keep staging note (BookKeeping_暫存區 / `Env.Keep_Staging_Note_Title`) AND the root Staging Sheet (記帳暫存區 / `Env.Staging_Sheet_ID`). Whenever either or both stores contain qualifying rows, all rows are merged, grouped by transaction year, appended to the annual ledger, audited, and included in scheduled reports in one unified pass. Only after confirming all ledger writes succeed does the schedule clear imported rows from each store independently (preserving each store's retained rows and any entries added mid-run). If the model running the schedule lacks Keep access, it processes the Staging Sheet and notes in the report that Keep could not be accessed.
+
+## Trade-offs / What Was Given Up
+
+Adds one lightweight read-only check per nightly run (reading a second staging store that is often empty, ~1–4 seconds) in exchange for full fault tolerance against LLM tool-calling instability and mixed-model daytime logging, guaranteeing zero missed transactions.
+
+## When to Reconsider
+
+Reconsider only when all AI platforms and models used in the workflow can reliably access a single shared staging medium with 100% stability, making dual-store staging unnecessary.
 
 # 3. Why Stage First and Batch-Import Nightly
 
