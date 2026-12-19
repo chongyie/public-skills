@@ -10,15 +10,6 @@ The skill is not tied to any personal account or spreadsheet ID. The published f
 
 The Traditional Chinese overview is [README.md](README.md). The Traditional Chinese procedure is [`SKILL.md`](SKILL.md). Traditional Chinese overview cards are in [`zh-TW/`](zh-TW/).
 
-## What's new in 2612200156 (2026-12-20)
-
-- **No double-booking**: every row carries a Source ID (Gmail message ID or Staging ID) in the new ledger column O `Source ID`. Each source is booked once, even when the schedule reruns.
-- **Possible duplicates are only flagged**: charges with the same date, type, item and amount but different sources (e.g. an auto top-up and a plan upgrade on the same day) still import and are flagged `Possible Duplicate`; nothing is deleted or blocked.
-- **Stays fast with lots of data**: duplicate detection looks up a hidden `Duplicates` tab instead of scanning the whole column; tested at 10k and 30k rows.
-- **Existing users must upgrade**: rerun the new [`Setup_Prompt_2612200156.md`](./en/Setup_Prompt_2612200156.md) so the ledger switches to the new format with column O, and replace the Skill with the new version.
-
-Full history is in the [Changelog](#changelog).
-
 ## Overview cards
 
 ![Purpose and Google Workspace](en/OG_01_Purpose_and_Google_Workspace_2612190957.jpg)
@@ -43,7 +34,7 @@ Traditional Chinese overview cards:
 - **Environment sheet.** Every file ID lives in one Environment spreadsheet at the bookkeeping root. If an ID fails to open or has the wrong type, the run stops and reports it.
 - **Fixed report templates.** Weekly, monthly, and yearly reports only replace the data block in a locked HTML template. If detail totals do not match the ledger, the report shows an error.
 - **No double-booking.** Every row carries a Source ID (Gmail message ID or Staging ID), written to ledger column O `Source ID`. Each source is booked only once, even when the schedule reruns. Charges with identical content but different sources (e.g. an auto top-up and a plan upgrade on the same day) still import and are only flagged `Possible Duplicate`; nothing is deleted automatically.
-- **Stays fast with lots of data.** Duplicate detection now looks up a hidden `Duplicates` tab instead of comparing every row against the whole column. Tested on Google Sheets at 10k and 30k rows; the ledger still uses whole-column references, so there is no fixed row limit.
+- **Stays fast with lots of data.** Duplicate detection looks up a hidden `Duplicates` tab instead of comparing every row against the whole column. Tested on Google Sheets at 10k and 30k rows; the ledger still uses whole-column references, so there is no fixed row limit.
 - **Never overwrite.** Output files carry a `_YYMMDDhhmm` stamp. Superseded files are renamed with an `old_` prefix and moved into the same-level `phasedOut/` folder.
 
 ## Prerequisites
@@ -64,8 +55,12 @@ Hand [`SKILL.en.md`](./SKILL.en.md) to your assistant to read and install as a s
 
 For a first install, start with the English system README [`en/README_2612200156.md`](./en/README_2612200156.md), then paste [`en/Setup_Prompt_2612200156.md`](./en/Setup_Prompt_2612200156.md) to the assistant. The Traditional Chinese install path is [`zh-TW/README_2612200156.md`](./zh-TW/README_2612200156.md) and [`zh-TW/初始化安裝提示詞_2612200156.md`](./zh-TW/初始化安裝提示詞_2612200156.md).
 
-> [!IMPORTANT]
-> **Already using an older version?** The 2612200156 ledger adds column O `Source ID`. Put the new files into Design and rerun the new [`Setup_Prompt_2612200156.md`](./en/Setup_Prompt_2612200156.md). It compares this year's ledger with the template; if they differ, it switches to the new template, migrates your data, and switches over only when the totals match, keeping the old ledger with an `old_` prefix. Also replace the Skill with the new version, or the old Skill won't write Source IDs.
+### Upgrading from an older version
+
+If you already use an older version, do two things when the ledger format differs:
+
+1. Put the new files into Design and rerun the new [`Setup_Prompt_2612200156.md`](./en/Setup_Prompt_2612200156.md). It compares this year's ledger with the new template; if they differ, it switches to the new template and migrates your data. It switches over only when the totals match, and keeps the old ledger with an `old_` prefix.
+2. Replace the Skill with the new version, or the old Skill won't write column O `Source ID`.
 
 ## Use cases
 

@@ -29,7 +29,7 @@ This repository is also a Claude Code plugin marketplace (`.claude-plugin/market
 /plugin install personal-bookkeeping@chongyie-skills
 ```
 
-Swap the name in the second line for any other skill in the table. A plugin installs the Traditional Chinese `SKILL.md`; for English, use the `SKILL.en.md` in each folder directly. For the bookkeeping skill, also run its Setup Prompt once, as its README describes, to create the ledger and the Environment sheet in Google Drive. If you already use an older bookkeeping version, rerun the new Setup Prompt after updating to 2612200156 so your ledger switches to the new format with Source IDs.
+Swap the name in the second line for any other skill in the table. A plugin installs the Traditional Chinese `SKILL.md`; for English, use the `SKILL.en.md` in each folder directly. For the bookkeeping skill, also run its Setup Prompt once, as its README describes, to create the ledger and the Environment sheet in Google Drive. If you already use an older bookkeeping version, follow "Upgrading from an older version" in the bookkeeping README after updating.
 
 ## Repository layout
 
