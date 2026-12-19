@@ -1,8 +1,10 @@
 # **BookKeeping Personal Finance System — Initial Setup & Upgrade Prompt (MIT License)**
 
-Version: 2612200310 (English Edition; aligned with zh-TW v2612200310) | MIT License — Copyright (c) 2026 Chang, Chong Yie (https://github.com/chongyie)
+Version: 2612200345 (English Edition; aligned with zh-TW v2612200345) | MIT License — Copyright (c) 2026 Chang, Chong Yie (https://github.com/chongyie)
 
-This release (2612200310): Step 4 adds a "Template check". The ledger template downloaded from GitHub is an `.xlsx`; when Google converts it, formulas are cut off at row 1000, so after about 1,000 transactions base amounts, months, checks and every total silently stop counting. Setup now converts it to a Google Sheet and restores open-ended ranges. The template also adds a hidden `AnnualRollup` tab, so existing ledgers will be found outdated and migrated (switched only when reconciliation matches).
+This release (2612200345): `AnnualRollup` becomes a visible tab with warning-only protection. The template check adds one step: `.xlsx` conversion keeps the tab visible but drops the protection, so add it back; if a ledger's schema matches but `AnnualRollup` is hidden or unprotected, fix it in place without a migration.
+
+2612200310: Step 4 adds a "Template check". The ledger template downloaded from GitHub is an `.xlsx`; when Google converts it, formulas are cut off at row 1000, so after about 1,000 transactions base amounts, months, checks and every total silently stop counting. Setup now converts it to a Google Sheet and restores open-ended ranges. The template also adds a hidden `AnnualRollup` tab, so existing ledgers will be found outdated and migrated (switched only when reconciliation matches).
 
 2612200156: the ledger template adds column `O` `Source ID` and a hidden `Duplicates` tab. The schema check now compares both, so existing ledgers will be found outdated and migrated (switched only when reconciliation matches). The staging sheet gains a 12th column `Staging ID`; an existing staging sheet only gets the header, and its data is left alone.
 
@@ -68,13 +70,14 @@ Stop if any required file is missing.
    - `=ARRAY_CONSTRAIN(content, 1000, 1)` becomes `=content`.
    - Drop the row number from ranges ending at row 1000: `N2:N1000` -> `N2:N`, `E2:E1000` -> `E2:E`.
 5. If you can, extend the `Transactions` column C type dropdown (`Expense`, `Income`) to `C2:C`; otherwise skip it (column N still flags bad types).
-6. Read the 10 cells back: none may contain `ARRAY_CONSTRAIN` or `1000`. On success this file is `Annual_Ledger_Template_ID`; rename the replaced original (the `.xlsx` or the unfixed copy) `old_` and move it into the `phasedOut/` of its folder, or list it in the report if you cannot. If the read-back fails, stop and list it for me.
+6. `AnnualRollup` must be visible with warning-only protection on the whole sheet, description "Formula-built yearly report data. Do not edit by hand; typing here blocks the formula output.". `.xlsx` conversion keeps the tab visible but drops the protection, so it usually needs adding. If your tools cannot set protection, skip it and remind me in the report to set it under Data -> Protect sheets and ranges.
+7. Read the 10 cells back: none may contain `ARRAY_CONSTRAIN` or `1000`. On success this file is `Annual_Ledger_Template_ID`; rename the replaced original (the `.xlsx` or the unfixed copy) `old_` and move it into the `phasedOut/` of its folder, or list it in the report if you cannot. If the read-back fails, stop and list it for me.
 
 ## **Step 4.1: Ledger Schema Check & Safe Migration (Upgrade & Verify)**
 
 Check the current year's ledger (and next year's if in December) against the latest `template_annual_ledger`:
 
-1. Compare tab names, Row 1 headers (`Transactions`, `Categories`, `Summary`, `WeeklySummary`, `DailySummary`; Row 2 on `Recurring`), and key formulas (`Transactions!I1/M1/N1`, `Summary!L3:L6`, Row 2 of `WeeklySummary` & `DailySummary`, `A1`/`B1` of the hidden `Duplicates` tab, and `A1`/`E1`/`I1` of the hidden `AnnualRollup` tab). Any of these ledger formulas containing `ARRAY_CONSTRAIN` or a range ending at row 1000 also counts as outdated (it was built from an unfixed template). If identical, report "Schema matches".
+1. Compare tab names, Row 1 headers (`Transactions`, `Categories`, `Summary`, `WeeklySummary`, `DailySummary`; Row 2 on `Recurring`), and key formulas (`Transactions!I1/M1/N1`, `Summary!L3:L6`, Row 2 of `WeeklySummary` & `DailySummary`, `A1`/`B1` of the hidden `Duplicates` tab, and `A1`/`E1`/`I1` of the `AnnualRollup` tab). Any of these ledger formulas containing `ARRAY_CONSTRAIN` or a range ending at row 1000 also counts as outdated (it was built from an unfixed template). If identical, report "Schema matches" and leave the ledger data alone; only if `AnnualRollup` is hidden or unprotected (e.g. a ledger built from the 2612200310 template), unhide it and add the same protection, which is not a migration, and say so in the report.
 2. If outdated (never run between 00:30–01:30): copy template as `Ledger_YYYY_STAMP`, migrate user-input columns by header name, reconcile entry count, grouped original-currency totals, annual income/expense, and pending-fix count (`L3` must not increase). Only on 100% match: archive old ledger (`old_` -> `YYYY/phasedOut/`) and update `Environment`. On mismatch: leave old ledger and `Environment` untouched, archive failed copy as `old_Ledger_YYYY_STAMP_mismatch`, and report every discrepancy.
 
 ## **Step 5: Staging Sheet & Environment Sheet**
@@ -104,6 +107,6 @@ Create or update the daily 01:00 recurring schedule with this exact single-sente
 
 ## **Step 10: Final Verification Report**
 
-Output a concise table summarizing: Install Type, Environment Sheet link, template check result (converted from `.xlsx`? which formulas were fixed), ID health check result, phasedOut/ folders created, legacy staging migration, current-year ledger status (L1 / L6), archived old_ files, Skill status, and Daily 01:00 Schedule status.
+Output a concise table summarizing: Install Type, Environment Sheet link, template check result (converted from `.xlsx`? which formulas were fixed? `AnnualRollup` protection), ID health check result, phasedOut/ folders created, legacy staging migration, current-year ledger status (L1 / L6), archived old_ files, Skill status, and Daily 01:00 Schedule status.
 
 Root folder link or name (optional): (leave blank to use BookKeeping)
