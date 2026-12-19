@@ -76,7 +76,7 @@ The UC sequence diagrams are shared by both languages and live in [`assets/`](as
 | File | What it is |
 | --- | --- |
 | [`README_2612190957.md`](en/README_2612190957.md) | System README: install, layout, and file roles |
-| [`BookKeeping_System_Design_2612190957.md`](en/BookKeeping_System_Design_2612190957.md) | Why the system is designed this way |
+| [`BookKeeping_System_Design_2612191447.md`](en/BookKeeping_System_Design_2612191447.md) | Why the system is designed this way |
 | [`BookKeeping_Skill_Definition_2612191437.md`](en/BookKeeping_Skill_Definition_2612191437.md) | Setup-time skill definition; Environment ID remains `{{ENV_SHEET_ID}}` |
 | [`Setup_Prompt_2612191249.md`](en/Setup_Prompt_2612191249.md) | Install, upgrade, and verification prompt |
 | [`Daily_0100_Schedule_Instructions_2612191255.md`](en/Daily_0100_Schedule_Instructions_2612191255.md) | Full daily 01:00 procedure |
@@ -100,7 +100,7 @@ Filenames keep the `_YYMMDDhhmm` stamps because Setup Prompt prefix matching, th
 | File | What it is |
 | --- | --- |
 | [`README_2612190902.md`](zh-TW/README_2612190902.md) | System README |
-| [`BookKeeping 系統設計文件_2612190902.md`](<zh-TW/BookKeeping 系統設計文件_2612190902.md>) | System design |
+| [`BookKeeping 系統設計文件_2612191447.md`](<zh-TW/BookKeeping 系統設計文件_2612191447.md>) | System design |
 | [`BookKeeping Skill 定義檔_2612191437.md`](<zh-TW/BookKeeping Skill 定義檔_2612191437.md>) | Skill definition; Environment ID remains `{{環境檔ID}}` |
 | [`初始化安裝提示詞_2612191249.md`](zh-TW/初始化安裝提示詞_2612191249.md) | Setup prompt |
 | [`每日0100排程指令_2612191255.md`](zh-TW/每日0100排程指令_2612191255.md) | Daily schedule instructions |
@@ -128,6 +128,10 @@ Filenames keep the `_YYMMDDhhmm` stamps because Setup Prompt prefix matching, th
 | [`UC5_Dashboards_2612190100.png`](assets/UC5_Dashboards_2612190100.png) | UC5 dashboards |
 
 ## Changelog
+
+### v2612191447 (2026-12-19)
+
+- System design documents are now `BookKeeping 系統設計文件_2612191447.md` and `BookKeeping_System_Design_2612191447.md`. Section 2.1 records that startup must actively load Google Keep and run a live read, rather than inferring Keep from the initial tool list. The Environment sheet ID stays `{{環境檔ID}}` / `{{ENV_SHEET_ID}}`.
 
 ### v2612191437 (2026-12-19)
 
