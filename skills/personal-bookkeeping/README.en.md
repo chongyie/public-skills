@@ -77,7 +77,7 @@ The UC sequence diagrams are shared by both languages and live in [`assets/`](as
 | --- | --- |
 | [`README_2612190957.md`](en/README_2612190957.md) | System README: install, layout, and file roles |
 | [`BookKeeping_System_Design_2612190957.md`](en/BookKeeping_System_Design_2612190957.md) | Why the system is designed this way |
-| [`BookKeeping_Skill_Definition_2612191255.md`](en/BookKeeping_Skill_Definition_2612191255.md) | Setup-time skill definition; Environment ID remains `{{ENV_SHEET_ID}}` |
+| [`BookKeeping_Skill_Definition_2612191437.md`](en/BookKeeping_Skill_Definition_2612191437.md) | Setup-time skill definition; Environment ID remains `{{ENV_SHEET_ID}}` |
 | [`Setup_Prompt_2612191249.md`](en/Setup_Prompt_2612191249.md) | Install, upgrade, and verification prompt |
 | [`Daily_0100_Schedule_Instructions_2612191255.md`](en/Daily_0100_Schedule_Instructions_2612191255.md) | Full daily 01:00 procedure |
 | [`rules_2612191249.md`](en/rules_2612191249.md) | Tone and custom rules |
@@ -101,7 +101,7 @@ Filenames keep the `_YYMMDDhhmm` stamps because Setup Prompt prefix matching, th
 | --- | --- |
 | [`README_2612190902.md`](zh-TW/README_2612190902.md) | System README |
 | [`BookKeeping 系統設計文件_2612190902.md`](<zh-TW/BookKeeping 系統設計文件_2612190902.md>) | System design |
-| [`BookKeeping Skill 定義檔_2612191255.md`](<zh-TW/BookKeeping Skill 定義檔_2612191255.md>) | Skill definition; Environment ID remains `{{環境檔ID}}` |
+| [`BookKeeping Skill 定義檔_2612191437.md`](<zh-TW/BookKeeping Skill 定義檔_2612191437.md>) | Skill definition; Environment ID remains `{{環境檔ID}}` |
 | [`初始化安裝提示詞_2612191249.md`](zh-TW/初始化安裝提示詞_2612191249.md) | Setup prompt |
 | [`每日0100排程指令_2612191255.md`](zh-TW/每日0100排程指令_2612191255.md) | Daily schedule instructions |
 | [`rules_2612191249.md`](zh-TW/rules_2612191249.md) | Tone and custom rules |
@@ -128,6 +128,10 @@ Filenames keep the `_YYMMDDhhmm` stamps because Setup Prompt prefix matching, th
 | [`UC5_Dashboards_2612190100.png`](assets/UC5_Dashboards_2612190100.png) | UC5 dashboards |
 
 ## Changelog
+
+### v2612191437 (2026-12-19)
+
+- Startup Rules now require three steps before the first reply: read the Environment sheet, read the rules document, and, on Gemini, actively load Google Keep and actually read the note titled `Env.Keep_Staging_Note_Title`. Staging-path selection now follows that live Keep test. Definition files are `BookKeeping Skill 定義檔_2612191437.md` and `BookKeeping_Skill_Definition_2612191437.md`. The Environment sheet ID stays `{{環境檔ID}}` / `{{ENV_SHEET_ID}}`.
 
 ### v1.0 (2026-12-19)
 

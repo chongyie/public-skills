@@ -22,16 +22,18 @@ Two-stage personal bookkeeping: fast daytime writes to a staging inbox, followed
 - Sole exception: `Environment` keeps its fixed name and ID; copy `old_Environment_STAMP` to root `phasedOut/` before every edit.
 
 ## 2. Startup Rules
-1. Read `Environment` once, then read `Env.Rules_Doc_ID` once (`rules` wins on conflict).
+
+1. On conversation startup (three mandatory steps before replying to the user):
+   - (a) Read `Environment` once (Section 0);
+   - (b) Read `Env.Rules_Doc_ID` once (`rules` wins on conflict);
+   - (c) If you are Gemini, you MUST actively load/enable Google Keep capabilities/tools and actually read the note titled `Env.Keep_Staging_Note_Title` before replying. Never skip loading Keep and never claim Google Keep is unconnected merely because Keep tools are not pre-loaded in the initial tool list.
 2. Never read, write, or trigger the `Recurring` tab.
 3. Zero mental math: read all totals, balances, category subtotals, and remaining budgets from ledger formulas (`Summary`, `WeeklySummary`, `DailySummary`, `Transactions` col `I`).
-4. Select staging path once per conversation:
-
-   - Gemini -> Must actively attempt to enable and read Google Keep (look up the note titled `Env.Keep_Staging_Note_Title`) before deciding; never assume Keep is unavailable merely because Keep tools are not pre-loaded in the initial tool list. If reading succeeds, use the Keep path (Section 4A); fall back to the Staging Sheet (Section 4B) and notify the user only if enabling/reading Keep actually fails or the account is not connected.
-
+4. Select staging path once per conversation (based on the live test in Step 1(c)):
+   - Gemini and Step 1(c) successfully reads Keep -> Keep path (Section 4A).
+   - Gemini and Step 1(c) returns an error or missing permission after actively trying to load/read Keep -> Staging Sheet (Section 4B), notify the user Keep is inaccessible.
    - Non-Gemini model -> Staging Sheet (Section 4B).
-
-   - Unknown model -> Actively attempt to enable and read Google Keep; use Keep on success, else fall back to Staging Sheet (note the test result once).
+   - Unknown model -> Actively try to load and read Google Keep; use Keep on success, else fall back to Staging Sheet (note the test result once).
 5. On non-Keep path, show one brief notice on the first entry of a conversation explaining entries go to the root `Staging` sheet (~1–2s per write).
 
 ## 3. Input Parsing (Text, Batch, Photo)
