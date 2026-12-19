@@ -53,13 +53,13 @@ Hand [`SKILL.en.md`](./SKILL.en.md) to your assistant to read and install as a s
 > **⚡ Speed up with Google Keep (recommended)**
 > If your environment supports Google Keep (e.g., Gemini), **include `use Keep` right when invoking the skill (e.g., `@personal-bookkeeping use Keep`)** so Keep staging activates immediately on Turn 1—**significantly faster than the Staging Sheet**.
 
-For a first install, start with the English system README [`en/README_2612200310.md`](./en/README_2612200310.md), then paste [`en/Setup_Prompt_2612200310.md`](./en/Setup_Prompt_2612200310.md) to the assistant. The Traditional Chinese install path is [`zh-TW/README_2612200310.md`](./zh-TW/README_2612200310.md) and [`zh-TW/初始化安裝提示詞_2612200310.md`](./zh-TW/初始化安裝提示詞_2612200310.md).
+For a first install, start with the English system README [`en/README_2612200345.md`](./en/README_2612200345.md), then paste [`en/Setup_Prompt_2612200345.md`](./en/Setup_Prompt_2612200345.md) to the assistant. The Traditional Chinese install path is [`zh-TW/README_2612200345.md`](./zh-TW/README_2612200345.md) and [`zh-TW/初始化安裝提示詞_2612200345.md`](./zh-TW/初始化安裝提示詞_2612200345.md).
 
 ### Upgrading from an older version
 
 If you already use an older version, do two things when the ledger format differs:
 
-1. Put the new files into Design and rerun the new [`Setup_Prompt_2612200310.md`](./en/Setup_Prompt_2612200310.md). It compares this year's ledger with the new template; if they differ, it switches to the new template and migrates your data. It switches over only when the totals match, and keeps the old ledger with an `old_` prefix.
+1. Put the new files into Design and rerun the new [`Setup_Prompt_2612200345.md`](./en/Setup_Prompt_2612200345.md). It compares this year's ledger with the new template; if they differ, it switches to the new template and migrates your data. It switches over only when the totals match, and keeps the old ledger with an `old_` prefix.
 2. Replace the Skill with the new version, or the old Skill won't write column O `Source ID`.
 
 ## Use cases
@@ -92,16 +92,16 @@ The UC sequence diagrams are shared by both languages and live in [`assets/`](as
 
 | File | What it is |
 | --- | --- |
-| [`README_2612200310.md`](en/README_2612200310.md) | System README: install, layout, and file roles |
-| [`BookKeeping_System_Design_2612200310.md`](en/BookKeeping_System_Design_2612200310.md) | Why the system is designed this way |
-| [`BookKeeping_Skill_Definition_2612200310.md`](en/BookKeeping_Skill_Definition_2612200310.md) | Setup-time skill definition; Environment ID remains `{{ENV_SHEET_ID}}` |
-| [`Setup_Prompt_2612200310.md`](en/Setup_Prompt_2612200310.md) | Install, upgrade, and verification prompt |
-| [`Daily_0100_Schedule_Instructions_2612200310.md`](en/Daily_0100_Schedule_Instructions_2612200310.md) | Full daily 01:00 procedure |
+| [`README_2612200345.md`](en/README_2612200345.md) | System README: install, layout, and file roles |
+| [`BookKeeping_System_Design_2612200345.md`](en/BookKeeping_System_Design_2612200345.md) | Why the system is designed this way |
+| [`BookKeeping_Skill_Definition_2612200345.md`](en/BookKeeping_Skill_Definition_2612200345.md) | Setup-time skill definition; Environment ID remains `{{ENV_SHEET_ID}}` |
+| [`Setup_Prompt_2612200345.md`](en/Setup_Prompt_2612200345.md) | Install, upgrade, and verification prompt |
+| [`Daily_0100_Schedule_Instructions_2612200345.md`](en/Daily_0100_Schedule_Instructions_2612200345.md) | Full daily 01:00 procedure |
 | [`rules_2612191249.md`](en/rules_2612191249.md) | Tone and custom rules |
-| [`history_2612200310.md`](en/history_2612200310.md) | Design change log |
+| [`history_2612200345.md`](en/history_2612200345.md) | Design change log |
 | [`LICENSE_2612190005.md`](en/LICENSE_2612190005.md) | MIT License text |
 | [`fill_report_2612200310.py`](en/fill_report_2612200310.py) | Fills ledger numbers into the report templates |
-| [`template_annual_ledger_2612200310.xlsx`](en/template_annual_ledger_2612200310.xlsx) | Annual ledger template |
+| [`template_annual_ledger_2612200345.xlsx`](en/template_annual_ledger_2612200345.xlsx) | Annual ledger template |
 | [`template_weekly_report_2612200310.html`](en/template_weekly_report_2612200310.html) | Weekly HTML template |
 | [`template_monthly_report_2612200310.html`](en/template_monthly_report_2612200310.html) | Monthly HTML template |
 | [`template_yearly_report_2612200310.html`](en/template_yearly_report_2612200310.html) | Yearly HTML template |
@@ -116,16 +116,16 @@ Filenames keep the `_YYMMDDhhmm` stamps because Setup Prompt prefix matching, th
 
 | File | What it is |
 | --- | --- |
-| [`README_2612200310.md`](zh-TW/README_2612200310.md) | System README |
-| [`BookKeeping 系統設計文件_2612200310.md`](<zh-TW/BookKeeping 系統設計文件_2612200310.md>) | System design |
-| [`BookKeeping Skill 定義檔_2612200310.md`](<zh-TW/BookKeeping Skill 定義檔_2612200310.md>) | Skill definition; Environment ID remains `{{環境檔ID}}` |
-| [`初始化安裝提示詞_2612200310.md`](zh-TW/初始化安裝提示詞_2612200310.md) | Setup prompt |
-| [`每日0100排程指令_2612200310.md`](zh-TW/每日0100排程指令_2612200310.md) | Daily schedule instructions |
+| [`README_2612200345.md`](zh-TW/README_2612200345.md) | System README |
+| [`BookKeeping 系統設計文件_2612200345.md`](<zh-TW/BookKeeping 系統設計文件_2612200345.md>) | System design |
+| [`BookKeeping Skill 定義檔_2612200345.md`](<zh-TW/BookKeeping Skill 定義檔_2612200345.md>) | Skill definition; Environment ID remains `{{環境檔ID}}` |
+| [`初始化安裝提示詞_2612200345.md`](zh-TW/初始化安裝提示詞_2612200345.md) | Setup prompt |
+| [`每日0100排程指令_2612200345.md`](zh-TW/每日0100排程指令_2612200345.md) | Daily schedule instructions |
 | [`rules_2612191249.md`](zh-TW/rules_2612191249.md) | Tone and custom rules |
-| [`history_2612200310.md`](zh-TW/history_2612200310.md) | Change log |
+| [`history_2612200345.md`](zh-TW/history_2612200345.md) | Change log |
 | [`LICENSE_2612190005.md`](zh-TW/LICENSE_2612190005.md) | MIT License text |
 | [`填報表_2612200310.py`](zh-TW/填報表_2612200310.py) | Report filler script |
-| [`範本_年度帳本_2612200310.xlsx`](zh-TW/範本_年度帳本_2612200310.xlsx) | Annual ledger template |
+| [`範本_年度帳本_2612200345.xlsx`](zh-TW/範本_年度帳本_2612200345.xlsx) | Annual ledger template |
 | [`範本_週報_2612200310.html`](zh-TW/範本_週報_2612200310.html) | Weekly HTML template |
 | [`範本_月報_2612200310.html`](zh-TW/範本_月報_2612200310.html) | Monthly HTML template |
 | [`範本_年報_2612200310.html`](zh-TW/範本_年報_2612200310.html) | Yearly HTML template |
@@ -145,6 +145,13 @@ Filenames keep the `_YYMMDDhhmm` stamps because Setup Prompt prefix matching, th
 | [`UC5_Dashboards_2612190100.png`](assets/UC5_Dashboards_2612190100.png) | UC5 dashboards |
 
 ## Changelog
+
+### v2612200345 (2026-12-20)
+
+- `AnnualRollup` is now a visible tab (row 1 frozen) with warning-only protection on the whole sheet, so the item ranking, subscriptions and pending fixes are always on view. Ledger templates are now `範本_年度帳本_2612200345.xlsx` / `template_annual_ledger_2612200345.xlsx`; formulas, report templates and fill scripts are unchanged.
+- Setup Prompt: `.xlsx` conversion drops the protection, so the template check adds it back; the schema check unhides and protects `AnnualRollup` in ledgers built from the 2612200310 template. The schedule checks the same when opening a new year.
+- Benchmark (Google Sheets, 10k and 30k rows): edit one cell plus read-back costs about +2.5 s at 30k rows, +1.5 s at 10k, under 1 s for a personal year; numbers in System Design 7.3.
+- Skill Definition, Schedule Instructions, System Design, README, Setup Prompt and history moved to 2612200345 in both languages; `SKILL.md` and `SKILL.en.md` regenerated.
 
 ### v2612200310 (2026-12-20)
 

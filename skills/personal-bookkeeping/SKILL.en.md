@@ -76,7 +76,7 @@ Never edit HTML/CSS/JS outside `<!--BK-DATA-START-->` ... `<!--BK-DATA-END-->`. 
 - `N` flags include `Source Duplicate` (the same Source ID appears twice; counts as a pending fix in `Summary!L3`) and `Possible Duplicate` (same date, type, item and amount; item case-insensitive and trimmed). A row flagged only `Possible Duplicate` is not a pending fix (count in `Summary!L4`): two identical charges on one day can both be real (e.g. an auto top-up and a plan upgrade), so never delete one yourself.
 - `O` (`Source ID`, template 2612200156 on): `gmail:<messageId>` for Gmail receipts, the Staging ID for staged imports, blank for rows written directly in chat. Only the schedule and Section 5 write it.
 - Hidden tab `Duplicates`: formula-built lists of duplicate keys (A) and duplicate Source IDs (B) used by column `N`. Never write to or delete it.
-- Hidden tab `AnnualRollup` (template 2612200310 on): `A:C` top 10 expense items (`Item (Category)` | count | amount), `E:G` subscriptions (item | times | amount; same keywords as the report template, change both together), `I:L` pending fixes (date | item | base amount | check, rows whose `N` is not blank). Only in-year expenses with a numeric base amount count. Formula-built for the yearly report; never write to or delete it.
+- Tab `AnnualRollup` (template 2612200310 on; visible with warning-only protection from 2612200345): `A:C` top 10 expense items (`Item (Category)` | count | amount), `E:G` subscriptions (item | times | amount; same keywords as the report template, change both together), `I:L` pending fixes (date | item | base amount | check, rows whose `N` is not blank). Only in-year expenses with a numeric base amount count. Formula-built for the yearly report; never write to or delete it.
 - All ledger formulas use open-ended ranges (e.g. `N2:N`), so there is no row limit. A template converted from `.xlsx` is cut off at row 1000; the Setup Prompt restores open-ended ranges first.
 - `Summary`: full-column `SUMIFS`, category diff (`J17:J30` = 0), health check (`K1:L6`, `L6 = OK`), monthly budgets (`B32:I33`).
 - `WeeklySummary` (Sun–Sat) and `DailySummary` auto-expand from `Summary!L1`.
@@ -85,6 +85,6 @@ Never edit HTML/CSS/JS outside `<!--BK-DATA-START-->` ... `<!--BK-DATA-END-->`. 
 Never modify or delete the source ledger (it is the backup). Copy the new template, copy source `Transactions` as a temporary tab, use `FILTER` + `TRIM` + `PASTE_VALUES` into `A:H`, `J:L` and `O` (blank if the source ledger has no column `O`), reconcile counts/totals/pending fixes, and only archive the old ledger (`old_` -> `phasedOut/`) and update `Environment` after user confirmation.
 
 ## Guardrails
-- Never touch `Recurring` or the hidden `Duplicates` and `AnnualRollup` tabs, or overwrite `Transactions` columns `I`, `M`, `N`.
+- Never touch `Recurring`, the hidden `Duplicates` tab or the `AnnualRollup` tab, or overwrite `Transactions` columns `I`, `M`, `N`.
 - Never expose internal Google Keep Note IDs.
 - Trust receipt dates over upload dates; never hardcode email addresses or IDs other than `Environment`.
