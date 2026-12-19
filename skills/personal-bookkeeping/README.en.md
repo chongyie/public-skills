@@ -48,7 +48,7 @@ Hand [`SKILL.en.md`](./SKILL.en.md) to your assistant to read and install as a s
 - **Daily bookkeeping tip**: Whenever you start a new chat, explicitly invoke `@personal-bookkeeping`, then type your entry (e.g., `Costco 500`, `Lunch 120`) or upload a receipt photo.
 
 > [!TIP]
-> **⚡ Speed Up with Google Keep (Recommended)**
+> **⚡ Speed up with Google Keep (recommended)**
 > If your environment supports Google Keep (e.g., Gemini), **include `use Keep` right when invoking the skill (e.g., `@personal-bookkeeping use Keep`)** so Keep staging activates immediately on Turn 1—**significantly faster than the Staging Sheet**.
 
 For a first install, start with the English system README [`en/README_2612191517.md`](./en/README_2612191517.md), then paste [`en/Setup_Prompt_2612191249.md`](./en/Setup_Prompt_2612191249.md) to the assistant. The Traditional Chinese install path is [`zh-TW/README_2612191517.md`](./zh-TW/README_2612191517.md) and [`zh-TW/初始化安裝提示詞_2612191249.md`](./zh-TW/初始化安裝提示詞_2612191249.md).
