@@ -14,7 +14,7 @@ BookKeeping 個人記帳。用 AI 加上 Google Workspace（Drive、Sheets、Gma
 
 ![系統目的與 Workspace 角色](zh-TW/OG_01_系統目的與Workspace角色_2612190955.jpg)
 
-![每天怎麼記帳](zh-TW/OG_02_每天怎麼記帳_2612191505.jpg)
+![每天怎麼記帳](zh-TW/OG_02_每天怎麼記帳_2612191727.jpg)
 
 ![凌晨 01:00 自動排程](zh-TW/OG_03_凌晨0100自動排程_2612190955.jpg)
 
@@ -23,7 +23,7 @@ BookKeeping 個人記帳。用 AI 加上 Google Workspace（Drive、Sheets、Gma
 英文總覽卡：
 
 - [OG_01 Purpose and Google Workspace](en/OG_01_Purpose_and_Google_Workspace_2612190957.jpg)
-- [OG_02 How to Log Expenses](en/OG_02_How_to_Log_Expenses_2612191502.jpg)
+- [OG_02 How to Log Expenses](en/OG_02_How_to_Log_Expenses_2612191727.jpg)
 - [OG_03 Daily 01:00 Schedule](en/OG_03_Daily_0100_Schedule_2612190957.jpg)
 - [OG_04 What You Get](en/OG_04_What_You_Get_2612190957.jpg)
 
@@ -95,7 +95,7 @@ UC 循序圖中英文共用同一組檔案，放在 [`assets/`](assets/)。
 | [`範本_月報_2612190644.html`](zh-TW/範本_月報_2612190644.html) | 月報 HTML 範本 |
 | [`範本_年報_2612190644.html`](zh-TW/範本_年報_2612190644.html) | 年報 HTML 範本 |
 | [`OG_01_系統目的與Workspace角色_2612190955.jpg`](zh-TW/OG_01_系統目的與Workspace角色_2612190955.jpg) | 總覽卡 1 |
-| [`OG_02_每天怎麼記帳_2612191505.jpg`](zh-TW/OG_02_每天怎麼記帳_2612191505.jpg) | 總覽卡 2 |
+| [`OG_02_每天怎麼記帳_2612191727.jpg`](zh-TW/OG_02_每天怎麼記帳_2612191727.jpg) | 總覽卡 2 |
 | [`OG_03_凌晨0100自動排程_2612190955.jpg`](zh-TW/OG_03_凌晨0100自動排程_2612190955.jpg) | 總覽卡 3 |
 | [`OG_04_使用者會獲得什麼_2612190955.jpg`](zh-TW/OG_04_使用者會獲得什麼_2612190955.jpg) | 總覽卡 4 |
 
@@ -119,7 +119,7 @@ UC 循序圖中英文共用同一組檔案，放在 [`assets/`](assets/)。
 | [`template_monthly_report_2612190957.html`](en/template_monthly_report_2612190957.html) | Monthly report template |
 | [`template_yearly_report_2612190957.html`](en/template_yearly_report_2612190957.html) | Yearly report template |
 | [`OG_01_Purpose_and_Google_Workspace_2612190957.jpg`](en/OG_01_Purpose_and_Google_Workspace_2612190957.jpg) | Overview card 1 |
-| [`OG_02_How_to_Log_Expenses_2612191502.jpg`](en/OG_02_How_to_Log_Expenses_2612191502.jpg) | Overview card 2 |
+| [`OG_02_How_to_Log_Expenses_2612191727.jpg`](en/OG_02_How_to_Log_Expenses_2612191727.jpg) | Overview card 2 |
 | [`OG_03_Daily_0100_Schedule_2612190957.jpg`](en/OG_03_Daily_0100_Schedule_2612190957.jpg) | Overview card 3 |
 | [`OG_04_What_You_Get_2612190957.jpg`](en/OG_04_What_You_Get_2612190957.jpg) | Overview card 4 |
 
@@ -134,6 +134,10 @@ UC 循序圖中英文共用同一組檔案，放在 [`assets/`](assets/)。
 | [`UC5_Dashboards_2612190100.png`](assets/UC5_Dashboards_2612190100.png) | UC5 儀表板 |
 
 ## 修訂紀錄
+
+### v2612191727 (2026-12-19)
+
+- 雙語 OG_02 總覽卡改為 `OG_02_每天怎麼記帳_2612191727.jpg` 與 `OG_02_How_to_Log_Expenses_2612191727.jpg`。Gemini Keep 提示改為「用 Keep」／`use Keep`，與目錄 README 的呼叫方式一致。
 
 ### v2612191536 (2026-12-19)
 
