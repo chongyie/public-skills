@@ -32,7 +32,7 @@ BookKeeping 個人記帳。用 AI 加上 Google Workspace（Drive、Sheets、Gma
 - **兩段式記帳**：白天把文字或收據快速寫進暫存區；每天 01:00 排程批次寫進年度帳本，並對 Gmail、產報表。
 - **零心算**：加總、結餘、分類小計與預算剩餘都從帳本公式讀出，不自己算。
 - **環境檔**：所有檔案 ID 只寫在記帳根目錄的「環境」試算表。打不開或類型不對就停下來回報。
-- **固定範本報表**：週報、月報、年報只替換 HTML 範本裡的資料區。明細加總對不上帳本時，報表會顯示錯誤。
+- **固定範本報表**：週報、月報、年報只替換 HTML 範本裡的資料區。數字抄漏或抄錯時，報表會顯示錯誤。年報不帶整年明細，品項排行、訂閱、待修清單由帳本的隱藏分頁「年報彙整」算好。AI 分析每題一行結論加最多三點條列。
 - **不重複入帳**：每筆都帶來源編號（Gmail 郵件 ID 或暫存編號），寫進帳本 O 欄「來源編號」。同一個來源只會入帳一次，排程重跑也不會重複。內容一樣但來源不同的扣款（例如同一天自動加值又升級方案）照常入帳，只標「疑似重複」提醒，不會自動刪。
 - **資料量大也不拖慢**：重複判斷用隱藏分頁「重複」查表，不用整欄逐列比對。在 Google 試算表實測 1 萬筆、3 萬筆仍正常；帳本仍用整欄參照，沒有固定列數上限。
 - **不覆蓋舊檔**：產出檔名加 `_YYMMDDhhmm`，舊版改名 `old_` 後移進同一層的 `phasedOut/`。
@@ -53,13 +53,13 @@ BookKeeping 個人記帳。用 AI 加上 Google Workspace（Drive、Sheets、Gma
 > **⚡ 使用 Google Keep 加速（推薦）**
 > 如果你的環境支援 Google Keep（例如 Gemini），**強烈建議在呼叫技能時一併加上 `用 Keep`（範例：`@personal-bookkeeping 用 Keep`）**，第一輪就會立刻啟用 Keep 暫存，**寫入速度比暫存試算表快非常多**。
 
-第一次安裝請從繁中系統 README [`zh-TW/README_2612200156.md`](./zh-TW/README_2612200156.md) 開始，再把 [`zh-TW/初始化安裝提示詞_2612200156.md`](./zh-TW/初始化安裝提示詞_2612200156.md) 整段貼給助理。英文安裝見 [`en/README_2612200156.md`](./en/README_2612200156.md) 與 [`en/Setup_Prompt_2612200156.md`](./en/Setup_Prompt_2612200156.md)。
+第一次安裝請從繁中系統 README [`zh-TW/README_2612200310.md`](./zh-TW/README_2612200310.md) 開始，再把 [`zh-TW/初始化安裝提示詞_2612200310.md`](./zh-TW/初始化安裝提示詞_2612200310.md) 整段貼給助理。英文安裝見 [`en/README_2612200310.md`](./en/README_2612200310.md) 與 [`en/Setup_Prompt_2612200310.md`](./en/Setup_Prompt_2612200310.md)。
 
 ### 從舊版升級
 
 已經在用舊版的人，帳本格式不同時要做兩件事：
 
-1. 把新版檔案放進 Design，再重跑一次新版 [`初始化安裝提示詞_2612200156.md`](./zh-TW/初始化安裝提示詞_2612200156.md)。它會比對今年帳本和新範本的格式，不同就換成新範本並搬入舊資料；對帳相符才切換，舊帳本加 `old_` 保留。
+1. 把新版檔案放進 Design，再重跑一次新版 [`初始化安裝提示詞_2612200310.md`](./zh-TW/初始化安裝提示詞_2612200310.md)。它會比對今年帳本和新範本的格式，不同就換成新範本並搬入舊資料；對帳相符才切換，舊帳本加 `old_` 保留。
 2. 換成新版 Skill，否則舊 Skill 不會寫 O 欄「來源編號」。
 
 ## 使用案例
@@ -92,19 +92,19 @@ UC 循序圖中英文共用同一組檔案，放在 [`assets/`](assets/)。
 
 | 檔案 | 說明 |
 | --- | --- |
-| [`README_2612200156.md`](zh-TW/README_2612200156.md) | 系統 README：安裝、目錄與檔案職責 |
-| [`BookKeeping 系統設計文件_2612200156.md`](<zh-TW/BookKeeping 系統設計文件_2612200156.md>) | 為什麼這樣設計、讀取鏈 |
-| [`BookKeeping Skill 定義檔_2612200156.md`](<zh-TW/BookKeeping Skill 定義檔_2612200156.md>) | 安裝用 Skill 定義檔，環境檔 ID 仍為 `{{環境檔ID}}` |
-| [`初始化安裝提示詞_2612200156.md`](zh-TW/初始化安裝提示詞_2612200156.md) | 安裝、升級、驗證提示詞 |
-| [`每日0100排程指令_2612200156.md`](zh-TW/每日0100排程指令_2612200156.md) | 每日 01:00 排程完整程序 |
+| [`README_2612200310.md`](zh-TW/README_2612200310.md) | 系統 README：安裝、目錄與檔案職責 |
+| [`BookKeeping 系統設計文件_2612200310.md`](<zh-TW/BookKeeping 系統設計文件_2612200310.md>) | 為什麼這樣設計、讀取鏈 |
+| [`BookKeeping Skill 定義檔_2612200310.md`](<zh-TW/BookKeeping Skill 定義檔_2612200310.md>) | 安裝用 Skill 定義檔，環境檔 ID 仍為 `{{環境檔ID}}` |
+| [`初始化安裝提示詞_2612200310.md`](zh-TW/初始化安裝提示詞_2612200310.md) | 安裝、升級、驗證提示詞 |
+| [`每日0100排程指令_2612200310.md`](zh-TW/每日0100排程指令_2612200310.md) | 每日 01:00 排程完整程序 |
 | [`rules_2612191249.md`](zh-TW/rules_2612191249.md) | 語氣與客製規則 |
-| [`history_2612200156.md`](zh-TW/history_2612200156.md) | 設計變更紀錄 |
+| [`history_2612200310.md`](zh-TW/history_2612200310.md) | 設計變更紀錄 |
 | [`LICENSE_2612190005.md`](zh-TW/LICENSE_2612190005.md) | MIT 授權全文 |
-| [`填報表_2612190704.py`](zh-TW/填報表_2612190704.py) | 把帳本數字填進報表範本 |
-| [`範本_年度帳本_2612200156.xlsx`](zh-TW/範本_年度帳本_2612200156.xlsx) | 年度帳本範本 |
-| [`範本_週報_2612190644.html`](zh-TW/範本_週報_2612190644.html) | 週報 HTML 範本 |
-| [`範本_月報_2612190644.html`](zh-TW/範本_月報_2612190644.html) | 月報 HTML 範本 |
-| [`範本_年報_2612190644.html`](zh-TW/範本_年報_2612190644.html) | 年報 HTML 範本 |
+| [`填報表_2612200310.py`](zh-TW/填報表_2612200310.py) | 把帳本數字填進報表範本 |
+| [`範本_年度帳本_2612200310.xlsx`](zh-TW/範本_年度帳本_2612200310.xlsx) | 年度帳本範本 |
+| [`範本_週報_2612200310.html`](zh-TW/範本_週報_2612200310.html) | 週報 HTML 範本 |
+| [`範本_月報_2612200310.html`](zh-TW/範本_月報_2612200310.html) | 月報 HTML 範本 |
+| [`範本_年報_2612200310.html`](zh-TW/範本_年報_2612200310.html) | 年報 HTML 範本 |
 | [`OG_01_系統目的與Workspace角色_2612190955.jpg`](zh-TW/OG_01_系統目的與Workspace角色_2612190955.jpg) | 總覽卡 1 |
 | [`OG_02_每天怎麼記帳_2612191727.jpg`](zh-TW/OG_02_每天怎麼記帳_2612191727.jpg) | 總覽卡 2 |
 | [`OG_03_凌晨0100自動排程_2612190955.jpg`](zh-TW/OG_03_凌晨0100自動排程_2612190955.jpg) | 總覽卡 3 |
@@ -116,19 +116,19 @@ UC 循序圖中英文共用同一組檔案，放在 [`assets/`](assets/)。
 
 | File | What it is |
 | --- | --- |
-| [`README_2612200156.md`](en/README_2612200156.md) | System README |
-| [`BookKeeping_System_Design_2612200156.md`](en/BookKeeping_System_Design_2612200156.md) | System design |
-| [`BookKeeping_Skill_Definition_2612200156.md`](en/BookKeeping_Skill_Definition_2612200156.md) | Skill definition; Environment ID remains `{{ENV_SHEET_ID}}` |
-| [`Setup_Prompt_2612200156.md`](en/Setup_Prompt_2612200156.md) | Setup and upgrade prompt |
-| [`Daily_0100_Schedule_Instructions_2612200156.md`](en/Daily_0100_Schedule_Instructions_2612200156.md) | Daily 01:00 schedule instructions |
+| [`README_2612200310.md`](en/README_2612200310.md) | System README |
+| [`BookKeeping_System_Design_2612200310.md`](en/BookKeeping_System_Design_2612200310.md) | System design |
+| [`BookKeeping_Skill_Definition_2612200310.md`](en/BookKeeping_Skill_Definition_2612200310.md) | Skill definition; Environment ID remains `{{ENV_SHEET_ID}}` |
+| [`Setup_Prompt_2612200310.md`](en/Setup_Prompt_2612200310.md) | Setup and upgrade prompt |
+| [`Daily_0100_Schedule_Instructions_2612200310.md`](en/Daily_0100_Schedule_Instructions_2612200310.md) | Daily 01:00 schedule instructions |
 | [`rules_2612191249.md`](en/rules_2612191249.md) | Tone and custom rules |
-| [`history_2612200156.md`](en/history_2612200156.md) | Change log |
+| [`history_2612200310.md`](en/history_2612200310.md) | Change log |
 | [`LICENSE_2612190005.md`](en/LICENSE_2612190005.md) | MIT License text |
-| [`fill_report_2612190957.py`](en/fill_report_2612190957.py) | Report filler script |
-| [`template_annual_ledger_2612200156.xlsx`](en/template_annual_ledger_2612200156.xlsx) | Annual ledger template |
-| [`template_weekly_report_2612190957.html`](en/template_weekly_report_2612190957.html) | Weekly report template |
-| [`template_monthly_report_2612190957.html`](en/template_monthly_report_2612190957.html) | Monthly report template |
-| [`template_yearly_report_2612190957.html`](en/template_yearly_report_2612190957.html) | Yearly report template |
+| [`fill_report_2612200310.py`](en/fill_report_2612200310.py) | Report filler script |
+| [`template_annual_ledger_2612200310.xlsx`](en/template_annual_ledger_2612200310.xlsx) | Annual ledger template |
+| [`template_weekly_report_2612200310.html`](en/template_weekly_report_2612200310.html) | Weekly report template |
+| [`template_monthly_report_2612200310.html`](en/template_monthly_report_2612200310.html) | Monthly report template |
+| [`template_yearly_report_2612200310.html`](en/template_yearly_report_2612200310.html) | Yearly report template |
 | [`OG_01_Purpose_and_Google_Workspace_2612190957.jpg`](en/OG_01_Purpose_and_Google_Workspace_2612190957.jpg) | Overview card 1 |
 | [`OG_02_How_to_Log_Expenses_2612191727.jpg`](en/OG_02_How_to_Log_Expenses_2612191727.jpg) | Overview card 2 |
 | [`OG_03_Daily_0100_Schedule_2612190957.jpg`](en/OG_03_Daily_0100_Schedule_2612190957.jpg) | Overview card 3 |
@@ -145,6 +145,14 @@ UC 循序圖中英文共用同一組檔案，放在 [`assets/`](assets/)。
 | [`UC5_Dashboards_2612190100.png`](assets/UC5_Dashboards_2612190100.png) | UC5 儀表板 |
 
 ## 修訂紀錄
+
+### v2612200310 (2026-12-20)
+
+- 修 1000 列上限：GitHub 上的帳本範本是 .xlsx，上傳轉成 Google 試算表後公式會停在第 1000 列，帳本超過約 1000 筆就悄悄漏算（實測 1,250 筆只算到前 999 筆，檢核還是「正常」）。初始化安裝提示詞第四步加「範本檢查」：轉成 Google 試算表，10 格公式改回整欄，讀回確認。
+- 年報減量：帳本範本加隱藏分頁「年報彙整」（品項排行前 10、訂閱、待修清單），年報改讀它，不再帶全年明細；不能跑 Python 的平台也產得出年報。年報核對改成每月合計對全年合計。
+- AI 分析好讀：每題一行粗體結論加最多三點條列；格式寫在 Skill 定義檔與排程指令，規則文件仍只管語氣。
+- 帳本範本、週報／月報／年報範本、填報表腳本、Skill 定義檔、每日排程指令、系統設計文件、README、初始化安裝提示詞、history 中英文都換成 2612200310 版；`SKILL.md`、`SKILL.en.md` 重新產生。
+- 已在用的人：把新版檔案放進 Design 後重跑初始化安裝提示詞，今年的帳本會換成新格式（對帳相符才切換）。
 
 ### v2612200156 (2026-12-20)
 

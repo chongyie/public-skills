@@ -7,7 +7,7 @@ Performs zero aggregation and never modifies a single character outside bk-data.
 Usage:
   python3 fill_report.py --kind week --period 2026-03-01 --ledger ledger.xlsx [--prev prev_ledger.xlsx] --template template_weekly_report_X.html --out weekly_report.html --by schedule --name Ledger_2026_X [--analysis a.json]
   --kind month --period 2026-03 ; --kind year --period 2026
-analysis.json: {"reasonable":"...","breakeven":"...","cancel":"..."}
+analysis.json: {"reasonable":["one-line verdict","point","point"],"breakeven":[...],"cancel":[...]} (first item is the verdict, the rest are bullet points; a plain string still works)
 """
 import argparse, json, re, sys, zipfile, datetime as dt
 import xml.etree.ElementTree as ET
@@ -93,7 +93,7 @@ def main():
     a.add_argument('--prev'); a.add_argument('--prev-name',default=''); a.add_argument('--analysis'); a.add_argument('--at')
     o=a.parse_args()
     load=read_xlsx(o.ledger); S=load('Summary')
-    data={'schema':'bk-report-1','kind':o.kind,'generatedAt':o.at or dt.datetime.utcnow().replace(microsecond=0).__add__(dt.timedelta(hours=8)).strftime('%Y-%m-%d %H:%M'),
+    data={'schema':'bk-report-1','kind':o.kind,'generatedAt':o.at or dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).replace(microsecond=0).strftime('%Y-%m-%d %H:%M'),
           'generatedBy':o.by,'ledger':o.name,'check':[cell(S,r,11) for r in range(2,6)]}
     if o.kind=='week':
         start=dt.date.fromisoformat(o.period); end=start+dt.timedelta(days=6)
@@ -116,10 +116,19 @@ def main():
         data['month']={'row':rng(S,m,m,0,6)[0],'cat':rng(S,16+m,16+m,0,9)[0],'budget':rng(S,31,32,1,8),'trend':rng(S,1,12,0,3),'weeks':weeks}
         data['tx']=tx_rows(T,first.isoformat(),last.isoformat())
     else:
-        T=load('Transactions')
+        # The yearly report carries no per-transaction rows: item ranking, subscriptions and pending fixes come from the hidden AnnualRollup sheet (computed by ledger formulas).
+        R=load('AnnualRollup')
+        def block(c0,c1):
+            out=[]
+            for r in range(1,len(R)):
+                row=[cell(R,r,c) for c in range(c0,c1+1)]
+                if all(v=='' for v in row): continue
+                out.append(row)
+            return out
+        bad=block(8,11)
+        for b in bad: b[0]=ds(b[0])
         data['period']={'year':o.period}
-        data['year']={'summary':rng(S,1,13,0,6),'cat':rng(S,17,29,0,9)}
-        data['tx']=tx_rows(T,o.period+'-01-01',o.period+'-12-31')
+        data['year']={'summary':rng(S,1,13,0,6),'cat':rng(S,17,29,0,9),'top':block(0,2)[:10],'subs':block(4,6),'bad':bad}
     data['analysis']=json.load(open(o.analysis,encoding='utf-8')) if o.analysis else {}
     js=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026')
     html=open(o.template,encoding='utf-8').read()
@@ -127,5 +136,5 @@ def main():
     block=START+'<script id="bk-data" type="application/json">'+js+'</script>'
     open(o.out,'w',encoding='utf-8').write(html[:i]+block+html[j:])
     out=html[:i]+block+html[j:]
-    print(json.dumps({'out':o.out,'tx':len(data['tx']),'bytes':len(out.encode('utf-8'))},ensure_ascii=False))
+    print(json.dumps({'out':o.out,'tx':len(data.get('tx',[])),'bytes':len(out.encode('utf-8'))},ensure_ascii=False))
 main()
