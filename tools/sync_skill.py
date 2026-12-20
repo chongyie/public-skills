@@ -34,7 +34,7 @@ def normalize(text):
 # English 2100+ uses Overview rather than a full frontmatter block.
 JOBS = [
     {
-        "glob": os.path.join(SKILL_DIR, "zh-TW", "BookKeeping Skill 定義檔_*.md"),
+        "glob": os.path.join(SKILL_DIR, "zh-TW", "BookKeeping[_ ]Skill[_ ]*_*.md"),  # 2612210100 起改英文檔名 BookKeeping_Skill_Definition_
         "out": os.path.join(SKILL_DIR, "SKILL.md"),
         "heading": "SKILL.md 完整內容",
         "mode": "full",
