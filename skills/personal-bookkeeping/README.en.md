@@ -22,10 +22,10 @@ The Traditional Chinese overview is [README.md](README.md). The Traditional Chin
 
 Traditional Chinese overview cards:
 
-- [OG_01 系統目的與 Workspace 角色](zh-TW/OG_01_系統目的與Workspace角色_2612190955.jpg)
-- [OG_02 每天怎麼記帳](zh-TW/OG_02_每天怎麼記帳_2612191727.jpg)
-- [OG_03 凌晨 01:00 自動排程](zh-TW/OG_03_凌晨0100自動排程_2612190955.jpg)
-- [OG_04 使用者會獲得什麼](zh-TW/OG_04_使用者會獲得什麼_2612190955.jpg)
+- [OG_01 系統目的與 Workspace 角色](zh-TW/OG_01_System_Purpose_and_Workspace_Roles_2612190955.jpg)
+- [OG_02 每天怎麼記帳](zh-TW/OG_02_Daily_Bookkeeping_Workflow_2612191727.jpg)
+- [OG_03 凌晨 01:00 自動排程](zh-TW/OG_03_Nightly_0100_Schedule_2612190955.jpg)
+- [OG_04 使用者會獲得什麼](zh-TW/OG_04_What_You_Get_2612190955.jpg)
 
 ## What it does
 
@@ -35,10 +35,26 @@ Traditional Chinese overview cards:
 - **Public/private separation.** Design contains only placeholder-based public templates. ID-filled Skill and schedule copies, plus active rules, live in private Deployment.
 - **Zero mental math.** Totals, balances, category subtotals, and remaining budgets are read from ledger formulas.
 - **Environment sheet.** Every file ID lives in one Environment spreadsheet at the bookkeeping root. If an ID fails to open or has the wrong type, the run stops and reports it.
-- **Fixed report templates.** Weekly, monthly, and yearly reports only replace the data block in a locked HTML template. If detail totals do not match the ledger, the report shows an error.
+- **Fixed report templates.** Weekly, monthly, and yearly reports only replace the data block in a locked HTML template. Each report has its own focus (see Report examples), is built phone first with large text, and supports dark mode. If detail totals do not match the ledger, the report shows an error.
 - **No double-booking.** Every row carries a Source ID (Gmail message ID or Staging ID), written to ledger column O `Source ID`. Each source is booked only once, even when the schedule reruns. Charges with identical content but different sources (e.g. an auto top-up and a plan upgrade on the same day) still import and are only flagged `Possible Duplicate`; nothing is deleted automatically.
 - **Stays fast with lots of data.** Duplicate detection looks up a hidden `Duplicates` tab instead of comparing every row against the whole column. Tested on Google Sheets at 10k and 30k rows; the ledger still uses whole-column references, so there is no fixed row limit.
 - **Never overwrite.** Output files carry a `_YYMMDDhhmm` stamp. Moving a superseded file into the same-level `phasedOut/` retires it; an `old_` prefix is added when renaming is available.
+
+## Report examples
+
+Phone screenshots (390 pt wide) made with sample data: the first screen and the AI analysis of each report. All three reports put the AI analysis at the top. Its job is not to audit your entries but to show where the money went and how to spend better next time. Red ▲ means more spending, green ▼ less.
+
+- **Weekly: where the money went.** Category share and amount vs. the 4-week average, top items per category, daily spending and the last 5 weeks. No income or balance.
+- **Monthly: biggest spending, three months side by side.** Top 10 single expenses, items with the highest total, categories vs. the prior two months, subscriptions; no budget; details collapsed by category.
+- **Yearly: the year vs. last year.** Category totals vs. last year, each month vs. the same month last year (single items of 10,000+ marked), the 10 biggest single expenses, yearly subscription totals.
+
+| | First screen | AI analysis |
+| --- | --- | --- |
+| Weekly | <img src="en/Report_Weekly_1_Overview_2612210100.png" width="260"> | <img src="en/Report_Weekly_2_AI_Analysis_2612210100.png" width="260"> |
+| Monthly | <img src="en/Report_Monthly_1_Overview_2612210100.png" width="260"> | <img src="en/Report_Monthly_2_AI_Analysis_2612210100.png" width="260"> |
+| Yearly | <img src="en/Report_Yearly_1_Overview_2612210100.png" width="260"> | <img src="en/Report_Yearly_2_AI_Analysis_2612210100.png" width="260"> |
+
+Traditional Chinese screenshots are in [README.md](README.md). What each report shows and where earlier periods come from: see "Report Examples & What Each Report Shows" in the system README [`en/README_2612210100.md`](en/README_2612210100.md).
 
 ## Prerequisites
 
@@ -56,15 +72,15 @@ Hand [`SKILL.en.md`](./SKILL.en.md) to your assistant to read and install as a s
 > **⚡ Speed up with Google Keep (recommended)**
 > If your environment supports Google Keep (e.g., Gemini), **include `use Keep` right when invoking the skill (e.g., `@personal-bookkeeping use Keep`)** so Keep staging activates immediately on Turn 1—**significantly faster than the Staging Sheet**.
 
-For a first install, start with the English system README [`en/README_2612202100.md`](./en/README_2612202100.md), then paste [`en/Setup_Prompt_2612202100.md`](./en/Setup_Prompt_2612202100.md) to the assistant. The Traditional Chinese install path is [`zh-TW/README_2612202011.md`](./zh-TW/README_2612202011.md) and [`zh-TW/初始化安裝提示詞_2612202040.md`](./zh-TW/初始化安裝提示詞_2612202040.md).
+For a first install, start with the English system README [`en/README_2612210100.md`](./en/README_2612210100.md), then paste [`en/Setup_Prompt_2612210100.md`](./en/Setup_Prompt_2612210100.md) to the assistant. The Traditional Chinese install path is [`zh-TW/README_2612210100.md`](./zh-TW/README_2612210100.md) and [`zh-TW/Setup_Prompt_2612210100.md`](./zh-TW/Setup_Prompt_2612210100.md).
 
 ### Upgrading from an older version
 
-The ledger and HTML report templates are unchanged in this release. The upgrade focuses on deployment, the daytime hot path, and overnight completion:
+This release changes the reports: the three report templates, the report filler and the ledger template's `AnnualRollup` are all new.
 
-1. Put the new files into Design and rerun [`Setup_Prompt_2612202100.md`](./en/Setup_Prompt_2612202100.md). It creates or verifies `Deployment/` and the root `ReceiptInbox/`, placing ID-filled Skill and schedule copies in Deployment. Existing Environment, Staging, ledgers and active rules are found and reused, never duplicated or overwritten.
-2. Replace the Skill and point the daily schedule at the newest instructions in Deployment. Daytime entries now leave Staging ID and foreign-currency rates blank; the nightly run assigns IDs, fills official FX rates and custom categories, files receipts, then imports.
-3. When upgrading from an older ledger schema, Setup still compares the current ledger with the template. If migration is needed, it backs up, copies and reconciles first, switching only when totals match.
+1. Put the new files into Design and rerun [`Setup_Prompt_2612210100.md`](./en/Setup_Prompt_2612210100.md). This year's ledger gets the one new `AnnualRollup` formula (`N:Q`, the 10 largest single expenses); this is add-only, so no new ledger is created. Environment is pointed at the new report templates and filler.
+2. Replace the Skill and the daily schedule with the new copies in Deployment, as the Setup Prompt says. The new payload is `bk-report-2`; old templates and the new script do not mix.
+3. Keep last year's ledger: the early-January weekly comparison, the January/February monthly comparison and the yearly comparison read it. Without it the reports still work, just without those comparisons.
 
 ## Use cases
 
@@ -96,25 +112,31 @@ The English Mermaid source is [`en/UC_Diagrams_2612202100.md`](en/UC_Diagrams_26
 
 | File | What it is |
 | --- | --- |
-| [`README_2612202100.md`](en/README_2612202100.md) | System README: install, layout, and file roles |
-| [`BookKeeping_System_Design_2612202100.md`](en/BookKeeping_System_Design_2612202100.md) | Why the system is designed this way |
-| [`BookKeeping_Skill_Definition_2612202100.md`](en/BookKeeping_Skill_Definition_2612202100.md) | Setup-time skill definition; Environment ID remains `{{ENV_SHEET_ID}}` |
-| [`Setup_Prompt_2612202100.md`](en/Setup_Prompt_2612202100.md) | Install, upgrade, and verification prompt |
-| [`Daily_0100_Schedule_Instructions_2612202100.md`](en/Daily_0100_Schedule_Instructions_2612202100.md) | Full daily 01:00 procedure |
+| [`README_2612210100.md`](en/README_2612210100.md) | System README: install, layout, file roles, report examples |
+| [`BookKeeping_System_Design_2612210100.md`](en/BookKeeping_System_Design_2612210100.md) | Why the system is designed this way |
+| [`BookKeeping_Skill_Definition_2612210100.md`](en/BookKeeping_Skill_Definition_2612210100.md) | Setup-time skill definition; Environment ID remains `{{ENV_SHEET_ID}}` |
+| [`Setup_Prompt_2612210100.md`](en/Setup_Prompt_2612210100.md) | Install, upgrade, and verification prompt |
+| [`Daily_0100_Schedule_Instructions_2612210100.md`](en/Daily_0100_Schedule_Instructions_2612210100.md) | Full daily 01:00 procedure |
 | [`rules_2612202100.md`](en/rules_2612202100.md) | Tone and custom rules |
-| [`history_2612202100.md`](en/history_2612202100.md) | Design change log |
+| [`history_2612210100.md`](en/history_2612210100.md) | Design change log |
 | [`LICENSE_2612190005.md`](en/LICENSE_2612190005.md) | MIT License text |
-| [`fill_report_2612202100.py`](en/fill_report_2612202100.py) | Fills ledger numbers into the report templates |
+| [`fill_report_2612210100.py`](en/fill_report_2612210100.py) | Fills ledger numbers into the report templates (bk-report-2) |
 | [`UC_Diagrams_2612202100.md`](en/UC_Diagrams_2612202100.md) | UC1–UC5 Mermaid source |
 | [`UC1_Initial_Setup_2612202100.png`](en/UC1_Initial_Setup_2612202100.png) | UC1 initial setup |
 | [`UC2_Text_Entry_2612202100.png`](en/UC2_Text_Entry_2612202100.png) | UC2 text entry |
 | [`UC3_Photo_Entry_2612202100.png`](en/UC3_Photo_Entry_2612202100.png) | UC3 photo entry |
 | [`UC4_Nightly_Run_2612202100.png`](en/UC4_Nightly_Run_2612202100.png) | UC4 nightly run |
 | [`UC5_Dashboards_2612202100.png`](en/UC5_Dashboards_2612202100.png) | UC5 dashboards |
-| [`template_annual_ledger_2612200345.xlsx`](en/template_annual_ledger_2612200345.xlsx) | Annual ledger template |
-| [`template_weekly_report_2612200310.html`](en/template_weekly_report_2612200310.html) | Weekly HTML template |
-| [`template_monthly_report_2612200310.html`](en/template_monthly_report_2612200310.html) | Monthly HTML template |
-| [`template_yearly_report_2612200310.html`](en/template_yearly_report_2612200310.html) | Yearly HTML template |
+| [`template_annual_ledger_2612210100.xlsx`](en/template_annual_ledger_2612210100.xlsx) | Annual ledger template (`AnnualRollup` includes `N:Q`) |
+| [`template_weekly_report_2612210100.html`](en/template_weekly_report_2612210100.html) | Weekly HTML template |
+| [`template_monthly_report_2612210100.html`](en/template_monthly_report_2612210100.html) | Monthly HTML template |
+| [`template_yearly_report_2612210100.html`](en/template_yearly_report_2612210100.html) | Yearly HTML template |
+| [`Report_Weekly_1_Overview_2612210100.png`](en/Report_Weekly_1_Overview_2612210100.png) | Weekly report, first screen (sample data) |
+| [`Report_Weekly_2_AI_Analysis_2612210100.png`](en/Report_Weekly_2_AI_Analysis_2612210100.png) | Weekly report, AI analysis (sample data) |
+| [`Report_Monthly_1_Overview_2612210100.png`](en/Report_Monthly_1_Overview_2612210100.png) | Monthly report, first screen (sample data) |
+| [`Report_Monthly_2_AI_Analysis_2612210100.png`](en/Report_Monthly_2_AI_Analysis_2612210100.png) | Monthly report, AI analysis (sample data) |
+| [`Report_Yearly_1_Overview_2612210100.png`](en/Report_Yearly_1_Overview_2612210100.png) | Yearly report, first screen (sample data) |
+| [`Report_Yearly_2_AI_Analysis_2612210100.png`](en/Report_Yearly_2_AI_Analysis_2612210100.png) | Yearly report, AI analysis (sample data) |
 | [`OG_01_Purpose_and_Google_Workspace_2612190957.jpg`](en/OG_01_Purpose_and_Google_Workspace_2612190957.jpg) | Overview card 1 |
 | [`OG_02_How_to_Log_Expenses_2612191727.jpg`](en/OG_02_How_to_Log_Expenses_2612191727.jpg) | Overview card 2 |
 | [`OG_03_Daily_0100_Schedule_2612190957.jpg`](en/OG_03_Daily_0100_Schedule_2612190957.jpg) | Overview card 3 |
@@ -126,33 +148,46 @@ Filenames keep the `_YYMMDDhhmm` stamps because Setup Prompt prefix matching, th
 
 | File | What it is |
 | --- | --- |
-| [`README_2612202011.md`](zh-TW/README_2612202011.md) | System README |
-| [`BookKeeping 系統設計文件_2612202011.md`](<zh-TW/BookKeeping 系統設計文件_2612202011.md>) | System design |
-| [`BookKeeping Skill 定義檔_2612202040.md`](<zh-TW/BookKeeping Skill 定義檔_2612202040.md>) | Skill definition; Environment ID remains `{{環境檔ID}}` |
-| [`初始化安裝提示詞_2612202040.md`](zh-TW/初始化安裝提示詞_2612202040.md) | Setup prompt |
-| [`每日0100排程指令_2612202040.md`](zh-TW/每日0100排程指令_2612202040.md) | Daily schedule instructions |
+| [`README_2612210100.md`](zh-TW/README_2612210100.md) | System README: install, layout, file roles, report examples |
+| [`BookKeeping_System_Design_2612210100.md`](zh-TW/BookKeeping_System_Design_2612210100.md) | System design |
+| [`BookKeeping_Skill_Definition_2612210100.md`](zh-TW/BookKeeping_Skill_Definition_2612210100.md) | Skill definition; IDs remain `{{環境檔ID}}` placeholders |
+| [`Setup_Prompt_2612210100.md`](zh-TW/Setup_Prompt_2612210100.md) | Setup prompt |
+| [`Daily_0100_Schedule_Instructions_2612210100.md`](zh-TW/Daily_0100_Schedule_Instructions_2612210100.md) | Daily schedule instructions |
 | [`rules_2612201939.md`](zh-TW/rules_2612201939.md) | Tone and custom rules |
-| [`history_2612202011.md`](zh-TW/history_2612202011.md) | Change log |
+| [`history_2612210100.md`](zh-TW/history_2612210100.md) | Change log |
 | [`LICENSE_2612190005.md`](zh-TW/LICENSE_2612190005.md) | MIT License text |
-| [`填報表_2612201925.py`](zh-TW/填報表_2612201925.py) | Report filler script |
+| [`fill_report_2612210100.py`](zh-TW/fill_report_2612210100.py) | Report filler script (bk-report-2) |
 | [`UC_Diagrams_2612202002.md`](zh-TW/UC_Diagrams_2612202002.md) | Traditional Chinese UC1–UC5 Mermaid source |
 | [`UC1_Initial_Setup_2612202002.png`](zh-TW/UC1_Initial_Setup_2612202002.png) | Traditional Chinese UC1 |
 | [`UC2_Text_Entry_2612202002.png`](zh-TW/UC2_Text_Entry_2612202002.png) | Traditional Chinese UC2 |
 | [`UC3_Photo_Entry_2612202002.png`](zh-TW/UC3_Photo_Entry_2612202002.png) | Traditional Chinese UC3 |
 | [`UC4_Nightly_Run_2612202002.png`](zh-TW/UC4_Nightly_Run_2612202002.png) | Traditional Chinese UC4 |
 | [`UC5_Dashboards_2612202002.png`](zh-TW/UC5_Dashboards_2612202002.png) | Traditional Chinese UC5 |
-| [`範本_年度帳本_2612200345.xlsx`](zh-TW/範本_年度帳本_2612200345.xlsx) | Annual ledger template |
-| [`範本_週報_2612200310.html`](zh-TW/範本_週報_2612200310.html) | Weekly HTML template |
-| [`範本_月報_2612200310.html`](zh-TW/範本_月報_2612200310.html) | Monthly HTML template |
-| [`範本_年報_2612200310.html`](zh-TW/範本_年報_2612200310.html) | Yearly HTML template |
-| [`OG_01_系統目的與Workspace角色_2612190955.jpg`](zh-TW/OG_01_系統目的與Workspace角色_2612190955.jpg) | Overview card 1 |
-| [`OG_02_每天怎麼記帳_2612191727.jpg`](zh-TW/OG_02_每天怎麼記帳_2612191727.jpg) | Overview card 2 |
-| [`OG_03_凌晨0100自動排程_2612190955.jpg`](zh-TW/OG_03_凌晨0100自動排程_2612190955.jpg) | Overview card 3 |
-| [`OG_04_使用者會獲得什麼_2612190955.jpg`](zh-TW/OG_04_使用者會獲得什麼_2612190955.jpg) | Overview card 4 |
-
-
+| [`Template_Annual_Ledger_2612210100.xlsx`](zh-TW/Template_Annual_Ledger_2612210100.xlsx) | Annual ledger template |
+| [`Template_Weekly_Report_2612210100.html`](zh-TW/Template_Weekly_Report_2612210100.html) | Weekly HTML template |
+| [`Template_Monthly_Report_2612210100.html`](zh-TW/Template_Monthly_Report_2612210100.html) | Monthly HTML template |
+| [`Template_Yearly_Report_2612210100.html`](zh-TW/Template_Yearly_Report_2612210100.html) | Yearly HTML template |
+| [`Report_Weekly_1_Overview_2612210100.png`](zh-TW/Report_Weekly_1_Overview_2612210100.png) | Weekly report, first screen (sample data) |
+| [`Report_Weekly_2_AI_Analysis_2612210100.png`](zh-TW/Report_Weekly_2_AI_Analysis_2612210100.png) | Weekly report, AI analysis (sample data) |
+| [`Report_Monthly_1_Overview_2612210100.png`](zh-TW/Report_Monthly_1_Overview_2612210100.png) | Monthly report, first screen (sample data) |
+| [`Report_Monthly_2_AI_Analysis_2612210100.png`](zh-TW/Report_Monthly_2_AI_Analysis_2612210100.png) | Monthly report, AI analysis (sample data) |
+| [`Report_Yearly_1_Overview_2612210100.png`](zh-TW/Report_Yearly_1_Overview_2612210100.png) | Yearly report, first screen (sample data) |
+| [`Report_Yearly_2_AI_Analysis_2612210100.png`](zh-TW/Report_Yearly_2_AI_Analysis_2612210100.png) | Yearly report, AI analysis (sample data) |
+| [`OG_01_System_Purpose_and_Workspace_Roles_2612190955.jpg`](zh-TW/OG_01_System_Purpose_and_Workspace_Roles_2612190955.jpg) | Overview card 1 |
+| [`OG_02_Daily_Bookkeeping_Workflow_2612191727.jpg`](zh-TW/OG_02_Daily_Bookkeeping_Workflow_2612191727.jpg) | Overview card 2 |
+| [`OG_03_Nightly_0100_Schedule_2612190955.jpg`](zh-TW/OG_03_Nightly_0100_Schedule_2612190955.jpg) | Overview card 3 |
+| [`OG_04_What_You_Get_2612190955.jpg`](zh-TW/OG_04_What_You_Get_2612190955.jpg) | Overview card 4 |
 
 ## Changelog
+
+### v2612210100 (2026-12-21)
+
+- Weekly, monthly and yearly reports rebuilt, each with its own focus: weekly shows category share and amount vs. the 4-week average; monthly shows the top 10 single expenses, highest-total items and the prior two months, with budgets removed and details collapsed by category; yearly compares categories and each month with last year and lists big single expenses and yearly subscription totals. Phone first: 17px body text, 15px minimum, charts redraw at the screen width, dark mode. English and Traditional Chinese templates in sync.
+- AI analysis aims to help the user spend better: three questions per report, each report with at least one doable suggestion.
+- Payload is now `bk-report-2`; `fill_report_2612210100.py` adds the prior 4 weeks, the prior two months (January/February from last year's ledger), big single expenses and last year's Summary; always pass `--prev` when last year's ledger exists.
+- Ledger templates add `AnnualRollup!N:Q`, the 10 largest single expenses (`template_annual_ledger_2612210100.xlsx` / `Template_Annual_Ledger_2612210100.xlsx`); the Setup Prompt adds the formula to existing ledgers.
+- Traditional Chinese files now use the same English file names as Google Drive (e.g. `BookKeeping_Skill_Definition_`, `Template_Weekly_Report_`, OG cards); `tools/sync_skill.py` accepts both old and new names.
+- New phone screenshots `Report_*_2612210100.png` (6 per language) and a Report examples section in the READMEs.
 
 ### v2612202100 (2026-12-20)
 
@@ -195,7 +230,7 @@ Filenames keep the `_YYMMDDhhmm` stamps because Setup Prompt prefix matching, th
 
 ### v2612191727 (2026-12-19)
 
-- Bilingual OG_02 overview cards are now `OG_02_每天怎麼記帳_2612191727.jpg` and `OG_02_How_to_Log_Expenses_2612191727.jpg`. The Gemini Keep tip now uses `用 Keep` / `use Keep`, matching the directory README invocation.
+- Bilingual OG_02 overview cards are now `OG_02_Daily_Bookkeeping_Workflow_2612191727.jpg` and `OG_02_How_to_Log_Expenses_2612191727.jpg`. The Gemini Keep tip now uses `用 Keep` / `use Keep`, matching the directory README invocation.
 
 ### v2612191536 (2026-12-19)
 

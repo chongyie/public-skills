@@ -12,13 +12,13 @@ BookKeeping 個人記帳。用 AI 加上 Google Workspace（Drive、Sheets、Gma
 
 ## 總覽卡
 
-![系統目的與 Workspace 角色](zh-TW/OG_01_系統目的與Workspace角色_2612190955.jpg)
+![系統目的與 Workspace 角色](zh-TW/OG_01_System_Purpose_and_Workspace_Roles_2612190955.jpg)
 
-![每天怎麼記帳](zh-TW/OG_02_每天怎麼記帳_2612191727.jpg)
+![每天怎麼記帳](zh-TW/OG_02_Daily_Bookkeeping_Workflow_2612191727.jpg)
 
-![凌晨 01:00 自動排程](zh-TW/OG_03_凌晨0100自動排程_2612190955.jpg)
+![凌晨 01:00 自動排程](zh-TW/OG_03_Nightly_0100_Schedule_2612190955.jpg)
 
-![使用者會獲得什麼](zh-TW/OG_04_使用者會獲得什麼_2612190955.jpg)
+![使用者會獲得什麼](zh-TW/OG_04_What_You_Get_2612190955.jpg)
 
 英文總覽卡：
 
@@ -35,10 +35,26 @@ BookKeeping 個人記帳。用 AI 加上 Google Workspace（Drive、Sheets、Gma
 - **公開與私人分離**：Design 只放含佔位符的公開範本；填好 ID 的 Skill、排程與生效 rules 放在私人 Deployment。
 - **零心算**：加總、結餘、分類小計與預算剩餘都從帳本公式讀出，不自己算。
 - **環境檔**：所有檔案 ID 只寫在記帳根目錄的「環境」試算表。打不開或類型不對就停下來回報。
-- **固定範本報表**：週報、月報、年報只替換 HTML 範本裡的資料區。數字抄漏或抄錯時，報表會顯示錯誤。年報不帶整年明細，品項排行、訂閱、待修清單由帳本的「年報彙整」分頁算好；這個分頁可見、有「僅警告」保護，平常也能看。AI 分析每題一行結論加最多三點條列。
+- **固定範本報表**：週報、月報、年報只替換 HTML 範本裡的資料區，三份各看不同重點（見下方「報表範例」），手機優先、字級放大、支援深色模式。數字抄漏或抄錯時，報表會顯示錯誤。年報不帶整年明細，品項排行、訂閱、待修清單由帳本的「年報彙整」分頁算好；這個分頁可見、有「僅警告」保護，平常也能看。AI 分析的目的是幫使用者改善花費，每題一行結論加最多三點條列。
 - **不重複入帳**：每筆都帶來源編號（Gmail 郵件 ID 或暫存編號），寫進帳本 O 欄「來源編號」。同一個來源只會入帳一次，排程重跑也不會重複。內容一樣但來源不同的扣款（例如同一天自動加值又升級方案）照常入帳，只標「疑似重複」提醒，不會自動刪。
 - **資料量大也不拖慢**：重複判斷用隱藏分頁「重複」查表，不用整欄逐列比對。在 Google 試算表實測 1 萬筆、3 萬筆仍正常；帳本仍用整欄參照，沒有固定列數上限。
 - **不覆蓋舊檔**：產出檔名加 `_YYMMDDhhmm`；舊版移進同一層的 `phasedOut/` 就算淘汰，能改名時再加 `old_` 前綴。
+
+## 報表範例
+
+用假資料產生的手機畫面（寬 390 點），每份報表放第一頁與 AI 分析。三份報表都把 AI 分析放最上面，目的不是檢查有沒有記錯，而是看清錢花到哪裡、下次怎麼改善。▲ 紅色代表花得比較多，▼ 綠色代表比較少。
+
+- **週報：錢花在哪。** 食衣住行育樂的比例與金額、和前 4 週平均比、各類別花最多的品項、每天與近 5 週支出。不放收入與結餘。
+- **月報：最大花費與三個月比較。** 單筆最大 10 筆、累計花最多的品項、類別和前兩個月比較、本月訂閱；沒有預算；明細依類別收合。
+- **年報：全年與去年比較。** 各類別全年總計與去年比較、每月和去年同月比較（單筆一萬以上另外標色）、單筆大額前 10 筆、各項訂閱全年累計。
+
+| | 第一頁 | AI 分析 |
+| --- | --- | --- |
+| 週報 | <img src="zh-TW/Report_Weekly_1_Overview_2612210100.png" width="260"> | <img src="zh-TW/Report_Weekly_2_AI_Analysis_2612210100.png" width="260"> |
+| 月報 | <img src="zh-TW/Report_Monthly_1_Overview_2612210100.png" width="260"> | <img src="zh-TW/Report_Monthly_2_AI_Analysis_2612210100.png" width="260"> |
+| 年報 | <img src="zh-TW/Report_Yearly_1_Overview_2612210100.png" width="260"> | <img src="zh-TW/Report_Yearly_2_AI_Analysis_2612210100.png" width="260"> |
+
+英文版畫面在 [README.en.md](README.en.md#report-examples)。各報表的呈現重點與前期資料從哪來，見系統 README [`zh-TW/README_2612210100.md`](zh-TW/README_2612210100.md) 的「報表範例與呈現重點」。
 
 ## 事前準備
 
@@ -56,15 +72,15 @@ BookKeeping 個人記帳。用 AI 加上 Google Workspace（Drive、Sheets、Gma
 > **⚡ 使用 Google Keep 加速（推薦）**
 > 如果你的環境支援 Google Keep（例如 Gemini），**強烈建議在呼叫技能時一併加上 `用 Keep`（範例：`@personal-bookkeeping 用 Keep`）**，第一輪就會立刻啟用 Keep 暫存，**寫入速度比暫存試算表快非常多**。
 
-第一次安裝請從繁中系統 README [`zh-TW/README_2612202011.md`](./zh-TW/README_2612202011.md) 開始，再把 [`zh-TW/初始化安裝提示詞_2612202040.md`](./zh-TW/初始化安裝提示詞_2612202040.md) 整段貼給助理。英文安裝見 [`en/README_2612202100.md`](./en/README_2612202100.md) 與 [`en/Setup_Prompt_2612202100.md`](./en/Setup_Prompt_2612202100.md)。
+第一次安裝請從繁中系統 README [`zh-TW/README_2612210100.md`](./zh-TW/README_2612210100.md) 開始，再把 [`zh-TW/Setup_Prompt_2612210100.md`](./zh-TW/Setup_Prompt_2612210100.md) 整段貼給助理。英文安裝見 [`en/README_2612210100.md`](./en/README_2612210100.md) 與 [`en/Setup_Prompt_2612210100.md`](./en/Setup_Prompt_2612210100.md)。
 
 ### 從舊版升級
 
-這次帳本與 HTML 報表範本沒有改版，升級重點是部署結構、日常熱路徑與夜間補資料流程：
+這次改的是報表：三份報表範本、填報表腳本與帳本範本的「年報彙整」都換新版。
 
-1. 把新版檔案放進 Design，再重跑新版 [`初始化安裝提示詞_2612202040.md`](./zh-TW/初始化安裝提示詞_2612202040.md)。它會建立或驗證 `Deployment/` 與根目錄 `ReceiptInbox/`，把填好 ID 的 Skill 定義檔與排程指令放進 Deployment；現有環境檔、Staging、帳本與生效 rules 會先找並沿用，不重複建立或覆蓋。
-2. 換成新版 Skill，並把每日排程更新為讀取 Deployment 裡最新的排程指令。新版白天不在暫存列產生編號、不查外幣匯率；凌晨排程會補 Staging ID、匯率與客製分類，再入帳與搬收據。
-3. 若從更舊的帳本格式升級，安裝提示詞仍會比對今年帳本與新範本；需要換格式時先備份、搬資料並對帳，相符後才切換。
+1. 把新版檔案放進 Design，再重跑新版 [`Setup_Prompt_2612210100.md`](./zh-TW/Setup_Prompt_2612210100.md)。今年的帳本「年報彙整」會補上 N:Q（單筆最大 10 筆）這一格公式，屬於只加不搬，不必複製新帳本；Environment 會改指新的報表範本與填報表腳本。
+2. Skill 與每日排程照安裝提示詞換成 Deployment 裡的新版。新版報表的資料格式是 bk-report-2，舊範本與新腳本不能混用。
+3. 去年的帳本請保留：週報的前 4 週（1 月初）、1、2 月月報的前兩個月、年報和去年比較都會讀它。沒有去年帳本也能產報表，只是少了比較。
 
 ## 使用案例
 
@@ -96,29 +112,35 @@ BookKeeping 個人記帳。用 AI 加上 Google Workspace（Drive、Sheets、Gma
 
 | 檔案 | 說明 |
 | --- | --- |
-| [`README_2612202011.md`](zh-TW/README_2612202011.md) | 系統 README：安裝、目錄與檔案職責 |
-| [`BookKeeping 系統設計文件_2612202011.md`](<zh-TW/BookKeeping 系統設計文件_2612202011.md>) | 為什麼這樣設計、讀取鏈 |
-| [`BookKeeping Skill 定義檔_2612202040.md`](<zh-TW/BookKeeping Skill 定義檔_2612202040.md>) | 安裝用 Skill 定義檔，環境檔 ID 仍為 `{{環境檔ID}}` |
-| [`初始化安裝提示詞_2612202040.md`](zh-TW/初始化安裝提示詞_2612202040.md) | 安裝、升級、驗證提示詞 |
-| [`每日0100排程指令_2612202040.md`](zh-TW/每日0100排程指令_2612202040.md) | 每日 01:00 排程完整程序 |
+| [`README_2612210100.md`](zh-TW/README_2612210100.md) | 系統 README：安裝、目錄、檔案職責、報表範例 |
+| [`BookKeeping_System_Design_2612210100.md`](zh-TW/BookKeeping_System_Design_2612210100.md) | 為什麼這樣設計、讀取鏈 |
+| [`BookKeeping_Skill_Definition_2612210100.md`](zh-TW/BookKeeping_Skill_Definition_2612210100.md) | 安裝用 Skill 定義檔，熱參數仍為 `{{環境檔ID}}` 等佔位符 |
+| [`Setup_Prompt_2612210100.md`](zh-TW/Setup_Prompt_2612210100.md) | 安裝、升級、驗證提示詞 |
+| [`Daily_0100_Schedule_Instructions_2612210100.md`](zh-TW/Daily_0100_Schedule_Instructions_2612210100.md) | 每日 01:00 排程完整程序 |
 | [`rules_2612201939.md`](zh-TW/rules_2612201939.md) | 語氣與客製規則 |
-| [`history_2612202011.md`](zh-TW/history_2612202011.md) | 設計變更紀錄 |
+| [`history_2612210100.md`](zh-TW/history_2612210100.md) | 設計變更紀錄 |
 | [`LICENSE_2612190005.md`](zh-TW/LICENSE_2612190005.md) | MIT 授權全文 |
-| [`填報表_2612201925.py`](zh-TW/填報表_2612201925.py) | 把帳本數字填進報表範本 |
+| [`fill_report_2612210100.py`](zh-TW/fill_report_2612210100.py) | 把帳本數字填進報表範本（bk-report-2） |
 | [`UC_Diagrams_2612202002.md`](zh-TW/UC_Diagrams_2612202002.md) | UC1–UC5 Mermaid 原始碼 |
-| [`UC1_Initial_Setup_2612202002.png`](zh-TW/UC1_Initial_Setup_2612202002.png) | UC1 初始安裝 |
-| [`UC2_Text_Entry_2612202002.png`](zh-TW/UC2_Text_Entry_2612202002.png) | UC2 文字記帳 |
-| [`UC3_Photo_Entry_2612202002.png`](zh-TW/UC3_Photo_Entry_2612202002.png) | UC3 照片記帳 |
-| [`UC4_Nightly_Run_2612202002.png`](zh-TW/UC4_Nightly_Run_2612202002.png) | UC4 夜間排程 |
-| [`UC5_Dashboards_2612202002.png`](zh-TW/UC5_Dashboards_2612202002.png) | UC5 儀表板 |
-| [`範本_年度帳本_2612200345.xlsx`](zh-TW/範本_年度帳本_2612200345.xlsx) | 年度帳本範本 |
-| [`範本_週報_2612200310.html`](zh-TW/範本_週報_2612200310.html) | 週報 HTML 範本 |
-| [`範本_月報_2612200310.html`](zh-TW/範本_月報_2612200310.html) | 月報 HTML 範本 |
-| [`範本_年報_2612200310.html`](zh-TW/範本_年報_2612200310.html) | 年報 HTML 範本 |
-| [`OG_01_系統目的與Workspace角色_2612190955.jpg`](zh-TW/OG_01_系統目的與Workspace角色_2612190955.jpg) | 總覽卡 1 |
-| [`OG_02_每天怎麼記帳_2612191727.jpg`](zh-TW/OG_02_每天怎麼記帳_2612191727.jpg) | 總覽卡 2 |
-| [`OG_03_凌晨0100自動排程_2612190955.jpg`](zh-TW/OG_03_凌晨0100自動排程_2612190955.jpg) | 總覽卡 3 |
-| [`OG_04_使用者會獲得什麼_2612190955.jpg`](zh-TW/OG_04_使用者會獲得什麼_2612190955.jpg) | 總覽卡 4 |
+| [`UC1_Initial_Setup_2612202002.png`](zh-TW/UC1_Initial_Setup_2612202002.png) | UC1 |
+| [`UC2_Text_Entry_2612202002.png`](zh-TW/UC2_Text_Entry_2612202002.png) | UC2 |
+| [`UC3_Photo_Entry_2612202002.png`](zh-TW/UC3_Photo_Entry_2612202002.png) | UC3 |
+| [`UC4_Nightly_Run_2612202002.png`](zh-TW/UC4_Nightly_Run_2612202002.png) | UC4 |
+| [`UC5_Dashboards_2612202002.png`](zh-TW/UC5_Dashboards_2612202002.png) | UC5 |
+| [`Template_Annual_Ledger_2612210100.xlsx`](zh-TW/Template_Annual_Ledger_2612210100.xlsx) | 年度帳本範本（年報彙整含 N:Q 單筆最大 10 筆） |
+| [`Template_Weekly_Report_2612210100.html`](zh-TW/Template_Weekly_Report_2612210100.html) | 週報 HTML 範本 |
+| [`Template_Monthly_Report_2612210100.html`](zh-TW/Template_Monthly_Report_2612210100.html) | 月報 HTML 範本 |
+| [`Template_Yearly_Report_2612210100.html`](zh-TW/Template_Yearly_Report_2612210100.html) | 年報 HTML 範本 |
+| [`Report_Weekly_1_Overview_2612210100.png`](zh-TW/Report_Weekly_1_Overview_2612210100.png) | 週報手機畫面：第一頁（假資料） |
+| [`Report_Weekly_2_AI_Analysis_2612210100.png`](zh-TW/Report_Weekly_2_AI_Analysis_2612210100.png) | 週報手機畫面：AI 分析（假資料） |
+| [`Report_Monthly_1_Overview_2612210100.png`](zh-TW/Report_Monthly_1_Overview_2612210100.png) | 月報手機畫面：第一頁（假資料） |
+| [`Report_Monthly_2_AI_Analysis_2612210100.png`](zh-TW/Report_Monthly_2_AI_Analysis_2612210100.png) | 月報手機畫面：AI 分析（假資料） |
+| [`Report_Yearly_1_Overview_2612210100.png`](zh-TW/Report_Yearly_1_Overview_2612210100.png) | 年報手機畫面：第一頁（假資料） |
+| [`Report_Yearly_2_AI_Analysis_2612210100.png`](zh-TW/Report_Yearly_2_AI_Analysis_2612210100.png) | 年報手機畫面：AI 分析（假資料） |
+| [`OG_01_System_Purpose_and_Workspace_Roles_2612190955.jpg`](zh-TW/OG_01_System_Purpose_and_Workspace_Roles_2612190955.jpg) | 總覽卡 1 |
+| [`OG_02_Daily_Bookkeeping_Workflow_2612191727.jpg`](zh-TW/OG_02_Daily_Bookkeeping_Workflow_2612191727.jpg) | 總覽卡 2 |
+| [`OG_03_Nightly_0100_Schedule_2612190955.jpg`](zh-TW/OG_03_Nightly_0100_Schedule_2612190955.jpg) | 總覽卡 3 |
+| [`OG_04_What_You_Get_2612190955.jpg`](zh-TW/OG_04_What_You_Get_2612190955.jpg) | 總覽卡 4 |
 
 檔名保留 `_YYMMDDhhmm` 版號，因為安裝提示詞、排程的前綴比對，以及 HTML 的 `bk-template` meta 都靠這些檔名。
 
@@ -126,33 +148,46 @@ BookKeeping 個人記帳。用 AI 加上 Google Workspace（Drive、Sheets、Gma
 
 | File | What it is |
 | --- | --- |
-| [`README_2612202100.md`](en/README_2612202100.md) | System README |
-| [`BookKeeping_System_Design_2612202100.md`](en/BookKeeping_System_Design_2612202100.md) | System design |
-| [`BookKeeping_Skill_Definition_2612202100.md`](en/BookKeeping_Skill_Definition_2612202100.md) | Skill definition; Environment ID remains `{{ENV_SHEET_ID}}` |
-| [`Setup_Prompt_2612202100.md`](en/Setup_Prompt_2612202100.md) | Setup and upgrade prompt |
-| [`Daily_0100_Schedule_Instructions_2612202100.md`](en/Daily_0100_Schedule_Instructions_2612202100.md) | Daily 01:00 schedule instructions |
+| [`README_2612210100.md`](en/README_2612210100.md) | System README: install, layout, file roles, report examples |
+| [`BookKeeping_System_Design_2612210100.md`](en/BookKeeping_System_Design_2612210100.md) | Why the system is designed this way |
+| [`BookKeeping_Skill_Definition_2612210100.md`](en/BookKeeping_Skill_Definition_2612210100.md) | Setup-time skill definition; Environment ID remains `{{ENV_SHEET_ID}}` |
+| [`Setup_Prompt_2612210100.md`](en/Setup_Prompt_2612210100.md) | Install, upgrade, and verification prompt |
+| [`Daily_0100_Schedule_Instructions_2612210100.md`](en/Daily_0100_Schedule_Instructions_2612210100.md) | Full daily 01:00 procedure |
 | [`rules_2612202100.md`](en/rules_2612202100.md) | Tone and custom rules |
-| [`history_2612202100.md`](en/history_2612202100.md) | Change log |
+| [`history_2612210100.md`](en/history_2612210100.md) | Design change log |
 | [`LICENSE_2612190005.md`](en/LICENSE_2612190005.md) | MIT License text |
-| [`fill_report_2612202100.py`](en/fill_report_2612202100.py) | Report filler script |
-| [`UC_Diagrams_2612202100.md`](en/UC_Diagrams_2612202100.md) | English UC1–UC5 Mermaid source |
-| [`UC1_Initial_Setup_2612202100.png`](en/UC1_Initial_Setup_2612202100.png) | English UC1 |
-| [`UC2_Text_Entry_2612202100.png`](en/UC2_Text_Entry_2612202100.png) | English UC2 |
-| [`UC3_Photo_Entry_2612202100.png`](en/UC3_Photo_Entry_2612202100.png) | English UC3 |
-| [`UC4_Nightly_Run_2612202100.png`](en/UC4_Nightly_Run_2612202100.png) | English UC4 |
-| [`UC5_Dashboards_2612202100.png`](en/UC5_Dashboards_2612202100.png) | English UC5 |
-| [`template_annual_ledger_2612200345.xlsx`](en/template_annual_ledger_2612200345.xlsx) | Annual ledger template |
-| [`template_weekly_report_2612200310.html`](en/template_weekly_report_2612200310.html) | Weekly report template |
-| [`template_monthly_report_2612200310.html`](en/template_monthly_report_2612200310.html) | Monthly report template |
-| [`template_yearly_report_2612200310.html`](en/template_yearly_report_2612200310.html) | Yearly report template |
+| [`fill_report_2612210100.py`](en/fill_report_2612210100.py) | Fills ledger numbers into the report templates (bk-report-2) |
+| [`UC_Diagrams_2612202100.md`](en/UC_Diagrams_2612202100.md) | UC1–UC5 Mermaid source |
+| [`UC1_Initial_Setup_2612202100.png`](en/UC1_Initial_Setup_2612202100.png) | UC1 initial setup |
+| [`UC2_Text_Entry_2612202100.png`](en/UC2_Text_Entry_2612202100.png) | UC2 text entry |
+| [`UC3_Photo_Entry_2612202100.png`](en/UC3_Photo_Entry_2612202100.png) | UC3 photo entry |
+| [`UC4_Nightly_Run_2612202100.png`](en/UC4_Nightly_Run_2612202100.png) | UC4 nightly run |
+| [`UC5_Dashboards_2612202100.png`](en/UC5_Dashboards_2612202100.png) | UC5 dashboards |
+| [`template_annual_ledger_2612210100.xlsx`](en/template_annual_ledger_2612210100.xlsx) | Annual ledger template (`AnnualRollup` includes `N:Q`) |
+| [`template_weekly_report_2612210100.html`](en/template_weekly_report_2612210100.html) | Weekly HTML template |
+| [`template_monthly_report_2612210100.html`](en/template_monthly_report_2612210100.html) | Monthly HTML template |
+| [`template_yearly_report_2612210100.html`](en/template_yearly_report_2612210100.html) | Yearly HTML template |
+| [`Report_Weekly_1_Overview_2612210100.png`](en/Report_Weekly_1_Overview_2612210100.png) | Weekly report, first screen (sample data) |
+| [`Report_Weekly_2_AI_Analysis_2612210100.png`](en/Report_Weekly_2_AI_Analysis_2612210100.png) | Weekly report, AI analysis (sample data) |
+| [`Report_Monthly_1_Overview_2612210100.png`](en/Report_Monthly_1_Overview_2612210100.png) | Monthly report, first screen (sample data) |
+| [`Report_Monthly_2_AI_Analysis_2612210100.png`](en/Report_Monthly_2_AI_Analysis_2612210100.png) | Monthly report, AI analysis (sample data) |
+| [`Report_Yearly_1_Overview_2612210100.png`](en/Report_Yearly_1_Overview_2612210100.png) | Yearly report, first screen (sample data) |
+| [`Report_Yearly_2_AI_Analysis_2612210100.png`](en/Report_Yearly_2_AI_Analysis_2612210100.png) | Yearly report, AI analysis (sample data) |
 | [`OG_01_Purpose_and_Google_Workspace_2612190957.jpg`](en/OG_01_Purpose_and_Google_Workspace_2612190957.jpg) | Overview card 1 |
 | [`OG_02_How_to_Log_Expenses_2612191727.jpg`](en/OG_02_How_to_Log_Expenses_2612191727.jpg) | Overview card 2 |
 | [`OG_03_Daily_0100_Schedule_2612190957.jpg`](en/OG_03_Daily_0100_Schedule_2612190957.jpg) | Overview card 3 |
 | [`OG_04_What_You_Get_2612190957.jpg`](en/OG_04_What_You_Get_2612190957.jpg) | Overview card 4 |
 
-
-
 ## 修訂紀錄
+
+### v2612210100 (2026-12-21)
+
+- 週報、月報、年報全部重做，三份各看不同重點：週報看食衣住行育樂的比例與金額、和前 4 週平均比；月報看單筆最大 10 筆、累計最多的品項、和前兩個月比較，拿掉預算、明細依類別收合；年報看各類別與每月和去年比較、單筆大額、各項訂閱全年累計。手機優先，內文 17px、最小 15px，圖表依螢幕寬度重畫，支援深色模式。中英文範本同步。
+- AI 分析以幫使用者改善花費為目的，三份報表各三題，每份至少一點可以照做的建議。
+- 資料格式改成 bk-report-2；`fill_report_2612210100.py` 帶前 4 週、前兩個月（1、2 月讀去年帳本）、單筆大額與去年 Summary，去年帳本存在時一律加 `--prev`。
+- 帳本範本「年報彙整」新增 N:Q 單筆最大 10 筆（`Template_Annual_Ledger_2612210100.xlsx`／`template_annual_ledger_2612210100.xlsx`）；舊帳本由安裝提示詞補公式。
+- 中文版檔名改成與 Google Drive 相同的英文檔名（例如 `BookKeeping_Skill_Definition_`、`Template_Weekly_Report_`、OG 總覽卡）；`tools/sync_skill.py` 同時認新舊檔名。
+- 新增報表手機畫面 `Report_*_2612210100.png`（中英文各 6 張），README 新增「報表範例」。
 
 ### v2612202040／2612202011／2612202100 (2026-12-20)
 
@@ -195,7 +230,7 @@ BookKeeping 個人記帳。用 AI 加上 Google Workspace（Drive、Sheets、Gma
 
 ### v2612191727 (2026-12-19)
 
-- 雙語 OG_02 總覽卡改為 `OG_02_每天怎麼記帳_2612191727.jpg` 與 `OG_02_How_to_Log_Expenses_2612191727.jpg`。Gemini Keep 提示改為「用 Keep」／`use Keep`，與目錄 README 的呼叫方式一致。
+- 雙語 OG_02 總覽卡改為 `OG_02_Daily_Bookkeeping_Workflow_2612191727.jpg` 與 `OG_02_How_to_Log_Expenses_2612191727.jpg`。Gemini Keep 提示改為「用 Keep」／`use Keep`，與目錄 README 的呼叫方式一致。
 
 ### v2612191536 (2026-12-19)
 
