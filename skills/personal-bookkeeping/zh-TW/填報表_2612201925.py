@@ -1,13 +1,11 @@
 #!/usr/bin/env python3
-"""BookKeeping report data filler (Python standard library only).
-Slices the required rows from an exported ledger .xlsx and embeds them verbatim
-into the bk-data JSON block of the fixed HTML report template.
-Performs zero aggregation and never modifies a single character outside bk-data.
-
-Usage:
-  python3 fill_report.py --kind week --period 2026-03-01 --ledger ledger.xlsx [--prev prev_ledger.xlsx] --template template_weekly_report_X.html --out weekly_report.html --by schedule --name Ledger_2026_X [--analysis a.json]
-  --kind month --period 2026-03 ; --kind year --period 2026
-analysis.json: {"reasonable":["one-line verdict","point","point"],"breakeven":[...],"cancel":[...]} (first item is the verdict, the rest are bullet points; a plain string still works)
+"""記帳報表填資料（只用 Python 標準函式庫）。
+把帳本匯出的 .xlsx 切出報表要的列，原樣放進範本的 bk-data 資料區。
+不做任何加總，不改範本其他任何一個字。
+用法（檔名以實際的 填報表_YYMMDDhhmm.py 為準）：
+  python3 -I 填報表.py --kind week  --period 2026-03-01 --ledger 帳本.xlsx [--prev 前一年帳本.xlsx --prev-name 帳本_2025_X] --template 範本_週報_X.html --out 週報.html --by 排程 --name 帳本_2026_X [--analysis a.json] [--at "2026-03-08 01:05"]
+  --kind month --period 2026-03 ； --kind year --period 2026
+analysis.json：{"reasonable":["一行結論","重點","重點"],"breakeven":[…],"cancel":[…]}（每題第一項是結論，其餘是條列重點；舊的整段文字也可以）
 """
 import argparse, json, re, sys, zipfile, datetime as dt
 import xml.etree.ElementTree as ET
@@ -77,7 +75,7 @@ def tx_rows(T,lo,hi):
     return out
 
 def week_slice(load,start,end):
-    W=load('WeeklySummary'); Dd=load('DailySummary'); T=load('Transactions')
+    W=load('週彙總'); Dd=load('日彙總'); T=load('Transactions')
     y=str(cell(load('Summary'),0,11)).strip()[:4]
     lo,hi=(max(start,y+'-01-01'),min(end,y+'-12-31')) if y.isdigit() else (start,end)
     row=None
@@ -85,7 +83,7 @@ def week_slice(load,start,end):
         if ds(cell(W,r,0))==start:
             row=[cell(W,r,c) for c in range(12)]; row[0]=ds(row[0]); row[1]=ds(row[1]); break
     days=[[ds(cell(Dd,r,0))]+[cell(Dd,r,c) for c in (1,2,3)] for r in range(1,len(Dd)) if start<=ds(cell(Dd,r,0))<=end]
-    return row,days,tx_rows(T,lo,hi)  # Only rows within the ledger year; wrong-year rows are excluded (matching ledger formulas)
+    return row,days,tx_rows(T,lo,hi)  # 只取帳本年度內的明細，錯年列不算（與帳本公式一致）
 
 def main():
     a=argparse.ArgumentParser(); a.add_argument('--kind',required=True,choices=['week','month','year'])
@@ -99,14 +97,14 @@ def main():
         start=dt.date.fromisoformat(o.period); end=start+dt.timedelta(days=6)
         data['period']={'start':start.isoformat(),'end':end.isoformat()}
         row,days,tx=week_slice(load,start.isoformat(),end.isoformat())
-        if row is None: sys.exit('Week not found in WeeklySummary: '+start.isoformat())
+        if row is None: sys.exit('週彙總找不到這週：'+start.isoformat())
         data.update(week=row,days=days,tx=tx)
         if o.prev:
             prow,pdays,ptx=week_slice(read_xlsx(o.prev),start.isoformat(),end.isoformat())
             data['prev']={'ledger':o.prev_name,'week':prow,'days':pdays,'tx':ptx}
     elif o.kind=='month':
         y,m=map(int,o.period.split('-')); first=dt.date(y,m,1); last=(dt.date(y+(m==12),m%12+1,1)-dt.timedelta(days=1))
-        W=load('WeeklySummary'); T=load('Transactions')
+        W=load('週彙總'); T=load('Transactions')
         weeks=[]
         for r in range(1,len(W)):
             a0,b0=ds(cell(W,r,0)),ds(cell(W,r,1))
@@ -116,8 +114,8 @@ def main():
         data['month']={'row':rng(S,m,m,0,6)[0],'cat':rng(S,16+m,16+m,0,9)[0],'budget':rng(S,31,32,1,8),'trend':rng(S,1,12,0,3),'weeks':weeks}
         data['tx']=tx_rows(T,first.isoformat(),last.isoformat())
     else:
-        # The yearly report carries no per-transaction rows: item ranking, subscriptions and pending fixes come from the hidden AnnualRollup sheet (computed by ledger formulas).
-        R=load('AnnualRollup')
+        # 年報不帶逐筆明細：品項排行、訂閱、待修清單讀分頁「年報彙整」（帳本公式算好的）。
+        R=load('年報彙整')
         def block(c0,c1):
             out=[]
             for r in range(1,len(R)):
@@ -129,12 +127,16 @@ def main():
         for b in bad: b[0]=ds(b[0])
         data['period']={'year':o.period}
         data['year']={'summary':rng(S,1,13,0,6),'cat':rng(S,17,29,0,9),'top':block(0,2)[:10],'subs':block(4,6),'bad':bad}
-    data['analysis']=json.load(open(o.analysis,encoding='utf-8')) if o.analysis else {}
+    if o.analysis:
+        with open(o.analysis,encoding='utf-8') as f: data['analysis']=json.load(f)
+    else:
+        data['analysis']={}
     js=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026')
-    html=open(o.template,encoding='utf-8').read()
+    with open(o.template,encoding='utf-8') as f: html=f.read()
     i,j=html.index(START),html.index(END)
     block=START+'<script id="bk-data" type="application/json">'+js+'</script>'
-    open(o.out,'w',encoding='utf-8').write(html[:i]+block+html[j:])
     out=html[:i]+block+html[j:]
+    with open(o.out,'w',encoding='utf-8') as f: f.write(out)
     print(json.dumps({'out':o.out,'tx':len(data.get('tx',[])),'bytes':len(out.encode('utf-8'))},ensure_ascii=False))
-main()
+if __name__=='__main__':
+    main()
