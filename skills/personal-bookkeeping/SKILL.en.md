@@ -3,88 +3,130 @@ name: personal-bookkeeping
 description: >-
   Personal expense and income bookkeeping on Google Drive and Google Sheets, with a fast staging step (Google Keep on Gemini, a staging Google Sheet on any other model). Use whenever the user logs an expense or income in text (e.g. "Costco 500", "Lunch 120", "Salary 80000"), uploads a receipt or payment screenshot, asks to edit or delete an entry, asks about spending or balance, asks to flush staged entries, or asks for a weekly, monthly or yearly HTML dashboard.
 ---
+
 # personal-bookkeeping
 
-Two-stage personal bookkeeping: fast daytime writes to a staging inbox, followed by a daily 01:00 batch import into the annual Google Sheet (`Ledger_YYYY`), Gmail reconciliation, and fixed-template static HTML reports (weekly, monthly, annual).
+Two-stage personal bookkeeping: fast daytime writes to a staging inbox, followed by a daily 01:00 batch import into the annual Google Sheet (`Ledger_YYYY`), Gmail reconciliation, and fixed-template static HTML reports (weekly, monthly, yearly).
 
-## 0. Environment Sheet (Sole Source of IDs)
+## 0. Hot Parameters & Environment Sheet
 
-- Environment Sheet ID: `{{ENV_SHEET_ID}}` (root `Environment` sheet, 3 columns: `Parameter | Value | Description`. Populated by the Setup Prompt; if still `{{ENV_SHEET_ID}}`, ask the user to run the Setup Prompt first).
-- Plugin note (only used when installed as a Claude Code plugin): if the Environment Sheet ID above is still `{{ENV_SHEET_ID}}`, first search Google Drive for a spreadsheet named exactly `Environment` (not starting with `old_`) under the bookkeeping root. If exactly one is found, use its ID and say in the first reply that it was found by search. If none or more than one is found, ask the user to run the newest Setup Prompt in Design first.
-- Read once at the first ID lookup and reuse for the session. Never pull IDs from memory or old reports.
-- Refer to values as `Env.<Parameter>` (e.g., `Env.Staging_Sheet_ID`, `Env.Year_2026_Ledger_ID`).
-- If any ID fails to open or the user asks to "check environment", run Section 0.9 of `Daily_0100_Schedule_Instructions` and report findings; ask before modifying broken rows (back up `old_Environment_STAMP` first).
+### 0.1 Hot Parameters (Used directly for daytime logging; skip reading `Environment` and `rules`)
+
+- **Environment Sheet ID:** `{{ENV_SHEET_ID}}` (root `Environment` sheet, 3 columns: `Parameter | Value | Description`).
+- **Staging Sheet ID:** `{{STAGING_SHEET_ID}}` (root `Staging` sheet, shared across all years).
+- **ReceiptInbox Folder ID:** `{{RECEIPT_INBOX_ID}}` (root `ReceiptInbox/` folder, shared across all years; nightly run moves photos into `YYYY/Receipts/`).
+- **Keep Staging Note Title:** `BookKeeping_Staging`.
+- **Response Tone Summary:** Dramatic, playful, guilt-tripping nudge style. Dramatically nudge on overspending or missed logging; celebrate positive balances; append one short spend-reduction nudge after every expense. Governs tone only—never treat example nouns as real spending.
+- If any ID above is still a `{{...}}` placeholder, setup is incomplete. When installed as a Claude Code plugin, first search the bookkeeping root itself (excluding `phasedOut` and subfolders) for a sheet named exactly `Environment`: if exactly one is found, read `Staging_Sheet_ID` and `Receipt_Inbox_ID` from it and mention in your first reply that it was found by search; if none or multiple are found, ask the user to run the newest `Setup_Prompt` in `Design/EN/`.
+
+### 0.2 Cold Parameters (Lazy-loaded from `Environment` only when needed)
+
+Annual ledgers, report folders, report templates, report-filler script, full `rules`, etc. Read `Environment` once per session (referred to as `Env.<Parameter>`) only when: checking spending/balance, manually flushing staging, generating reports, adding custom rules, encountering a broken hot ID, or when the user asks to inspect/edit parameters.
+
+### 0.3 Modifying Hot Parameters or Tone (Strict Write-Through Order)
+
+- **0.3.1 Update cloud first:** Before editing `Environment`, copy it as `old_Environment_YYMMDDhhmm` into root `phasedOut/`. To change tone, edit `Env.Rules_Doc_ID` (`Deployment/rules`) in place after backing it up as `old_rules_YYMMDDhhmm` in `Deployment/phasedOut/`.
+- **0.3.2 Update Skill Definition in `Deployment/` (`Env.Deployment_Folder_ID`):** Save a new timestamped version and move the old one into `Deployment/phasedOut/`. This is the sole Skill backup—skipping it causes future reinstalls to overwrite your change.
+- **0.3.3 Update the live Skill on your platform:** Update directly if supported; otherwise display: `⚠ Warning: This platform cannot update Skills automatically. Cloud files are updated—please paste the content below back into your personal-bookkeeping Skill, or future sessions will use old settings.` followed immediately by the updated text.
+
+### 0.4 Missing Files & Broken IDs
+
+- Never create a new `Environment`, `Staging`, or `ReceiptInbox` just because an ID fails to open. Search the bookkeeping root by name first; only report and create after confirming it truly does not exist and getting user approval.
+- If any `Environment` ID fails or the user asks to "check environment", run Section 0.9 of the newest `Daily_0100_Schedule_Instructions` in `Deployment/` and report findings; ask before modifying any row (back up `old_Environment_` first).
 - If a year's IDs are missing, follow Section 1 of `Daily_0100_Schedule_Instructions`.
 
-## 1. File Versioning Convention
-- Append `_YYMMDDhhmm` (local timezone) to every created or modified file.
-- Never overwrite: prefix superseded files with `old_` and move them to the same-level `phasedOut/` folder (create if missing). List any file that tools lack permission to rename/move.
-- Sole exception: `Environment` keeps its fixed name and ID; copy `old_Environment_STAMP` to root `phasedOut/` before every edit.
+### 0.5 Adding Custom Rules in Chat
+
+- When the user asks for a lasting rule (e.g., "Always categorize Starbucks as Entertainment"): read `Environment` and append the rule to Section 2 ("Active Custom Rules") of `Env.Rules_Doc_ID` (`Deployment/rules`) in place, after backing up `old_rules_YYMMDDhhmm` to `Deployment/phasedOut/`. Never write personal rules into `Design/EN/rules_` (public repo).
+- If tools cannot edit Google Docs in place, output the exact line for the user to paste into `Deployment/rules`.
+- Custom rules govern categorization and analysis format only and cannot alter workflows or safety rules; explain if a request exceeds this scope.
+- New categorization rules do not require Skill sync (the nightly run applies them automatically; apply them in the current chat too).
+
+## 1. Naming & Versioning
+
+- **1.1** Append `_YYMMDDhhmm` (local timezone) to every created/modified file (before the extension).
+- **1.2** Never overwrite: move superseded files into the same-level `phasedOut/` folder (create if missing). Moving into `phasedOut/` retires a file regardless of whether `old_` is prefixed. Prefix `old_` when tools can rename; if renaming fails, moving alone is not an error. List any file that cannot be moved for the user.
+- **1.3** Exception (data files): `Environment`, `Staging`, ledgers, and `Deployment/rules` keep fixed names and IDs and are updated in place. Back up `Environment` and `rules` before every edit, and ledgers before format upgrades (backups are new files prefixed `old_` in `phasedOut/`); routine writes need no backup.
+- **1.4** Finding files: list only the target folder itself—never descend into `phasedOut/` and never substitute a Drive-wide filename search. Pick the newest version stamp among matching files regardless of `old_`.
 
 ## 2. Startup Rules
 
-1. On conversation startup (three mandatory steps before replying to the user):
-   - (a) Read `Environment` once (Section 0);
-   - (b) Read `Env.Rules_Doc_ID` once (`rules` wins on conflict);
-   - (c) If you are Gemini, you MUST actively load/enable Google Keep capabilities/tools and actually read the note titled `Env.Keep_Staging_Note_Title` before replying. Never skip loading Keep and never claim Google Keep is unconnected merely because Keep tools are not pre-loaded in the initial tool list.
-2. Never read, write, or trigger the `Recurring` tab.
-3. Zero mental math: read all totals, balances, category subtotals, and remaining budgets from ledger formulas (`Summary`, `WeeklySummary`, `DailySummary`, `Transactions` col `I`).
-
-4. Select staging path once per conversation (based on the live test in Step 1(c)):
-   - Gemini and Step 1(c) successfully reads Keep -> Keep path (Section 4A).
-   - Gemini and Step 1(c) returns an error or missing permission after actively trying to load/read Keep -> Staging Sheet (Section 4B), notify the user Keep is inaccessible.
-   - Non-Gemini model -> Staging Sheet (Section 4B).
-   - Unknown model -> Actively try to load and read Google Keep; use Keep on success, else fall back to Staging Sheet (note the test result once).
-5. On non-Keep path, show one brief notice on the first entry of a conversation explaining entries go to the root `Staging` sheet (~1–2s per write).
+- **2.1 Daytime text & photo logging (default fast path):** Use Section 0.1 hot parameters directly—do not read `Environment` or `rules`; complete parsing on Turn 1.
+  * **Gemini:** Actively load Google Keep and actually read the pinned note `BookKeeping_Staging`. Never conclude Keep is unavailable merely because it is absent from the initial tool list. On success use Section 4A; only fall back to Section 4B (and inform the user) if loading/reading returns an error or missing permission.
+  * **Non-Gemini:** Use Section 4B directly (append to the hot-cached `Staging` sheet).
+  * **Unknown model:** Actively test reading Keep; use 4A on success, 4B on failure, and note the live test once.
+- **2.2 Cold-path operations** (checking spending/balance, manual flush, reports, adding custom rules, checking/editing environment): read `Environment`; read `Env.Rules_Doc_ID` when generating reports or asked about rules.
+- **2.3** Never read, write, or trigger the `Recurring` tab.
+- **2.4 Zero mental math:** Read all totals, balances, category subtotals, and remaining budgets from ledger formulas (`Summary`, `WeeklySummary`, `DailySummary`, `Transactions` col `I`).
+- **2.5** On the non-Keep path, show one brief notice on the first entry of a conversation: *"Google Keep is unavailable here, so entries are saved to the root Staging sheet (and cannot be edited quickly in the Keep mobile app)."*
 
 ## 3. Input Parsing (Text, Batch, Photo)
+
 - Parse multiple entries together. Log one receipt as a single total line (store name as item; do not split line items).
 - Default type: `Expense`. Use `Income` only for salary, bonuses, investment gains, or explicit income.
-- Refunds: log as `Expense` with a **negative amount** under the original category (not `Income`), noting the original transaction date.
-- Categories must match `Categories` tab verbatim: Expenses (`Food`, `Clothing`, `Housing`, `Transport`, `Education`, `Entertainment`, `Other`); Income (`Salary`, `Bonus`, `Investment`, `Other Income`). Trim whitespace; default unknown to `Other` / `Other Income`.
-- Date: photo receipts always use the printed receipt date; text defaults to today (`YYYY-MM-DD`). If a photo date is in the future, still stage it with note `Future date` (nightly run skips and flags it).
-- Currency: default base currency (`TWD` or configured currency), rate `1`. For foreign currency, fill rate if known, else leave blank (ledger flags `Missing Rate`).
-- Log directly when the amount is clear; ask only if the amount is missing or unreadable.
+- Refunds: log as `Expense` with a **negative amount** under the original category (never `Income`), noting the original transaction date.
+- Categories must match `Categories` verbatim:
+  * **Expenses:** `Food`, `Clothing`, `Housing`, `Transport`, `Education`, `Entertainment`, `Other`
+  * **Income:** `Salary`, `Bonus`, `Investment`, `Other Income`
+- Trim whitespace; default unknown to `Other` / `Other Income`.
+- Custom categorization rules (`rules` Section 2) are applied overnight during batch import; use defaults during daytime (or apply custom rules if `rules` was already read in this chat).
+- Date: receipt photos always use the printed receipt date; text defaults to today (`YYYY-MM-DD`). If a photo date is in the future, still stage it with note `Future date` (nightly run skips and flags it).
+- Currency: default base currency (`TWD` or configured base), rate `1`. For foreign currency, leave rate blank (nightly run fetches the official spot sell rate for the purchase date) unless the user explicitly gives a rate. Never guess exchange rates.
+- Log directly when the amount is clear; ask only if missing or unreadable.
 
 ## 4A. Keep Staging Path (Gemini)
-1. Upload receipt photos to `Env.Year_YYYY_Receipts_Folder_ID` as `YYYYMMDD_Item_Amount_YYMMDDhhmm.jpg` and keep the Drive link.
-2. Locate the pinned Keep note titled `Env.Keep_Staging_Note_Title` (stop and ask if duplicates exist).
-3. Append: `YYYY-MM-DD|Type|Category|Item|Original Amount|Currency|Exchange Rate|Payment Method|Receipt / Source|Notes|Staging ID`.
-   - Staging ID = `K` + local `YYMMDDhhmmss` + `-` + the entry's position in this write, e.g. `K261219143005-1`. Every entry needs one and it must be unique; it is the only test of whether an entry was already imported.
-4. Reply immediately (Section 6).
+
+- **4A.1 Receipt photo:** Determine the deterministic filename `YYYYMMDD_Item_Amount_YYMMDDhhmm.jpg` (`YYYYMMDD` = receipt date, `YYMMDDhhmm` = current local time; forbid `/ \ : * ? " < > |`). On Turn 1, call Drive upload to `ReceiptInbox` and Keep note read **in parallel**—do not wait for a Drive link.
+- **4A.2** Find the pinned note titled exactly `BookKeeping_Staging` and preserve its header and existing lines (stop and ask if duplicates exist).
+- **4A.3** On Turn 2, append: `YYYY-MM-DD|Type|Category|Item|Original Amount|Currency|Exchange Rate|Payment Method|Receipt / Source|Notes|` (leave the trailing Staging ID blank; nightly run assigns it). For photos, set Receipt / Source to `ReceiptFile:<filename>`.
+- **4A.4** If the Turn-1 upload failed, retry uploading with the **same filename** in parallel with Turn 2's Keep write.
+- **4A.5** Reply concisely (Section 6).
 
 ## 4B. Staging Sheet Path (Non-Gemini)
-1. Upload receipt photos as in 4A.1.
-2. Append one row to `Env.Staging_Sheet_ID` tab `Staging`: `Date | Type | Category | Item | Original Amount | Currency | Exchange Rate | Payment Method | Receipt / Source | Notes | Logged At (YYYY-MM-DD hh:mm) | Staging ID`. Staging ID = `S` + local `YYMMDDhhmmss` + `-` + position in this write, e.g. `S261219143005-1` (same purpose as 4A). If `L1` is not `Staging ID`, write that header first.
-3. Reply immediately (Section 6).
 
-## 5. Batch Import (01:00 Schedule or On-Demand)
-Follow Sections 1, 2, and 5 of the latest `Daily_0100_Schedule_Instructions` (on-demand flush also includes today's rows). Route each row by its own transaction year, write `A:H`, `J:L` and `O` (O = the Staging ID; leave `I`, `M`, `N` empty), skip rows whose Staging ID is already in that year's column `O` and clear them as imported, clear staging only after confirming success (re-reading first to preserve mid-run additions), check `Summary!L6`, and regenerate affected past reports if backfilled.
+- **4B.1 Receipt photo:** Determine the filename per 4A.1 and send Drive upload to `ReceiptInbox` **in parallel** with the sheet append below—do not wait for a Drive link.
+- **4B.2** Append one row to hot-cached `Staging` tab `Staging`: `Date | Type | Category | Item | Original Amount | Currency | Exchange Rate | Payment Method | Receipt / Source | Notes | Logged At (YYYY-MM-DD hh:mm) | Staging ID (leave blank)`. Use `ReceiptFile:<filename>` for photos.
+- **4B.3** Read `Environment` only if the cached `Staging` ID fails to open.
+- **4B.4** If upload failed, retry once with the same filename.
+- **4B.5** Reply concisely (Section 6).
+
+## 5. On-Demand Flush ("Import Now")
+
+- **5.1** Follow Section 2 of the newest `Daily_0100_Schedule_Instructions` in `Deployment/` (assigns Staging IDs, applies custom rules, fills FX rates, moves receipts, imports), except also include today's rows and reply directly to the user.
+- **5.2** Do not run between 00:30 and 01:30 local time to avoid colliding with the nightly schedule; ask the user to retry after 01:30.
+- **5.3** If backfilling into a past period that already has a report, regenerate that report per Section 7.
 
 ## 6. Immediate Feedback (Rolly Style)
-- Concisely confirm date, type, category, item, amount, staging status, and receipt link.
-- For every expense, add one short spend-reduction nudge in the active `Design/rules` tone.
-- When asked for current spending/balance, read `Summary` and separately note how many staged entries are pending import (never add them mentally).
+
+- **6.1** Concisely confirm date, type, category, item, amount, staging status, and receipt filename (if any).
+- **6.2** Append one short spend-reduction nudge per expense in the Section 0.1 tone (or `rules` if already read).
+- **6.3** When asked for monthly spending/balance, read `Summary` and separately note `"plus N staged entries pending import"`—never add them mentally.
+- **6.4** If receipt upload still fails after retry, confirm the entry is staged and clearly state: *"Entry saved, but the receipt photo failed to upload to Drive (`<filename>`); tonight's run will mark it `Missing Receipt`."* Never ask the user to re-send the photo (it is still in chat); if they say "retry upload" in the same chat, upload to `ReceiptInbox` using the same filename.
 
 ## 7. Static HTML Reports (Fixed Templates Only)
-Never edit HTML/CSS/JS outside `<!--BK-DATA-START-->` ... `<!--BK-DATA-END-->`. Use `Env.Weekly/Monthly/Yearly_Report_Template_ID` and `Env.Fill_Report_Script_ID` following Section 6 of `Daily_0100_Schedule_Instructions` (pass `--by chat` when run interactively). Save to `Env.Year_YYYY_Reports_Folder_ID`, archive replaced versions (`old_` -> `Reports/phasedOut/`), and return the Drive link (do not use Canvas).
-- Payload (`bk-report-1`): weekly and monthly reports carry per-transaction rows `tx`; the yearly report carries no `tx` and instead `year.top` (top 10 expense items), `year.subs` (subscriptions) and `year.bad` (pending fixes), copied as-is from `AnnualRollup`. The template cross-checks detail vs ledger totals (weekly/monthly) or monthly rows vs annual totals (yearly) and shows an error on mismatch: regenerate, never hand-edit numbers.
-- AI analysis (`reasonable`, `breakeven`, `cancel`): each is an array of strings. Item 1 is the verdict, one line (about 12 words max); then at most 3 bullets of about 20 words each, one point per bullet. Do not repeat numbers the report already shows (income, expense, balance, category totals) beyond the one or two that support the verdict. Tone comes from `rules`, but keep tone and emoji to the verdict line, at most one emoji per question. `rules` governs tone; length and format follow this section unless the custom rules in `rules` explicitly set an analysis format.
+
+Never edit HTML/CSS/JS outside `<!--BK-DATA-START-->` ... `<!--BK-DATA-END-->`.
+
+- **7.1–7.2** Use `Env.Weekly/Monthly/Yearly_Report_Template_ID` and `Env.Fill_Report_Script_ID` per Section 6 of `Daily_0100_Schedule_Instructions` (pass `--by chat` interactively).
+- **7.3–7.4** Payload `bk-report-1`: weekly/monthly carry `tx`; yearly carries `year.top`, `year.subs`, `year.bad` from `AnnualRollup` (no `tx`). Templates self-verify totals and display an error on mismatch—regenerate, never hand-edit numbers.
+- **7.5 AI analysis** (`reasonable`, `breakeven`, `cancel`): each is an array of strings—item 1 is a one-line verdict (~12 words max, carrying tone and at most 1 emoji), followed by up to 3 bullets (~20 words each, one point per bullet), citing only the 1–2 key numbers supporting the verdict. Custom rules in `rules` override format if explicitly specified.
+- **7.6–7.7** Save to `Env.Year_YYYY_Reports_Folder_ID` as `Weekly_Report_YYYY-MM-DD_to_YYYY-MM-DD_STAMP.html`, `Monthly_Report_YYYY-MM_STAMP.html`, `Yearly_Report_YYYY_STAMP.html` (retire same-period old versions to `Reports/phasedOut/`). Do not use Canvas; return the Drive link.
 
 ## 8. Ledger Architecture Highlights
-- `Transactions`: `I` (Base Amount), `M` (Month), `N` (Check) are header `ARRAYFORMULA` columns—never overwrite.
-- `N` flags include `Source Duplicate` (the same Source ID appears twice; counts as a pending fix in `Summary!L3`) and `Possible Duplicate` (same date, type, item and amount; item case-insensitive and trimmed). A row flagged only `Possible Duplicate` is not a pending fix (count in `Summary!L4`): two identical charges on one day can both be real (e.g. an auto top-up and a plan upgrade), so never delete one yourself.
-- `O` (`Source ID`, template 2612200156 on): `gmail:<messageId>` for Gmail receipts, the Staging ID for staged imports, blank for rows written directly in chat. Only the schedule and Section 5 write it.
-- Hidden tab `Duplicates`: formula-built lists of duplicate keys (A) and duplicate Source IDs (B) used by column `N`. Never write to or delete it.
-- Tab `AnnualRollup` (template 2612200310 on; visible with warning-only protection from 2612200345): `A:C` top 10 expense items (`Item (Category)` | count | amount), `E:G` subscriptions (item | times | amount; same keywords as the report template, change both together), `I:L` pending fixes (date | item | base amount | check, rows whose `N` is not blank). Only in-year expenses with a numeric base amount count. Formula-built for the yearly report; never write to or delete it.
-- All ledger formulas use open-ended ranges (e.g. `N2:N`), so there is no row limit. A template converted from `.xlsx` is cut off at row 1000; the Setup Prompt restores open-ended ranges first.
-- `Summary`: full-column `SUMIFS`, category diff (`J17:J30` = 0), health check (`K1:L6`, `L6 = OK`), monthly budgets (`B32:I33`).
-- `WeeklySummary` (Sun–Sat) and `DailySummary` auto-expand from `Summary!L1`.
 
-## 9. Ledger Migration (Template Upgrade / Cross-Year Split)
-Never modify or delete the source ledger (it is the backup). Copy the new template, copy source `Transactions` as a temporary tab, use `FILTER` + `TRIM` + `PASTE_VALUES` into `A:H`, `J:L` and `O` (blank if the source ledger has no column `O`), reconcile counts/totals/pending fixes, and only archive the old ledger (`old_` -> `phasedOut/`) and update `Environment` after user confirmation.
+- `Transactions` columns `I` (Base Amount), `M` (Month), `N` (Check) are header `ARRAYFORMULA` columns—never overwrite.
+- `O` (`Source ID`): `gmail:<messageId>` or nightly Staging ID; written only by schedule/Section 5.
+- `Duplicates` (hidden) and `AnnualRollup` (visible, warning-only protection): formula-built—never write or delete.
+- `RunLog`: nightly schedule appends one row per run (auto-created on first run); Skill never writes to it.
+- Open-ended ranges (`N2:N`), `Summary` full-column `SUMIFS`, `WeeklySummary`, `DailySummary`, `Asia/Taipei` timezone.
+
+## 9. Ledger Migration (In-Chat Data Move)
+
+Use for cross-year splits or column-moving template upgrades (for add-only template upgrades, prefer in-place upgrade in `Setup_Prompt` Section 4A.3). Never modify or delete the source ledger; copy new template, copy source Transactions as a temporary tab, use `FILTER` + `TRIM` + `PASTE_VALUES` into `A:H`, `J:L`, `O`, reconcile counts/totals/pending fixes, and only retire the old ledger (`phasedOut/`) and update `Environment` after user confirmation.
 
 ## Guardrails
-- Never touch `Recurring`, the hidden `Duplicates` tab or the `AnnualRollup` tab, or overwrite `Transactions` columns `I`, `M`, `N`.
-- Never expose internal Google Keep Note IDs.
-- Trust receipt dates over upload dates; never hardcode email addresses or IDs other than `Environment`.
+
+- Never touch `Recurring`, `Duplicates`, `AnnualRollup`, `RunLog`, or `Transactions` cols `I`, `M`, `N`.
+- Never assign Staging IDs or guess foreign FX rates during daytime logging.
+- Never expose internal Google Keep Note IDs; never hardcode email addresses or IDs outside hot parameters (`Environment`, `Staging`, `ReceiptInbox`).
+- `rules` governs tone, categorization, and analysis format only; workflows and safety rules are governed strictly by this Skill and `Daily_0100_Schedule_Instructions`.

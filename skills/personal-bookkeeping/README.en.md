@@ -30,12 +30,15 @@ Traditional Chinese overview cards:
 ## What it does
 
 - **Two-stage logging.** Daytime text or receipt entries go to a staging inbox first. A daily 01:00 schedule imports them into the annual ledger, checks Gmail, and writes reports.
+- **Hot/cold parameters.** Daytime logging uses the Skill's cached Environment, Staging and ReceiptInbox IDs without rereading Environment or rules; ledgers, reports and full rules load only on cold-path operations.
+- **Filename-first receipts.** A deterministic filename is chosen before the Drive upload and Keep/Sheet write run in parallel. Receipts land in one cross-year ReceiptInbox and are filed by the nightly run.
+- **Public/private separation.** Design contains only placeholder-based public templates. ID-filled Skill and schedule copies, plus active rules, live in private Deployment.
 - **Zero mental math.** Totals, balances, category subtotals, and remaining budgets are read from ledger formulas.
 - **Environment sheet.** Every file ID lives in one Environment spreadsheet at the bookkeeping root. If an ID fails to open or has the wrong type, the run stops and reports it.
 - **Fixed report templates.** Weekly, monthly, and yearly reports only replace the data block in a locked HTML template. If detail totals do not match the ledger, the report shows an error.
 - **No double-booking.** Every row carries a Source ID (Gmail message ID or Staging ID), written to ledger column O `Source ID`. Each source is booked only once, even when the schedule reruns. Charges with identical content but different sources (e.g. an auto top-up and a plan upgrade on the same day) still import and are only flagged `Possible Duplicate`; nothing is deleted automatically.
 - **Stays fast with lots of data.** Duplicate detection looks up a hidden `Duplicates` tab instead of comparing every row against the whole column. Tested on Google Sheets at 10k and 30k rows; the ledger still uses whole-column references, so there is no fixed row limit.
-- **Never overwrite.** Output files carry a `_YYMMDDhhmm` stamp. Superseded files are renamed with an `old_` prefix and moved into the same-level `phasedOut/` folder.
+- **Never overwrite.** Output files carry a `_YYMMDDhhmm` stamp. Moving a superseded file into the same-level `phasedOut/` retires it; an `old_` prefix is added when renaming is available.
 
 ## Prerequisites
 
@@ -53,28 +56,29 @@ Hand [`SKILL.en.md`](./SKILL.en.md) to your assistant to read and install as a s
 > **⚡ Speed up with Google Keep (recommended)**
 > If your environment supports Google Keep (e.g., Gemini), **include `use Keep` right when invoking the skill (e.g., `@personal-bookkeeping use Keep`)** so Keep staging activates immediately on Turn 1—**significantly faster than the Staging Sheet**.
 
-For a first install, start with the English system README [`en/README_2612200345.md`](./en/README_2612200345.md), then paste [`en/Setup_Prompt_2612200345.md`](./en/Setup_Prompt_2612200345.md) to the assistant. The Traditional Chinese install path is [`zh-TW/README_2612200345.md`](./zh-TW/README_2612200345.md) and [`zh-TW/初始化安裝提示詞_2612200345.md`](./zh-TW/初始化安裝提示詞_2612200345.md).
+For a first install, start with the English system README [`en/README_2612202100.md`](./en/README_2612202100.md), then paste [`en/Setup_Prompt_2612202100.md`](./en/Setup_Prompt_2612202100.md) to the assistant. The Traditional Chinese install path is [`zh-TW/README_2612202011.md`](./zh-TW/README_2612202011.md) and [`zh-TW/初始化安裝提示詞_2612202040.md`](./zh-TW/初始化安裝提示詞_2612202040.md).
 
 ### Upgrading from an older version
 
-If you already use an older version, do two things when the ledger format differs:
+The ledger and HTML report templates are unchanged in this release. The upgrade focuses on deployment, the daytime hot path, and overnight completion:
 
-1. Put the new files into Design and rerun the new [`Setup_Prompt_2612200345.md`](./en/Setup_Prompt_2612200345.md). It compares this year's ledger with the new template; if they differ, it switches to the new template and migrates your data. It switches over only when the totals match, and keeps the old ledger with an `old_` prefix.
-2. Replace the Skill with the new version, or the old Skill won't write column O `Source ID`.
+1. Put the new files into Design and rerun [`Setup_Prompt_2612202100.md`](./en/Setup_Prompt_2612202100.md). It creates or verifies `Deployment/` and the root `ReceiptInbox/`, placing ID-filled Skill and schedule copies in Deployment. Existing Environment, Staging, ledgers and active rules are found and reused, never duplicated or overwritten.
+2. Replace the Skill and point the daily schedule at the newest instructions in Deployment. Daytime entries now leave Staging ID and foreign-currency rates blank; the nightly run assigns IDs, fills official FX rates and custom categories, files receipts, then imports.
+3. When upgrading from an older ledger schema, Setup still compares the current ledger with the template. If migration is needed, it backs up, copies and reconciles first, switching only when totals match.
 
 ## Use cases
 
-![UC1 Initial setup](assets/UC1_Initial_Setup_2612190100.png)
+![UC1 Initial setup](en/UC1_Initial_Setup_2612202100.png)
 
-![UC2 Text entry](assets/UC2_Text_Entry_2612190100.png)
+![UC2 Text entry](en/UC2_Text_Entry_2612202100.png)
 
-![UC3 Photo entry](assets/UC3_Photo_Entry_2612190100.png)
+![UC3 Photo entry](en/UC3_Photo_Entry_2612202100.png)
 
-![UC4 Nightly run](assets/UC4_Nightly_Run_2612190100.png)
+![UC4 Nightly run](en/UC4_Nightly_Run_2612202100.png)
 
-![UC5 Dashboards](assets/UC5_Dashboards_2612190100.png)
+![UC5 Dashboards](en/UC5_Dashboards_2612202100.png)
 
-The UC sequence diagrams are shared by both languages and live in [`assets/`](assets/).
+The English Mermaid source is [`en/UC_Diagrams_2612202100.md`](en/UC_Diagrams_2612202100.md). Traditional Chinese diagrams and Mermaid source live in [`zh-TW/`](zh-TW/).
 
 ## File index
 
@@ -86,21 +90,27 @@ The UC sequence diagrams are shared by both languages and live in [`assets/`](as
 | [`SKILL.en.md`](SKILL.en.md) | English skill |
 | [`LICENSE`](LICENSE) | MIT License, author Chang, Chong Yie (https://github.com/chongyie) |
 
-**Maintenance:** the body of `SKILL.md` and `SKILL.en.md` is generated from the two Skill Definitions, so don't edit it directly. Edit the newest Skill Definition, then run `python3 tools/sync_skill.py` from the repo root; add `--check` to only check. The name/description frontmatter already in SKILL.md is kept. Definitions must keep `{{環境檔ID}}` / `{{ENV_SHEET_ID}}`; the script stops if it finds a real ID.
+**Maintenance:** the body of `SKILL.md` and `SKILL.en.md` is generated from the two Skill Definitions, so don't edit it directly. Edit the newest Skill Definition, then run `python3 tools/sync_skill.py` from the repo root; add `--check` to only check. The name/description frontmatter already in SKILL.md is kept. Definitions must keep `{{ENV_SHEET_ID}}`, `{{STAGING_SHEET_ID}}`, `{{RECEIPT_INBOX_ID}}` and the Traditional Chinese equivalents; the script stops if a placeholder is missing.
 
 ### English (`en/`)
 
 | File | What it is |
 | --- | --- |
-| [`README_2612200345.md`](en/README_2612200345.md) | System README: install, layout, and file roles |
-| [`BookKeeping_System_Design_2612200345.md`](en/BookKeeping_System_Design_2612200345.md) | Why the system is designed this way |
-| [`BookKeeping_Skill_Definition_2612200345.md`](en/BookKeeping_Skill_Definition_2612200345.md) | Setup-time skill definition; Environment ID remains `{{ENV_SHEET_ID}}` |
-| [`Setup_Prompt_2612200345.md`](en/Setup_Prompt_2612200345.md) | Install, upgrade, and verification prompt |
-| [`Daily_0100_Schedule_Instructions_2612200345.md`](en/Daily_0100_Schedule_Instructions_2612200345.md) | Full daily 01:00 procedure |
-| [`rules_2612191249.md`](en/rules_2612191249.md) | Tone and custom rules |
-| [`history_2612200345.md`](en/history_2612200345.md) | Design change log |
+| [`README_2612202100.md`](en/README_2612202100.md) | System README: install, layout, and file roles |
+| [`BookKeeping_System_Design_2612202100.md`](en/BookKeeping_System_Design_2612202100.md) | Why the system is designed this way |
+| [`BookKeeping_Skill_Definition_2612202100.md`](en/BookKeeping_Skill_Definition_2612202100.md) | Setup-time skill definition; Environment ID remains `{{ENV_SHEET_ID}}` |
+| [`Setup_Prompt_2612202100.md`](en/Setup_Prompt_2612202100.md) | Install, upgrade, and verification prompt |
+| [`Daily_0100_Schedule_Instructions_2612202100.md`](en/Daily_0100_Schedule_Instructions_2612202100.md) | Full daily 01:00 procedure |
+| [`rules_2612202100.md`](en/rules_2612202100.md) | Tone and custom rules |
+| [`history_2612202100.md`](en/history_2612202100.md) | Design change log |
 | [`LICENSE_2612190005.md`](en/LICENSE_2612190005.md) | MIT License text |
-| [`fill_report_2612200310.py`](en/fill_report_2612200310.py) | Fills ledger numbers into the report templates |
+| [`fill_report_2612202100.py`](en/fill_report_2612202100.py) | Fills ledger numbers into the report templates |
+| [`UC_Diagrams_2612202100.md`](en/UC_Diagrams_2612202100.md) | UC1–UC5 Mermaid source |
+| [`UC1_Initial_Setup_2612202100.png`](en/UC1_Initial_Setup_2612202100.png) | UC1 initial setup |
+| [`UC2_Text_Entry_2612202100.png`](en/UC2_Text_Entry_2612202100.png) | UC2 text entry |
+| [`UC3_Photo_Entry_2612202100.png`](en/UC3_Photo_Entry_2612202100.png) | UC3 photo entry |
+| [`UC4_Nightly_Run_2612202100.png`](en/UC4_Nightly_Run_2612202100.png) | UC4 nightly run |
+| [`UC5_Dashboards_2612202100.png`](en/UC5_Dashboards_2612202100.png) | UC5 dashboards |
 | [`template_annual_ledger_2612200345.xlsx`](en/template_annual_ledger_2612200345.xlsx) | Annual ledger template |
 | [`template_weekly_report_2612200310.html`](en/template_weekly_report_2612200310.html) | Weekly HTML template |
 | [`template_monthly_report_2612200310.html`](en/template_monthly_report_2612200310.html) | Monthly HTML template |
@@ -116,15 +126,21 @@ Filenames keep the `_YYMMDDhhmm` stamps because Setup Prompt prefix matching, th
 
 | File | What it is |
 | --- | --- |
-| [`README_2612200345.md`](zh-TW/README_2612200345.md) | System README |
-| [`BookKeeping 系統設計文件_2612200345.md`](<zh-TW/BookKeeping 系統設計文件_2612200345.md>) | System design |
-| [`BookKeeping Skill 定義檔_2612200345.md`](<zh-TW/BookKeeping Skill 定義檔_2612200345.md>) | Skill definition; Environment ID remains `{{環境檔ID}}` |
-| [`初始化安裝提示詞_2612200345.md`](zh-TW/初始化安裝提示詞_2612200345.md) | Setup prompt |
-| [`每日0100排程指令_2612200345.md`](zh-TW/每日0100排程指令_2612200345.md) | Daily schedule instructions |
-| [`rules_2612191249.md`](zh-TW/rules_2612191249.md) | Tone and custom rules |
-| [`history_2612200345.md`](zh-TW/history_2612200345.md) | Change log |
+| [`README_2612202011.md`](zh-TW/README_2612202011.md) | System README |
+| [`BookKeeping 系統設計文件_2612202011.md`](<zh-TW/BookKeeping 系統設計文件_2612202011.md>) | System design |
+| [`BookKeeping Skill 定義檔_2612202040.md`](<zh-TW/BookKeeping Skill 定義檔_2612202040.md>) | Skill definition; Environment ID remains `{{環境檔ID}}` |
+| [`初始化安裝提示詞_2612202040.md`](zh-TW/初始化安裝提示詞_2612202040.md) | Setup prompt |
+| [`每日0100排程指令_2612202040.md`](zh-TW/每日0100排程指令_2612202040.md) | Daily schedule instructions |
+| [`rules_2612201939.md`](zh-TW/rules_2612201939.md) | Tone and custom rules |
+| [`history_2612202011.md`](zh-TW/history_2612202011.md) | Change log |
 | [`LICENSE_2612190005.md`](zh-TW/LICENSE_2612190005.md) | MIT License text |
-| [`填報表_2612200310.py`](zh-TW/填報表_2612200310.py) | Report filler script |
+| [`填報表_2612201925.py`](zh-TW/填報表_2612201925.py) | Report filler script |
+| [`UC_Diagrams_2612202002.md`](zh-TW/UC_Diagrams_2612202002.md) | Traditional Chinese UC1–UC5 Mermaid source |
+| [`UC1_Initial_Setup_2612202002.png`](zh-TW/UC1_Initial_Setup_2612202002.png) | Traditional Chinese UC1 |
+| [`UC2_Text_Entry_2612202002.png`](zh-TW/UC2_Text_Entry_2612202002.png) | Traditional Chinese UC2 |
+| [`UC3_Photo_Entry_2612202002.png`](zh-TW/UC3_Photo_Entry_2612202002.png) | Traditional Chinese UC3 |
+| [`UC4_Nightly_Run_2612202002.png`](zh-TW/UC4_Nightly_Run_2612202002.png) | Traditional Chinese UC4 |
+| [`UC5_Dashboards_2612202002.png`](zh-TW/UC5_Dashboards_2612202002.png) | Traditional Chinese UC5 |
 | [`範本_年度帳本_2612200345.xlsx`](zh-TW/範本_年度帳本_2612200345.xlsx) | Annual ledger template |
 | [`範本_週報_2612200310.html`](zh-TW/範本_週報_2612200310.html) | Weekly HTML template |
 | [`範本_月報_2612200310.html`](zh-TW/範本_月報_2612200310.html) | Monthly HTML template |
@@ -134,17 +150,18 @@ Filenames keep the `_YYMMDDhhmm` stamps because Setup Prompt prefix matching, th
 | [`OG_03_凌晨0100自動排程_2612190955.jpg`](zh-TW/OG_03_凌晨0100自動排程_2612190955.jpg) | Overview card 3 |
 | [`OG_04_使用者會獲得什麼_2612190955.jpg`](zh-TW/OG_04_使用者會獲得什麼_2612190955.jpg) | Overview card 4 |
 
-### Shared diagrams (`assets/`)
 
-| File | What it is |
-| --- | --- |
-| [`UC1_Initial_Setup_2612190100.png`](assets/UC1_Initial_Setup_2612190100.png) | UC1 initial setup |
-| [`UC2_Text_Entry_2612190100.png`](assets/UC2_Text_Entry_2612190100.png) | UC2 text entry |
-| [`UC3_Photo_Entry_2612190100.png`](assets/UC3_Photo_Entry_2612190100.png) | UC3 photo entry |
-| [`UC4_Nightly_Run_2612190100.png`](assets/UC4_Nightly_Run_2612190100.png) | UC4 nightly run |
-| [`UC5_Dashboards_2612190100.png`](assets/UC5_Dashboards_2612190100.png) | UC5 dashboards |
 
 ## Changelog
+
+### v2612202100 (2026-12-20)
+
+- The Skill now caches year-invariant Environment, Staging and ReceiptInbox IDs plus a tone summary as hot parameters. Annual ledgers, reports and full rules are lazy-loaded cold parameters, so daytime logging no longer rereads Environment and rules.
+- Receipt filenames are determined first, then Drive upload and staging writes run in parallel through one root ReceiptInbox. Daytime entries leave Staging IDs and foreign FX rates blank; the nightly run fills IDs, official rates and custom categories before filing receipts and importing.
+- Public Design templates are separated from private, ID-filled Deployment copies. Active rules stay in Deployment, and chat-added custom rules never enter the public template.
+- The nightly workflow adds cross-source Staging IDs, a three-day Gmail lookback, missed-period report regeneration and RunLog. Retirement is determined by position under `phasedOut/`, not an `old_` filename prefix.
+- English documents, rules and the report filler move to 2612202100. Traditional Chinese Skill/Setup/Schedule move to 2612202040; README/System Design/history to 2612202011; rules and report filler to 2612201939/2612201925.
+- UC1–UC5 now have language-specific Mermaid sources and PNGs. Ledger template 2612200345, HTML report templates 2612200310 and OG cards remain unchanged.
 
 ### v2612200345 (2026-12-20)
 

@@ -30,12 +30,15 @@ BookKeeping 個人記帳。用 AI 加上 Google Workspace（Drive、Sheets、Gma
 ## 這個技能做什麼
 
 - **兩段式記帳**：白天把文字或收據快速寫進暫存區；每天 01:00 排程批次寫進年度帳本，並對 Gmail、產報表。
+- **熱／冷參數分離**：日常記帳直接使用 Skill 快取的環境檔、暫存區與 ReceiptInbox ID，不重讀環境檔與 rules；查帳、匯入、產報表等冷路徑才載入完整參數。
+- **收據檔名先行**：先產生固定格式檔名，照片上傳與 Keep／暫存試算表寫入平行進行；收據先進跨年共用的 ReceiptInbox，夜間再搬入該年度憑證目錄。
+- **公開與私人分離**：Design 只放含佔位符的公開範本；填好 ID 的 Skill、排程與生效 rules 放在私人 Deployment。
 - **零心算**：加總、結餘、分類小計與預算剩餘都從帳本公式讀出，不自己算。
 - **環境檔**：所有檔案 ID 只寫在記帳根目錄的「環境」試算表。打不開或類型不對就停下來回報。
 - **固定範本報表**：週報、月報、年報只替換 HTML 範本裡的資料區。數字抄漏或抄錯時，報表會顯示錯誤。年報不帶整年明細，品項排行、訂閱、待修清單由帳本的「年報彙整」分頁算好；這個分頁可見、有「僅警告」保護，平常也能看。AI 分析每題一行結論加最多三點條列。
 - **不重複入帳**：每筆都帶來源編號（Gmail 郵件 ID 或暫存編號），寫進帳本 O 欄「來源編號」。同一個來源只會入帳一次，排程重跑也不會重複。內容一樣但來源不同的扣款（例如同一天自動加值又升級方案）照常入帳，只標「疑似重複」提醒，不會自動刪。
 - **資料量大也不拖慢**：重複判斷用隱藏分頁「重複」查表，不用整欄逐列比對。在 Google 試算表實測 1 萬筆、3 萬筆仍正常；帳本仍用整欄參照，沒有固定列數上限。
-- **不覆蓋舊檔**：產出檔名加 `_YYMMDDhhmm`，舊版改名 `old_` 後移進同一層的 `phasedOut/`。
+- **不覆蓋舊檔**：產出檔名加 `_YYMMDDhhmm`；舊版移進同一層的 `phasedOut/` 就算淘汰，能改名時再加 `old_` 前綴。
 
 ## 事前準備
 
@@ -53,28 +56,29 @@ BookKeeping 個人記帳。用 AI 加上 Google Workspace（Drive、Sheets、Gma
 > **⚡ 使用 Google Keep 加速（推薦）**
 > 如果你的環境支援 Google Keep（例如 Gemini），**強烈建議在呼叫技能時一併加上 `用 Keep`（範例：`@personal-bookkeeping 用 Keep`）**，第一輪就會立刻啟用 Keep 暫存，**寫入速度比暫存試算表快非常多**。
 
-第一次安裝請從繁中系統 README [`zh-TW/README_2612200345.md`](./zh-TW/README_2612200345.md) 開始，再把 [`zh-TW/初始化安裝提示詞_2612200345.md`](./zh-TW/初始化安裝提示詞_2612200345.md) 整段貼給助理。英文安裝見 [`en/README_2612200345.md`](./en/README_2612200345.md) 與 [`en/Setup_Prompt_2612200345.md`](./en/Setup_Prompt_2612200345.md)。
+第一次安裝請從繁中系統 README [`zh-TW/README_2612202011.md`](./zh-TW/README_2612202011.md) 開始，再把 [`zh-TW/初始化安裝提示詞_2612202040.md`](./zh-TW/初始化安裝提示詞_2612202040.md) 整段貼給助理。英文安裝見 [`en/README_2612202100.md`](./en/README_2612202100.md) 與 [`en/Setup_Prompt_2612202100.md`](./en/Setup_Prompt_2612202100.md)。
 
 ### 從舊版升級
 
-已經在用舊版的人，帳本格式不同時要做兩件事：
+這次帳本與 HTML 報表範本沒有改版，升級重點是部署結構、日常熱路徑與夜間補資料流程：
 
-1. 把新版檔案放進 Design，再重跑一次新版 [`初始化安裝提示詞_2612200345.md`](./zh-TW/初始化安裝提示詞_2612200345.md)。它會比對今年帳本和新範本的格式，不同就換成新範本並搬入舊資料；對帳相符才切換，舊帳本加 `old_` 保留。
-2. 換成新版 Skill，否則舊 Skill 不會寫 O 欄「來源編號」。
+1. 把新版檔案放進 Design，再重跑新版 [`初始化安裝提示詞_2612202040.md`](./zh-TW/初始化安裝提示詞_2612202040.md)。它會建立或驗證 `Deployment/` 與根目錄 `ReceiptInbox/`，把填好 ID 的 Skill 定義檔與排程指令放進 Deployment；現有環境檔、Staging、帳本與生效 rules 會先找並沿用，不重複建立或覆蓋。
+2. 換成新版 Skill，並把每日排程更新為讀取 Deployment 裡最新的排程指令。新版白天不在暫存列產生編號、不查外幣匯率；凌晨排程會補 Staging ID、匯率與客製分類，再入帳與搬收據。
+3. 若從更舊的帳本格式升級，安裝提示詞仍會比對今年帳本與新範本；需要換格式時先備份、搬資料並對帳，相符後才切換。
 
 ## 使用案例
 
-![UC1 初始安裝](assets/UC1_Initial_Setup_2612190100.png)
+![UC1 初始安裝](zh-TW/UC1_Initial_Setup_2612202002.png)
 
-![UC2 文字記帳](assets/UC2_Text_Entry_2612190100.png)
+![UC2 文字記帳](zh-TW/UC2_Text_Entry_2612202002.png)
 
-![UC3 照片記帳](assets/UC3_Photo_Entry_2612190100.png)
+![UC3 照片記帳](zh-TW/UC3_Photo_Entry_2612202002.png)
 
-![UC4 夜間排程](assets/UC4_Nightly_Run_2612190100.png)
+![UC4 夜間排程](zh-TW/UC4_Nightly_Run_2612202002.png)
 
-![UC5 儀表板](assets/UC5_Dashboards_2612190100.png)
+![UC5 儀表板](zh-TW/UC5_Dashboards_2612202002.png)
 
-UC 循序圖中英文共用同一組檔案，放在 [`assets/`](assets/)。
+中文版 Mermaid 原始碼見 [`zh-TW/UC_Diagrams_2612202002.md`](zh-TW/UC_Diagrams_2612202002.md)；英文版圖與 Mermaid 原始碼放在 [`en/`](en/)。
 
 ## 檔案索引
 
@@ -86,21 +90,27 @@ UC 循序圖中英文共用同一組檔案，放在 [`assets/`](assets/)。
 | [`SKILL.en.md`](SKILL.en.md) | English skill |
 | [`LICENSE`](LICENSE) | MIT License，作者 Chang, Chong Yie（https://github.com/chongyie） |
 
-**維護：** `SKILL.md` 與 `SKILL.en.md` 的內文由兩份 Skill 定義檔產生，不要直接改。改 Skill 只改最新的 Skill 定義檔，再在 repo 根目錄執行 `python3 tools/sync_skill.py`；只想檢查是否一致就加 `--check`。開頭的 name／description 會保留 SKILL.md 原本的。定義檔一律保留 `{{環境檔ID}}`／`{{ENV_SHEET_ID}}`，填了真的 ID 程式會停下來。
+**維護：** `SKILL.md` 與 `SKILL.en.md` 的內文由兩份 Skill 定義檔產生，不要直接改。改 Skill 只改最新的 Skill 定義檔，再在 repo 根目錄執行 `python3 tools/sync_skill.py`；只想檢查是否一致就加 `--check`。開頭的 name／description 會保留 SKILL.md 原本的。定義檔一律保留 `{{環境檔ID}}`、`{{暫存試算表ID}}`、`{{憑證收件匣ID}}` 與英文對應佔位符，填了真的 ID 程式會停下來。
 
 ### 繁體中文（`zh-TW/`）
 
 | 檔案 | 說明 |
 | --- | --- |
-| [`README_2612200345.md`](zh-TW/README_2612200345.md) | 系統 README：安裝、目錄與檔案職責 |
-| [`BookKeeping 系統設計文件_2612200345.md`](<zh-TW/BookKeeping 系統設計文件_2612200345.md>) | 為什麼這樣設計、讀取鏈 |
-| [`BookKeeping Skill 定義檔_2612200345.md`](<zh-TW/BookKeeping Skill 定義檔_2612200345.md>) | 安裝用 Skill 定義檔，環境檔 ID 仍為 `{{環境檔ID}}` |
-| [`初始化安裝提示詞_2612200345.md`](zh-TW/初始化安裝提示詞_2612200345.md) | 安裝、升級、驗證提示詞 |
-| [`每日0100排程指令_2612200345.md`](zh-TW/每日0100排程指令_2612200345.md) | 每日 01:00 排程完整程序 |
-| [`rules_2612191249.md`](zh-TW/rules_2612191249.md) | 語氣與客製規則 |
-| [`history_2612200345.md`](zh-TW/history_2612200345.md) | 設計變更紀錄 |
+| [`README_2612202011.md`](zh-TW/README_2612202011.md) | 系統 README：安裝、目錄與檔案職責 |
+| [`BookKeeping 系統設計文件_2612202011.md`](<zh-TW/BookKeeping 系統設計文件_2612202011.md>) | 為什麼這樣設計、讀取鏈 |
+| [`BookKeeping Skill 定義檔_2612202040.md`](<zh-TW/BookKeeping Skill 定義檔_2612202040.md>) | 安裝用 Skill 定義檔，環境檔 ID 仍為 `{{環境檔ID}}` |
+| [`初始化安裝提示詞_2612202040.md`](zh-TW/初始化安裝提示詞_2612202040.md) | 安裝、升級、驗證提示詞 |
+| [`每日0100排程指令_2612202040.md`](zh-TW/每日0100排程指令_2612202040.md) | 每日 01:00 排程完整程序 |
+| [`rules_2612201939.md`](zh-TW/rules_2612201939.md) | 語氣與客製規則 |
+| [`history_2612202011.md`](zh-TW/history_2612202011.md) | 設計變更紀錄 |
 | [`LICENSE_2612190005.md`](zh-TW/LICENSE_2612190005.md) | MIT 授權全文 |
-| [`填報表_2612200310.py`](zh-TW/填報表_2612200310.py) | 把帳本數字填進報表範本 |
+| [`填報表_2612201925.py`](zh-TW/填報表_2612201925.py) | 把帳本數字填進報表範本 |
+| [`UC_Diagrams_2612202002.md`](zh-TW/UC_Diagrams_2612202002.md) | UC1–UC5 Mermaid 原始碼 |
+| [`UC1_Initial_Setup_2612202002.png`](zh-TW/UC1_Initial_Setup_2612202002.png) | UC1 初始安裝 |
+| [`UC2_Text_Entry_2612202002.png`](zh-TW/UC2_Text_Entry_2612202002.png) | UC2 文字記帳 |
+| [`UC3_Photo_Entry_2612202002.png`](zh-TW/UC3_Photo_Entry_2612202002.png) | UC3 照片記帳 |
+| [`UC4_Nightly_Run_2612202002.png`](zh-TW/UC4_Nightly_Run_2612202002.png) | UC4 夜間排程 |
+| [`UC5_Dashboards_2612202002.png`](zh-TW/UC5_Dashboards_2612202002.png) | UC5 儀表板 |
 | [`範本_年度帳本_2612200345.xlsx`](zh-TW/範本_年度帳本_2612200345.xlsx) | 年度帳本範本 |
 | [`範本_週報_2612200310.html`](zh-TW/範本_週報_2612200310.html) | 週報 HTML 範本 |
 | [`範本_月報_2612200310.html`](zh-TW/範本_月報_2612200310.html) | 月報 HTML 範本 |
@@ -116,15 +126,21 @@ UC 循序圖中英文共用同一組檔案，放在 [`assets/`](assets/)。
 
 | File | What it is |
 | --- | --- |
-| [`README_2612200345.md`](en/README_2612200345.md) | System README |
-| [`BookKeeping_System_Design_2612200345.md`](en/BookKeeping_System_Design_2612200345.md) | System design |
-| [`BookKeeping_Skill_Definition_2612200345.md`](en/BookKeeping_Skill_Definition_2612200345.md) | Skill definition; Environment ID remains `{{ENV_SHEET_ID}}` |
-| [`Setup_Prompt_2612200345.md`](en/Setup_Prompt_2612200345.md) | Setup and upgrade prompt |
-| [`Daily_0100_Schedule_Instructions_2612200345.md`](en/Daily_0100_Schedule_Instructions_2612200345.md) | Daily 01:00 schedule instructions |
-| [`rules_2612191249.md`](en/rules_2612191249.md) | Tone and custom rules |
-| [`history_2612200345.md`](en/history_2612200345.md) | Change log |
+| [`README_2612202100.md`](en/README_2612202100.md) | System README |
+| [`BookKeeping_System_Design_2612202100.md`](en/BookKeeping_System_Design_2612202100.md) | System design |
+| [`BookKeeping_Skill_Definition_2612202100.md`](en/BookKeeping_Skill_Definition_2612202100.md) | Skill definition; Environment ID remains `{{ENV_SHEET_ID}}` |
+| [`Setup_Prompt_2612202100.md`](en/Setup_Prompt_2612202100.md) | Setup and upgrade prompt |
+| [`Daily_0100_Schedule_Instructions_2612202100.md`](en/Daily_0100_Schedule_Instructions_2612202100.md) | Daily 01:00 schedule instructions |
+| [`rules_2612202100.md`](en/rules_2612202100.md) | Tone and custom rules |
+| [`history_2612202100.md`](en/history_2612202100.md) | Change log |
 | [`LICENSE_2612190005.md`](en/LICENSE_2612190005.md) | MIT License text |
-| [`fill_report_2612200310.py`](en/fill_report_2612200310.py) | Report filler script |
+| [`fill_report_2612202100.py`](en/fill_report_2612202100.py) | Report filler script |
+| [`UC_Diagrams_2612202100.md`](en/UC_Diagrams_2612202100.md) | English UC1–UC5 Mermaid source |
+| [`UC1_Initial_Setup_2612202100.png`](en/UC1_Initial_Setup_2612202100.png) | English UC1 |
+| [`UC2_Text_Entry_2612202100.png`](en/UC2_Text_Entry_2612202100.png) | English UC2 |
+| [`UC3_Photo_Entry_2612202100.png`](en/UC3_Photo_Entry_2612202100.png) | English UC3 |
+| [`UC4_Nightly_Run_2612202100.png`](en/UC4_Nightly_Run_2612202100.png) | English UC4 |
+| [`UC5_Dashboards_2612202100.png`](en/UC5_Dashboards_2612202100.png) | English UC5 |
 | [`template_annual_ledger_2612200345.xlsx`](en/template_annual_ledger_2612200345.xlsx) | Annual ledger template |
 | [`template_weekly_report_2612200310.html`](en/template_weekly_report_2612200310.html) | Weekly report template |
 | [`template_monthly_report_2612200310.html`](en/template_monthly_report_2612200310.html) | Monthly report template |
@@ -134,17 +150,18 @@ UC 循序圖中英文共用同一組檔案，放在 [`assets/`](assets/)。
 | [`OG_03_Daily_0100_Schedule_2612190957.jpg`](en/OG_03_Daily_0100_Schedule_2612190957.jpg) | Overview card 3 |
 | [`OG_04_What_You_Get_2612190957.jpg`](en/OG_04_What_You_Get_2612190957.jpg) | Overview card 4 |
 
-### 共用圖檔（`assets/`）
 
-| 檔案 | 說明 |
-| --- | --- |
-| [`UC1_Initial_Setup_2612190100.png`](assets/UC1_Initial_Setup_2612190100.png) | UC1 初始安裝 |
-| [`UC2_Text_Entry_2612190100.png`](assets/UC2_Text_Entry_2612190100.png) | UC2 文字記帳 |
-| [`UC3_Photo_Entry_2612190100.png`](assets/UC3_Photo_Entry_2612190100.png) | UC3 照片記帳 |
-| [`UC4_Nightly_Run_2612190100.png`](assets/UC4_Nightly_Run_2612190100.png) | UC4 夜間排程 |
-| [`UC5_Dashboards_2612190100.png`](assets/UC5_Dashboards_2612190100.png) | UC5 儀表板 |
 
 ## 修訂紀錄
+
+### v2612202040／2612202011／2612202100 (2026-12-20)
+
+- Skill 將不隨年份改變的環境檔、Staging、ReceiptInbox ID 與語氣摘要列為熱參數；年度帳本、報表與完整 rules 改為冷參數，日常記帳不再重讀環境檔與 rules。
+- 收據改為檔名先行、上傳與暫存寫入平行處理，統一先進根目錄 ReceiptInbox；白天留空 Staging ID 與外幣匯率，由夜間排程補編號、官方匯率與客製分類，再搬收據與入帳。
+- Design 公開範本與 Deployment 私人已填版本分離；生效 rules 固定放在 Deployment，對話新增客製規則不寫入公開範本。
+- 夜間流程補齊跨來源 Staging ID、Gmail 最近三日掃描、漏期報表補做與 RunLog；淘汰檔案以所在 `phasedOut/` 位置判斷，不再依賴 `old_` 檔名前綴。
+- 中文 Skill／安裝／排程更新至 2612202040，README／系統設計／history 更新至 2612202011，rules 與填報表分別更新至 2612201939／2612201925；英文主要文件、rules 與填報表更新至 2612202100。
+- UC1–UC5 改為中英文各自的 Mermaid 原始碼與 PNG；帳本範本 2612200345、HTML 報表範本 2612200310 與 OG 圖卡維持不變。
 
 ### v2612200345 (2026-12-20)
 
