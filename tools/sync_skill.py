@@ -16,15 +16,32 @@ import glob, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKILL_DIR = os.path.join(ROOT, "skills", "personal-bookkeeping")
 
-# 每種語言：定義檔路徑樣式、輸出檔、SKILL 內容所在的標題、環境檔 ID 佔位字、環境檔那一行開頭、外掛版補充
+
+def normalize(text):
+    """清除 Google Docs Markdown 匯出多餘的跳脫，保留 fenced code 原文。
+    Remove presentation-only Google Docs escapes, leaving fenced code untouched."""
+    out, fenced = [], False
+    for line in text.splitlines():
+        if line.lstrip().startswith("```"):
+            fenced = not fenced
+            out.append(line.rstrip())
+        else:
+            out.append((line if fenced else re.sub(r"\\([`*_{}\[\]()#+\-.!_>~|:=])", r"\1", line)).rstrip())
+    return "\n".join(out)
+
+
+# 每種語言：定義檔路徑樣式、輸出檔、內容標題、熱參數佔位字、舊版外掛補充設定。
+# English 2100+ uses Overview rather than a full frontmatter block.
 JOBS = [
     {
         "glob": os.path.join(SKILL_DIR, "zh-TW", "BookKeeping Skill 定義檔_*.md"),
         "out": os.path.join(SKILL_DIR, "SKILL.md"),
         "heading": "SKILL.md 完整內容",
+        "mode": "full",
+        "placeholders": ("{{環境檔ID}}", "{{暫存試算表ID}}", "{{憑證收件匣ID}}"),
+        "plugin_marker": "外掛版",
         "placeholder": "{{環境檔ID}}",
         "id_line": "- 環境檔 ID：",
-        "note_start": "- 外掛版補充",
         "note": (
             "- 外掛版補充（以 Claude Code 外掛安裝時才會用到）：上面的環境檔 ID 還是 {{環境檔ID}} 時，"
             "先在 Google Drive 搜尋記帳根目錄底下、檔名就是「環境」（英文版叫 Environment，不是 old_ 開頭）的試算表；"
@@ -35,10 +52,13 @@ JOBS = [
     {
         "glob": os.path.join(SKILL_DIR, "en", "BookKeeping_Skill_Definition_*.md"),
         "out": os.path.join(SKILL_DIR, "SKILL.en.md"),
-        "heading": "Full `SKILL.md` Content",
+        "heading": "Overview",
+        "legacy_heading": "Full `SKILL.md` Content",
+        "mode": "overview",
+        "placeholders": ("{{ENV_SHEET_ID}}", "{{STAGING_SHEET_ID}}", "{{RECEIPT_INBOX_ID}}"),
+        "plugin_marker": "Claude Code plugin",
         "placeholder": "{{ENV_SHEET_ID}}",
         "id_line": "- Environment Sheet ID:",
-        "note_start": "- Plugin note",
         "note": (
             "- Plugin note (only used when installed as a Claude Code plugin): if the Environment Sheet ID above "
             "is still `{{ENV_SHEET_ID}}`, first search Google Drive for a spreadsheet named exactly `Environment` "
@@ -59,30 +79,54 @@ def newest(pattern):
 
 
 def build(text, job):
-    # 標題的 # 層級或粗體可能隨匯出方式不同，只比對文字 / match the heading text, ignoring # level and bold
+    text = normalize(text)
     all_lines = text.splitlines()
     plain = lambda l: l.strip().lstrip("#").strip().strip("*").strip()
+    headings = [job["heading"]]
+    if job.get("legacy_heading"):
+        headings.append(job["legacy_heading"])
     idx = next((i for i, l in enumerate(all_lines)
-                if l.lstrip().startswith("#") and plain(l) == job["heading"]), None)
+                if l.lstrip().startswith("#") and plain(l) in headings), None)
     if idx is None:
-        sys.exit("找不到標題 / heading not found: " + job["heading"])
+        sys.exit("找不到標題 / heading not found: " + " / ".join(headings))
     lines = all_lines[idx + 1:]
-    start = next(i for i, l in enumerate(lines) if l.strip() == "---")
-    lines = lines[start:]
-    # 去掉包住 SKILL 內容的 ``` 圍欄 / drop the code fence around the SKILL content
-    end = next(i for i, l in enumerate(lines[1:], 1) if l.strip() == "---")
-    rest = lines[end + 1:]
-    if rest and rest[0].strip().startswith("```"):
-        rest = rest[1:]
-    while rest and rest[-1].strip() in ("", "```"):
-        rest.pop()
-    out = lines[: end + 1] + rest
+
+    if job["mode"] == "full":
+        start = next((i for i, l in enumerate(lines) if l.strip() == "---"), None)
+        if start is None:
+            sys.exit("找不到 frontmatter / frontmatter not found")
+        lines = lines[start:]
+        end = next((i for i, l in enumerate(lines[1:], 1) if l.strip() == "---"), None)
+        if end is None:
+            sys.exit("frontmatter 未結束 / unterminated frontmatter")
+        rest = lines[end + 1:]
+        if rest and rest[0].strip().startswith("```"):
+            rest = rest[1:]
+        while rest and rest[-1].strip() in ("", "```"):
+            rest.pop()
+        out = lines[: end + 1] + rest
+    else:
+        # 新版英文定義檔把 Metadata 與內文分開；內文由 Overview 起，
+        # repo frontmatter 沿用現有 SKILL.en.md，標題下降一層作為 SKILL 章節。
+        while lines and not lines[0].strip():
+            lines.pop(0)
+        body = ["# personal-bookkeeping", ""]
+        for line in lines:
+            m = re.match(r"^(#{1,5})\s+\*\*(.*?)\*\*\s*$", line)
+            if m:
+                line = "#" + m.group(1) + " " + m.group(2)
+            elif line.startswith("* "):
+                line = "- " + line[2:]
+            body.append(line)
+        out = body
+
     body = "\n".join(out)
-    if job["placeholder"] not in body:
-        sys.exit("定義檔裡沒有 %s，可能填了真的環境檔 ID，請換回佔位字再發行 / real ID found, restore the placeholder"
-                 % job["placeholder"])
-    # 定義檔還沒有外掛版補充時，加在環境檔 ID 那一行後面 / add the plugin note if missing
-    if not any(l.startswith(job["note_start"]) for l in out):
+    for placeholder in job["placeholders"]:
+        if placeholder not in body:
+            sys.exit("定義檔裡沒有 %s，可能填了真的 ID，請換回佔位字再發行 / real ID found, restore the placeholder"
+                     % placeholder)
+    # 新版已內建外掛搜尋 Environment 的規則；只有舊定義檔缺少時才補。
+    if not any(job["plugin_marker"] in l for l in out):
         for i, l in enumerate(out):
             if l.startswith(job["id_line"]) and job["placeholder"] in l:
                 out.insert(i + 1, job["note"])
@@ -109,8 +153,10 @@ def keep_frontmatter(result, current):
         return result
     old_fm, _ = frontmatter_split(current)
     new_fm, body = frontmatter_split(result)
-    if not old_fm or not new_fm:
+    if not old_fm:
         return result
+    if not new_fm:
+        return "\n".join(old_fm + [""] + body).rstrip() + "\n"
     return "\n".join(old_fm + body).rstrip() + "\n"
 
 
