@@ -10,6 +10,15 @@ BookKeeping 個人記帳。用 AI 加上 Google Workspace（Drive、Sheets、Gma
 
 英文說明見 [README.en.md](README.en.md)，英文流程見 [`SKILL.en.md`](SKILL.en.md)。英文 OG 總覽卡在 [`en/`](en/) 目錄。
 
+## 為什麼做這個專案
+
+軟體開發進入新的時代。以前是公開原始碼，讓人下載安裝；現在 AI 能自己寫程式，可以改成**公開設計**：公開概念、設計想法和參考設計，讓每個人的 AI agent 依這些大要，做出適合自己環境的版本。
+
+為什麼拿記帳來示範：在這個 repo 裡，只有它稱得上一個系統，有暫存、帳本、憑證三個資料層，加上每天凌晨無人值守的排程；其他都只是提示詞分享。我們相信，付費的大語言模型加上免費的資源，就能做出相當好用的應用。
+
+- **直接用參考設計：**用 Google 服務的人，照下面「怎麼用」安裝。
+- **做自己的版本：**把系統 README 與系統設計文件交給你的 AI agent，請它依你用的平台改寫。完整說明見 [`zh-TW/README_2612211309.md`](zh-TW/README_2612211309.md) 的「為什麼做這個專案」與「使用其他 AI agent」。
+
 ## 總覽卡
 
 ![系統目的與 Workspace 角色](zh-TW/OG_01_System_Purpose_and_Workspace_Roles_2612190955.jpg)
@@ -54,7 +63,7 @@ BookKeeping 個人記帳。用 AI 加上 Google Workspace（Drive、Sheets、Gma
 | 月報 | <img src="zh-TW/Report_Monthly_1_Overview_2612210100.png" width="260"> | <img src="zh-TW/Report_Monthly_2_AI_Analysis_2612210100.png" width="260"> |
 | 年報 | <img src="zh-TW/Report_Yearly_1_Overview_2612210100.png" width="260"> | <img src="zh-TW/Report_Yearly_2_AI_Analysis_2612210100.png" width="260"> |
 
-英文版畫面在 [README.en.md](README.en.md#report-examples)。各報表的呈現重點與前期資料從哪來，見系統 README [`zh-TW/README_2612211256.md`](zh-TW/README_2612211256.md) 的「報表範例與呈現重點」。
+英文版畫面在 [README.en.md](README.en.md#report-examples)。各報表的呈現重點與前期資料從哪來，見系統 README [`zh-TW/README_2612211309.md`](zh-TW/README_2612211309.md) 的「報表範例與呈現重點」。
 
 ## 事前準備
 
@@ -72,7 +81,7 @@ BookKeeping 個人記帳。用 AI 加上 Google Workspace（Drive、Sheets、Gma
 > **⚡ 使用 Google Keep 加速（推薦）**
 > 如果你的環境支援 Google Keep（例如 Gemini），**強烈建議在呼叫技能時一併加上 `用 Keep`（範例：`@personal-bookkeeping 用 Keep`）**，第一輪就會立刻啟用 Keep 暫存，**寫入速度比暫存試算表快非常多**。
 
-第一次安裝請從繁中系統 README [`zh-TW/README_2612211256.md`](./zh-TW/README_2612211256.md) 開始，再把 [`zh-TW/Setup_Prompt_2612211256.md`](./zh-TW/Setup_Prompt_2612211256.md) 整段貼給助理。英文安裝見 [`en/README_2612210100.md`](./en/README_2612210100.md) 與 [`en/Setup_Prompt_2612210100.md`](./en/Setup_Prompt_2612210100.md)。
+第一次安裝請從繁中系統 README [`zh-TW/README_2612211309.md`](./zh-TW/README_2612211309.md) 開始，再把 [`zh-TW/Setup_Prompt_2612211256.md`](./zh-TW/Setup_Prompt_2612211256.md) 整段貼給助理。英文安裝見 [`en/README_2612210100.md`](./en/README_2612210100.md) 與 [`en/Setup_Prompt_2612210100.md`](./en/Setup_Prompt_2612210100.md)。
 
 ### 從舊版升級
 
@@ -112,13 +121,13 @@ BookKeeping 個人記帳。用 AI 加上 Google Workspace（Drive、Sheets、Gma
 
 | 檔案 | 說明 |
 | --- | --- |
-| [`README_2612211256.md`](zh-TW/README_2612211256.md) | 系統 README：安裝、目錄、檔案職責、報表範例 |
+| [`README_2612211309.md`](zh-TW/README_2612211309.md) | 系統 README：安裝、目錄、檔案職責、報表範例 |
 | [`BookKeeping_System_Design_2612211256.md`](zh-TW/BookKeeping_System_Design_2612211256.md) | 為什麼這樣設計、讀取鏈 |
 | [`BookKeeping_Skill_Definition_2612211256.md`](zh-TW/BookKeeping_Skill_Definition_2612211256.md) | 安裝用 Skill 定義檔，熱參數仍為 `{{環境檔ID}}` 等佔位符 |
 | [`Setup_Prompt_2612211256.md`](zh-TW/Setup_Prompt_2612211256.md) | 安裝、升級、驗證提示詞 |
 | [`Daily_0100_Schedule_Instructions_2612211256.md`](zh-TW/Daily_0100_Schedule_Instructions_2612211256.md) | 每日 01:00 排程完整程序 |
 | [`rules_2612211256.md`](zh-TW/rules_2612211256.md) | 語氣與客製規則 |
-| [`history_2612211301.md`](zh-TW/history_2612211301.md) | 設計變更紀錄 |
+| [`history_2612211309.md`](zh-TW/history_2612211309.md) | 設計變更紀錄 |
 | [`LICENSE_2612211256.md`](zh-TW/LICENSE_2612211256.md) | MIT + NO CLAUDE 授權全文（MITNC-1.0） |
 | [`fill_report_2612210100.py`](zh-TW/fill_report_2612210100.py) | 把帳本數字填進報表範本（bk-report-2） |
 | [`UC_Diagrams_2612211256.md`](zh-TW/UC_Diagrams_2612211256.md) | UC1–UC5 Mermaid 原始碼 |
@@ -183,10 +192,10 @@ BookKeeping 個人記帳。用 AI 加上 Google Workspace（Drive、Sheets、Gma
 ### v2612211256 (2026-12-21)
 
 - 授權改成 MIT + NO CLAUDE License（MITNC-1.0）；說法從「開源」改成「公開設計」。
-- 中文版文件全部改成 .md（README、系統設計、Skill 定義、安裝提示詞、排程指令、rules、LICENSE、UC_Diagrams；history 為 2612211301）。Skill 定義檔裡的 SKILL.md 內容放在程式碼區塊裡，整塊複製就能用。
+- 中文版文件全部改成 .md（README 與 history 為 2612211309，其他為 2612211256）。Skill 定義檔裡的 SKILL.md 內容放在程式碼區塊裡，整塊複製就能用。
 - rules 改成有版號的 `rules_YYMMDDhhmm.md`：改規則就另存新版，生效的是 Deployment 裡版號最新的那份。
 - Skill 新增第 5A 節「修改或刪除一筆記錄」：先確認再寫；已入帳的刪除不刪列，金額改 0 並保留來源編號，避免排程把同一封信重複入帳。
-- README 重寫：新增設計前提（付費 LLM＋免費資源）、核心原則，以及換到其他 AI（Gemini、Grok／GPT、Claude）的建議做法。
+- 技能首頁新增「為什麼做這個專案」。系統 README 重寫：新增為什麼拿記帳來示範、設計前提（付費 LLM＋免費資源）、核心原則，以及換到其他 AI（Gemini、Grok／GPT、Claude）的建議做法。
 - 英文版 `en/` 尚未更新，仍是 2612210100。
 
 ### v2612210100 (2026-12-21)
