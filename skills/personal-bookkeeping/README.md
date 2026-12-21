@@ -21,7 +21,7 @@ BookKeeping 個人記帳。用 AI 加上 Google Workspace（Drive、Sheets、Gma
 
 ## 總覽卡
 
-![系統目的與 Workspace 角色](zh-TW/OG_01_System_Purpose_and_Workspace_Roles_2612190955.jpg)
+![系統目的與 Workspace 角色](zh-TW/OG_01_System_Purpose_and_Workspace_Roles_2612211316.jpg)
 
 ![每天怎麼記帳](zh-TW/OG_02_Daily_Bookkeeping_Workflow_2612191727.jpg)
 
@@ -31,7 +31,7 @@ BookKeeping 個人記帳。用 AI 加上 Google Workspace（Drive、Sheets、Gma
 
 英文總覽卡：
 
-- [OG_01 Purpose and Google Workspace](en/OG_01_Purpose_and_Google_Workspace_2612190957.jpg)
+- [OG_01 Purpose and Google Workspace](en/OG_01_Purpose_and_Google_Workspace_2612211316.jpg)
 - [OG_02 How to Log Expenses](en/OG_02_How_to_Log_Expenses_2612191727.jpg)
 - [OG_03 Daily 01:00 Schedule](en/OG_03_Daily_0100_Schedule_2612190957.jpg)
 - [OG_04 What You Get](en/OG_04_What_You_Get_2612190957.jpg)
@@ -122,12 +122,12 @@ BookKeeping 個人記帳。用 AI 加上 Google Workspace（Drive、Sheets、Gma
 | 檔案 | 說明 |
 | --- | --- |
 | [`README_2612211309.md`](zh-TW/README_2612211309.md) | 系統 README：安裝、目錄、檔案職責、報表範例 |
-| [`BookKeeping_System_Design_2612211256.md`](zh-TW/BookKeeping_System_Design_2612211256.md) | 為什麼這樣設計、讀取鏈 |
+| [`BookKeeping_System_Design_2612211316.md`](zh-TW/BookKeeping_System_Design_2612211316.md) | 為什麼這樣設計、讀取鏈 |
 | [`BookKeeping_Skill_Definition_2612211256.md`](zh-TW/BookKeeping_Skill_Definition_2612211256.md) | 安裝用 Skill 定義檔，熱參數仍為 `{{環境檔ID}}` 等佔位符 |
 | [`Setup_Prompt_2612211256.md`](zh-TW/Setup_Prompt_2612211256.md) | 安裝、升級、驗證提示詞 |
 | [`Daily_0100_Schedule_Instructions_2612211256.md`](zh-TW/Daily_0100_Schedule_Instructions_2612211256.md) | 每日 01:00 排程完整程序 |
 | [`rules_2612211256.md`](zh-TW/rules_2612211256.md) | 語氣與客製規則 |
-| [`history_2612211309.md`](zh-TW/history_2612211309.md) | 設計變更紀錄 |
+| [`history_2612211316.md`](zh-TW/history_2612211316.md) | 設計變更紀錄 |
 | [`LICENSE_2612211256.md`](zh-TW/LICENSE_2612211256.md) | MIT + NO CLAUDE 授權全文（MITNC-1.0） |
 | [`fill_report_2612210100.py`](zh-TW/fill_report_2612210100.py) | 把帳本數字填進報表範本（bk-report-2） |
 | [`UC_Diagrams_2612211256.md`](zh-TW/UC_Diagrams_2612211256.md) | UC1–UC5 Mermaid 原始碼 |
@@ -146,7 +146,7 @@ BookKeeping 個人記帳。用 AI 加上 Google Workspace（Drive、Sheets、Gma
 | [`Report_Monthly_2_AI_Analysis_2612210100.png`](zh-TW/Report_Monthly_2_AI_Analysis_2612210100.png) | 月報手機畫面：AI 分析（假資料） |
 | [`Report_Yearly_1_Overview_2612210100.png`](zh-TW/Report_Yearly_1_Overview_2612210100.png) | 年報手機畫面：第一頁（假資料） |
 | [`Report_Yearly_2_AI_Analysis_2612210100.png`](zh-TW/Report_Yearly_2_AI_Analysis_2612210100.png) | 年報手機畫面：AI 分析（假資料） |
-| [`OG_01_System_Purpose_and_Workspace_Roles_2612190955.jpg`](zh-TW/OG_01_System_Purpose_and_Workspace_Roles_2612190955.jpg) | 總覽卡 1 |
+| [`OG_01_System_Purpose_and_Workspace_Roles_2612211316.jpg`](zh-TW/OG_01_System_Purpose_and_Workspace_Roles_2612211316.jpg) | 總覽卡 1 |
 | [`OG_02_Daily_Bookkeeping_Workflow_2612191727.jpg`](zh-TW/OG_02_Daily_Bookkeeping_Workflow_2612191727.jpg) | 總覽卡 2 |
 | [`OG_03_Nightly_0100_Schedule_2612190955.jpg`](zh-TW/OG_03_Nightly_0100_Schedule_2612190955.jpg) | 總覽卡 3 |
 | [`OG_04_What_You_Get_2612190955.jpg`](zh-TW/OG_04_What_You_Get_2612190955.jpg) | 總覽卡 4 |
@@ -182,7 +182,7 @@ BookKeeping 個人記帳。用 AI 加上 Google Workspace（Drive、Sheets、Gma
 | [`Report_Monthly_2_AI_Analysis_2612210100.png`](en/Report_Monthly_2_AI_Analysis_2612210100.png) | Monthly report, AI analysis (sample data) |
 | [`Report_Yearly_1_Overview_2612210100.png`](en/Report_Yearly_1_Overview_2612210100.png) | Yearly report, first screen (sample data) |
 | [`Report_Yearly_2_AI_Analysis_2612210100.png`](en/Report_Yearly_2_AI_Analysis_2612210100.png) | Yearly report, AI analysis (sample data) |
-| [`OG_01_Purpose_and_Google_Workspace_2612190957.jpg`](en/OG_01_Purpose_and_Google_Workspace_2612190957.jpg) | Overview card 1 |
+| [`OG_01_Purpose_and_Google_Workspace_2612211316.jpg`](en/OG_01_Purpose_and_Google_Workspace_2612211316.jpg) | Overview card 1 |
 | [`OG_02_How_to_Log_Expenses_2612191727.jpg`](en/OG_02_How_to_Log_Expenses_2612191727.jpg) | Overview card 2 |
 | [`OG_03_Daily_0100_Schedule_2612190957.jpg`](en/OG_03_Daily_0100_Schedule_2612190957.jpg) | Overview card 3 |
 | [`OG_04_What_You_Get_2612190957.jpg`](en/OG_04_What_You_Get_2612190957.jpg) | Overview card 4 |
@@ -191,8 +191,8 @@ BookKeeping 個人記帳。用 AI 加上 Google Workspace（Drive、Sheets、Gma
 
 ### v2612211256 (2026-12-21)
 
-- 授權改成 MIT + NO CLAUDE License（MITNC-1.0）；說法從「開源」改成「公開設計」。
-- 中文版文件全部改成 .md（README 與 history 為 2612211309，其他為 2612211256）。Skill 定義檔裡的 SKILL.md 內容放在程式碼區塊裡，整塊複製就能用。
+- 授權改成 MIT + NO CLAUDE License（MITNC-1.0）；說法統一改稱「公開設計」，OG_01 總覽卡（中英文）的「OPEN SOURCE／開源」字樣一併換掉（2612211316）。
+- 中文版文件全部改成 .md（README 為 2612211309，系統設計與 history 為 2612211316，其他為 2612211256）。Skill 定義檔裡的 SKILL.md 內容放在程式碼區塊裡，整塊複製就能用。
 - rules 改成有版號的 `rules_YYMMDDhhmm.md`：改規則就另存新版，生效的是 Deployment 裡版號最新的那份。
 - Skill 新增第 5A 節「修改或刪除一筆記錄」：先確認再寫；已入帳的刪除不刪列，金額改 0 並保留來源編號，避免排程把同一封信重複入帳。
 - 技能首頁新增「為什麼做這個專案」。系統 README 重寫：新增為什麼拿記帳來示範、設計前提（付費 LLM＋免費資源）、核心原則，以及換到其他 AI（Gemini、Grok／GPT、Claude）的建議做法。

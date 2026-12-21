@@ -21,7 +21,7 @@ Why bookkeeping: in this repo it is the only thing that counts as a system, with
 
 ## Overview cards
 
-![Purpose and Google Workspace](en/OG_01_Purpose_and_Google_Workspace_2612190957.jpg)
+![Purpose and Google Workspace](en/OG_01_Purpose_and_Google_Workspace_2612211316.jpg)
 
 ![How to log expenses](en/OG_02_How_to_Log_Expenses_2612191727.jpg)
 
@@ -31,7 +31,7 @@ Why bookkeeping: in this repo it is the only thing that counts as a system, with
 
 Traditional Chinese overview cards:
 
-- [OG_01 系統目的與 Workspace 角色](zh-TW/OG_01_System_Purpose_and_Workspace_Roles_2612190955.jpg)
+- [OG_01 系統目的與 Workspace 角色](zh-TW/OG_01_System_Purpose_and_Workspace_Roles_2612211316.jpg)
 - [OG_02 每天怎麼記帳](zh-TW/OG_02_Daily_Bookkeeping_Workflow_2612191727.jpg)
 - [OG_03 凌晨 01:00 自動排程](zh-TW/OG_03_Nightly_0100_Schedule_2612190955.jpg)
 - [OG_04 使用者會獲得什麼](zh-TW/OG_04_What_You_Get_2612190955.jpg)
@@ -146,7 +146,7 @@ The English Mermaid source is [`en/UC_Diagrams_2612202100.md`](en/UC_Diagrams_26
 | [`Report_Monthly_2_AI_Analysis_2612210100.png`](en/Report_Monthly_2_AI_Analysis_2612210100.png) | Monthly report, AI analysis (sample data) |
 | [`Report_Yearly_1_Overview_2612210100.png`](en/Report_Yearly_1_Overview_2612210100.png) | Yearly report, first screen (sample data) |
 | [`Report_Yearly_2_AI_Analysis_2612210100.png`](en/Report_Yearly_2_AI_Analysis_2612210100.png) | Yearly report, AI analysis (sample data) |
-| [`OG_01_Purpose_and_Google_Workspace_2612190957.jpg`](en/OG_01_Purpose_and_Google_Workspace_2612190957.jpg) | Overview card 1 |
+| [`OG_01_Purpose_and_Google_Workspace_2612211316.jpg`](en/OG_01_Purpose_and_Google_Workspace_2612211316.jpg) | Overview card 1 |
 | [`OG_02_How_to_Log_Expenses_2612191727.jpg`](en/OG_02_How_to_Log_Expenses_2612191727.jpg) | Overview card 2 |
 | [`OG_03_Daily_0100_Schedule_2612190957.jpg`](en/OG_03_Daily_0100_Schedule_2612190957.jpg) | Overview card 3 |
 | [`OG_04_What_You_Get_2612190957.jpg`](en/OG_04_What_You_Get_2612190957.jpg) | Overview card 4 |
@@ -158,12 +158,12 @@ Filenames keep the `_YYMMDDhhmm` stamps because Setup Prompt prefix matching, th
 | File | What it is |
 | --- | --- |
 | [`README_2612211309.md`](zh-TW/README_2612211309.md) | System README: install, layout, file roles, report examples |
-| [`BookKeeping_System_Design_2612211256.md`](zh-TW/BookKeeping_System_Design_2612211256.md) | System design |
+| [`BookKeeping_System_Design_2612211316.md`](zh-TW/BookKeeping_System_Design_2612211316.md) | System design |
 | [`BookKeeping_Skill_Definition_2612211256.md`](zh-TW/BookKeeping_Skill_Definition_2612211256.md) | Skill definition; IDs remain `{{環境檔ID}}` placeholders |
 | [`Setup_Prompt_2612211256.md`](zh-TW/Setup_Prompt_2612211256.md) | Setup prompt |
 | [`Daily_0100_Schedule_Instructions_2612211256.md`](zh-TW/Daily_0100_Schedule_Instructions_2612211256.md) | Daily schedule instructions |
 | [`rules_2612211256.md`](zh-TW/rules_2612211256.md) | Tone and custom rules |
-| [`history_2612211309.md`](zh-TW/history_2612211309.md) | Change log |
+| [`history_2612211316.md`](zh-TW/history_2612211316.md) | Change log |
 | [`LICENSE_2612211256.md`](zh-TW/LICENSE_2612211256.md) | MIT + NO CLAUDE License text (MITNC-1.0) |
 | [`fill_report_2612210100.py`](zh-TW/fill_report_2612210100.py) | Report filler script (bk-report-2) |
 | [`UC_Diagrams_2612211256.md`](zh-TW/UC_Diagrams_2612211256.md) | Traditional Chinese UC1–UC5 Mermaid source |
@@ -182,7 +182,7 @@ Filenames keep the `_YYMMDDhhmm` stamps because Setup Prompt prefix matching, th
 | [`Report_Monthly_2_AI_Analysis_2612210100.png`](zh-TW/Report_Monthly_2_AI_Analysis_2612210100.png) | Monthly report, AI analysis (sample data) |
 | [`Report_Yearly_1_Overview_2612210100.png`](zh-TW/Report_Yearly_1_Overview_2612210100.png) | Yearly report, first screen (sample data) |
 | [`Report_Yearly_2_AI_Analysis_2612210100.png`](zh-TW/Report_Yearly_2_AI_Analysis_2612210100.png) | Yearly report, AI analysis (sample data) |
-| [`OG_01_System_Purpose_and_Workspace_Roles_2612190955.jpg`](zh-TW/OG_01_System_Purpose_and_Workspace_Roles_2612190955.jpg) | Overview card 1 |
+| [`OG_01_System_Purpose_and_Workspace_Roles_2612211316.jpg`](zh-TW/OG_01_System_Purpose_and_Workspace_Roles_2612211316.jpg) | Overview card 1 |
 | [`OG_02_Daily_Bookkeeping_Workflow_2612191727.jpg`](zh-TW/OG_02_Daily_Bookkeeping_Workflow_2612191727.jpg) | Overview card 2 |
 | [`OG_03_Nightly_0100_Schedule_2612190955.jpg`](zh-TW/OG_03_Nightly_0100_Schedule_2612190955.jpg) | Overview card 3 |
 | [`OG_04_What_You_Get_2612190955.jpg`](zh-TW/OG_04_What_You_Get_2612190955.jpg) | Overview card 4 |
@@ -191,8 +191,8 @@ Filenames keep the `_YYMMDDhhmm` stamps because Setup Prompt prefix matching, th
 
 ### v2612211256 (2026-12-21)
 
-- License changed to MIT + NO CLAUDE License (MITNC-1.0); "open source" wording changed to "public design".
-- All Traditional Chinese documents in `zh-TW/` are now plain .md files (README and history are 2612211309, the rest 2612211256). `rules` becomes versioned `rules_YYMMDDhhmm.md`, and the Skill adds section 5A for editing or deleting an entry. See [README.md](README.md) for details.
+- License changed to MIT + NO CLAUDE License (MITNC-1.0); the wording is now "public design" throughout, including the OG_01 overview cards (zh and en), which used to say "OPEN SOURCE" (2612211316).
+- All Traditional Chinese documents in `zh-TW/` are now plain .md files (README 2612211309, System Design and history 2612211316, the rest 2612211256). `rules` becomes versioned `rules_YYMMDDhhmm.md`, and the Skill adds section 5A for editing or deleting an entry. See [README.md](README.md) for details.
 - The English documents in `en/` are not updated yet and stay at 2612210100.
 
 ### v2612210100 (2026-12-21)
