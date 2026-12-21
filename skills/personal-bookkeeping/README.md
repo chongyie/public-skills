@@ -104,7 +104,7 @@ BookKeeping 個人記帳。用 AI 加上 Google Workspace（Drive、Sheets、Gma
 | --- | --- |
 | [`SKILL.md`](SKILL.md) | 繁體中文技能本體 |
 | [`SKILL.en.md`](SKILL.en.md) | English skill |
-| [`LICENSE`](LICENSE) | MIT License，作者 Chang, Chong Yie（https://github.com/chongyie） |
+| [`LICENSE`](LICENSE) | MIT + NO CLAUDE License（MITNC-1.0），作者 Chang, Chong Yie（https://github.com/chongyie） |
 
 **維護：** `SKILL.md` 與 `SKILL.en.md` 的內文由兩份 Skill 定義檔產生，不要直接改。改 Skill 只改最新的 Skill 定義檔，再在 repo 根目錄執行 `python3 tools/sync_skill.py`；只想檢查是否一致就加 `--check`。開頭的 name／description 會保留 SKILL.md 原本的。定義檔一律保留 `{{環境檔ID}}`、`{{暫存試算表ID}}`、`{{憑證收件匣ID}}` 與英文對應佔位符，填了真的 ID 程式會停下來。
 
@@ -119,7 +119,7 @@ BookKeeping 個人記帳。用 AI 加上 Google Workspace（Drive、Sheets、Gma
 | [`Daily_0100_Schedule_Instructions_2612210100.md`](zh-TW/Daily_0100_Schedule_Instructions_2612210100.md) | 每日 01:00 排程完整程序 |
 | [`rules_2612201939.md`](zh-TW/rules_2612201939.md) | 語氣與客製規則 |
 | [`history_2612210100.md`](zh-TW/history_2612210100.md) | 設計變更紀錄 |
-| [`LICENSE_2612190005.md`](zh-TW/LICENSE_2612190005.md) | MIT 授權全文 |
+| [`LICENSE_2612211221.md`](zh-TW/LICENSE_2612211221.md) | MIT + NO CLAUDE 授權全文（MITNC-1.0） |
 | [`fill_report_2612210100.py`](zh-TW/fill_report_2612210100.py) | 把帳本數字填進報表範本（bk-report-2） |
 | [`UC_Diagrams_2612202002.md`](zh-TW/UC_Diagrams_2612202002.md) | UC1–UC5 Mermaid 原始碼 |
 | [`UC1_Initial_Setup_2612202002.png`](zh-TW/UC1_Initial_Setup_2612202002.png) | UC1 |
@@ -155,7 +155,7 @@ BookKeeping 個人記帳。用 AI 加上 Google Workspace（Drive、Sheets、Gma
 | [`Daily_0100_Schedule_Instructions_2612210100.md`](en/Daily_0100_Schedule_Instructions_2612210100.md) | Full daily 01:00 procedure |
 | [`rules_2612202100.md`](en/rules_2612202100.md) | Tone and custom rules |
 | [`history_2612210100.md`](en/history_2612210100.md) | Design change log |
-| [`LICENSE_2612190005.md`](en/LICENSE_2612190005.md) | MIT License text |
+| [`LICENSE_2612211221.md`](en/LICENSE_2612211221.md) | MIT + NO CLAUDE License text (MITNC-1.0) |
 | [`fill_report_2612210100.py`](en/fill_report_2612210100.py) | Fills ledger numbers into the report templates (bk-report-2) |
 | [`UC_Diagrams_2612202100.md`](en/UC_Diagrams_2612202100.md) | UC1–UC5 Mermaid source |
 | [`UC1_Initial_Setup_2612202100.png`](en/UC1_Initial_Setup_2612202100.png) | UC1 initial setup |

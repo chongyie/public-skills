@@ -104,7 +104,7 @@ The English Mermaid source is [`en/UC_Diagrams_2612202100.md`](en/UC_Diagrams_26
 | --- | --- |
 | [`SKILL.md`](SKILL.md) | Traditional Chinese skill |
 | [`SKILL.en.md`](SKILL.en.md) | English skill |
-| [`LICENSE`](LICENSE) | MIT License, author Chang, Chong Yie (https://github.com/chongyie) |
+| [`LICENSE`](LICENSE) | MIT + NO CLAUDE License (MITNC-1.0), author Chang, Chong Yie (https://github.com/chongyie) |
 
 **Maintenance:** the body of `SKILL.md` and `SKILL.en.md` is generated from the two Skill Definitions, so don't edit it directly. Edit the newest Skill Definition, then run `python3 tools/sync_skill.py` from the repo root; add `--check` to only check. The name/description frontmatter already in SKILL.md is kept. Definitions must keep `{{ENV_SHEET_ID}}`, `{{STAGING_SHEET_ID}}`, `{{RECEIPT_INBOX_ID}}` and the Traditional Chinese equivalents; the script stops if a placeholder is missing.
 
@@ -119,7 +119,7 @@ The English Mermaid source is [`en/UC_Diagrams_2612202100.md`](en/UC_Diagrams_26
 | [`Daily_0100_Schedule_Instructions_2612210100.md`](en/Daily_0100_Schedule_Instructions_2612210100.md) | Full daily 01:00 procedure |
 | [`rules_2612202100.md`](en/rules_2612202100.md) | Tone and custom rules |
 | [`history_2612210100.md`](en/history_2612210100.md) | Design change log |
-| [`LICENSE_2612190005.md`](en/LICENSE_2612190005.md) | MIT License text |
+| [`LICENSE_2612211221.md`](en/LICENSE_2612211221.md) | MIT + NO CLAUDE License text (MITNC-1.0) |
 | [`fill_report_2612210100.py`](en/fill_report_2612210100.py) | Fills ledger numbers into the report templates (bk-report-2) |
 | [`UC_Diagrams_2612202100.md`](en/UC_Diagrams_2612202100.md) | UC1–UC5 Mermaid source |
 | [`UC1_Initial_Setup_2612202100.png`](en/UC1_Initial_Setup_2612202100.png) | UC1 initial setup |
@@ -155,7 +155,7 @@ Filenames keep the `_YYMMDDhhmm` stamps because Setup Prompt prefix matching, th
 | [`Daily_0100_Schedule_Instructions_2612210100.md`](zh-TW/Daily_0100_Schedule_Instructions_2612210100.md) | Daily schedule instructions |
 | [`rules_2612201939.md`](zh-TW/rules_2612201939.md) | Tone and custom rules |
 | [`history_2612210100.md`](zh-TW/history_2612210100.md) | Change log |
-| [`LICENSE_2612190005.md`](zh-TW/LICENSE_2612190005.md) | MIT License text |
+| [`LICENSE_2612211221.md`](zh-TW/LICENSE_2612211221.md) | MIT + NO CLAUDE License text (MITNC-1.0) |
 | [`fill_report_2612210100.py`](zh-TW/fill_report_2612210100.py) | Report filler script (bk-report-2) |
 | [`UC_Diagrams_2612202002.md`](zh-TW/UC_Diagrams_2612202002.md) | Traditional Chinese UC1–UC5 Mermaid source |
 | [`UC1_Initial_Setup_2612202002.png`](zh-TW/UC1_Initial_Setup_2612202002.png) | Traditional Chinese UC1 |
