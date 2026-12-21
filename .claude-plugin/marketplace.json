@@ -17,7 +17,7 @@
         "url": "https://github.com/chongyie"
       },
       "homepage": "https://github.com/chongyie/public-skills/tree/main/skills/biz-card-scanner",
-      "license": "MIT",
+      "license": "LicenseRef-MITNC-1.0",
       "category": "productivity",
       "keywords": [
         "名片",
@@ -38,7 +38,7 @@
         "url": "https://github.com/chongyie"
       },
       "homepage": "https://github.com/chongyie/public-skills/tree/main/skills/calendar-assistant",
-      "license": "MIT",
+      "license": "LicenseRef-MITNC-1.0",
       "category": "productivity",
       "keywords": [
         "行事曆",
@@ -58,7 +58,7 @@
         "url": "https://github.com/chongyie"
       },
       "homepage": "https://github.com/chongyie/public-skills/tree/main/skills/chinese-to-english-translator",
-      "license": "MIT",
+      "license": "LicenseRef-MITNC-1.0",
       "category": "language",
       "keywords": [
         "翻譯",
@@ -79,7 +79,7 @@
         "url": "https://github.com/chongyie"
       },
       "homepage": "https://github.com/chongyie/public-skills/tree/main/skills/english-improvement-consultant",
-      "license": "MIT",
+      "license": "LicenseRef-MITNC-1.0",
       "category": "language",
       "keywords": [
         "英文",
@@ -100,7 +100,7 @@
         "url": "https://github.com/chongyie"
       },
       "homepage": "https://github.com/chongyie/public-skills/tree/main/skills/english-to-chinese-and-english-dictionary",
-      "license": "MIT",
+      "license": "LicenseRef-MITNC-1.0",
       "category": "language",
       "keywords": [
         "字典",
@@ -121,7 +121,7 @@
         "url": "https://github.com/chongyie"
       },
       "homepage": "https://github.com/chongyie/public-skills/tree/main/skills/personal-bookkeeping",
-      "license": "MIT",
+      "license": "LicenseRef-MITNC-1.0",
       "category": "productivity",
       "keywords": [
         "記帳",

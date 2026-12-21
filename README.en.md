@@ -4,7 +4,7 @@
 
 Welcome.
 
-This is a public collection of practical AI agent skills, workflows, and multi-agent experience, shared freely under the [MIT License](LICENSE). Read it, adapt it, quote it, and pass it on.
+This is a public collection of practical AI agent skills, workflows, and multi-agent experience, shared freely under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE). Read it, adapt it, quote it, and pass it on.
 
 What lives here is what actually gets used day to day: which job goes to which AI, how to keep token quota in reserve, and reusable skill modules an assistant can read directly.
 
