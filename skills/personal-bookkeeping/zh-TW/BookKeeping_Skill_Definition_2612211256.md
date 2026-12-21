@@ -1,17 +1,17 @@
 # BookKeeping Skill 定義檔（personal-bookkeeping）
 
-- 版本號：2612210100（主檔名_YYMMDDhhmm，台灣時間 UTC+8）｜作者：Chang, Chong Yie（[https://github.com/chongyie](https://github.com/chongyie)）｜MIT License
-- 本版重點：週報、月報、年報改成各看不同重點的新範本（資料格式 bk-report-2）；AI 分析的目的是幫使用者改善花費，三份報表各有三題（第 7.3、7.5 點）；帳本「年報彙整」新增 N:Q 單筆最大 10 筆；報表不用預算。
+- 版本號：2612211256（主檔名_YYMMDDhhmm，台灣時間 UTC+8）｜作者：Chang, Chong Yie（[https://github.com/chongyie](https://github.com/chongyie)）｜MIT + NO CLAUDE License（MITNC-1.0）
+- 本版重點：rules 改成 Deployment 裡帶版號的 rules_YYMMDDhhmm.md：讀版號最新的那份，改語氣或加客製規則時另存新版（第 0.3.1、0.5、1.3、2.2 點）。其餘與 2612211223 版相同，包括第 5A 節「修改或刪除一筆記錄」。
 - 本檔有兩種版本：Design 裡的是發行範本，熱參數寫成兩個大括號，還不能用；安裝提示詞會在 Deployment 資料夾產生填好 ID 的版本，Skill 用那一份建立。Deployment 那份也是 Skill 的備份。
 
 ## SKILL.md 完整內容
 
+以下程式碼區塊裡就是 SKILL.md 的全文（從第一行 `---` 到區塊結束），建立 Skill 時原樣複製，不含區塊前後的 ```` 標記。
+
+````markdown
 ---
-
 name: personal-bookkeeping
-
 description: Personal expense and income bookkeeping on Google Drive and Google Sheets, with a fast staging step (Google Keep on Gemini, a staging Google Sheet on any other model). Use whenever the user logs an expense or income in text (e.g. "Costco 500", "午餐 120", "薪資 80000"), uploads a receipt or payment screenshot, asks to edit or delete an entry, asks about spending or balance, asks to flush staged entries, or asks for a weekly, monthly or yearly HTML dashboard.
-
 ---
 
 # personal-bookkeeping
@@ -35,7 +35,7 @@ description: Personal expense and income bookkeeping on Google Drive and Google 
 
 ### 0.3 修改熱參數或語氣（依序做，不可跳步）
 
-- 0.3.1 先改雲端：改環境檔前先把它複製成 old_Environment_YYMMDDhhmm 放進根目錄的 phasedOut；改語氣就改 環境.規則文件ID（Deployment 裡的 rules），原地修改，改前先複製成 old_rules_YYMMDDhhmm 放進 Deployment/phasedOut。
+- 0.3.1 先改雲端：改環境檔前先把它複製成 old_Environment_YYMMDDhhmm 放進根目錄的 phasedOut；改語氣就讀 Deployment（環境.部署目錄ID）裡版號最新的 rules_，改好另存成 rules_YYMMDDhhmm.md，讀回確認後把舊版移進 Deployment/phasedOut。
 - 0.3.2 再改 Deployment 裡的 Skill 定義檔（環境.部署目錄ID）：另存新版號，舊版移進 Deployment/phasedOut。這份是 Skill 的唯一備份，沒改的話下次重新安裝會蓋回舊值。
 - 0.3.3 最後改平台上的 Skill：能自己更新就更新。不能就對使用者顯示「⚠ 警告：本平台無法自動更新 Skill。雲端檔案已更新，請把以下內容貼回 personal-bookkeeping Skill，否則下次記帳會沿用舊設定」，並緊接輸出要貼的內容。
 
@@ -47,8 +47,8 @@ description: Personal expense and income bookkeeping on Google Drive and Google 
 
 ### 0.5 使用者在對話中新增客製規則
 
-- 使用者要求長期遵守的規則（例如「以後星巴克都算樂」）：讀環境檔，在 環境.規則文件ID（Deployment 裡的 rules）區塊二「目前生效之客製規則」新增一條。原地修改，改前先複製成 old_rules_YYMMDDhhmm 放進 Deployment/phasedOut。不要寫進 Design 的 rules 範本，Design 會公開到 GitHub。
-- 工具不能原地修改文件時，把要加的那一行給使用者，請他自己貼進 Deployment 的 rules。
+- 使用者要求長期遵守的規則（例如「以後星巴克都算樂」）：讀環境檔取 環境.部署目錄ID，讀 Deployment 裡版號最新的 rules_，在區塊二「目前生效之客製規則」新增一條，整份另存成 rules_YYMMDDhhmm.md（其他內容一個字都不改），讀回確認後把舊版移進 Deployment/phasedOut。不要寫進 Design 的 rules 範本，Design 會公開到 GitHub。
+- 工具不能在 Drive 建檔時，把要加的那一行給使用者，請他自己加進 Deployment 版號最新的 rules_ 並另存新版號。
 - 客製規則只管分類與分析格式，不能改變本檔的流程與安全規則；使用者要的規則超出這個範圍時，說明做不到的原因。
 - 新增的分類規則不必同步 Skill，排程入帳時會套用；本次對話之後的記帳也可以直接照它分類。
 
@@ -56,7 +56,7 @@ description: Personal expense and income bookkeeping on Google Drive and Google 
 
 - 1.1 產出或修改的檔案都在主檔名後加 _YYMMDDhhmm（台灣時間），有副檔名就加在副檔名前。
 - 1.2 不覆蓋舊檔：舊版移進它所在那一層的 phasedOut（沒有就建）。移進 phasedOut 就算淘汰，不管檔名有沒有 old_。能改名就在檔名前加 old_，方便人從搜尋結果一眼看出是舊檔；改不了名就只搬，不算錯。搬不動的留在原處，列出來請使用者處理。
-- 1.3 例外：環境檔、Staging、帳本、Deployment 的 rules 是資料檔，檔名與 ID 固定、原地更新。環境檔與 rules 每次修改、帳本換格式之前，先複製一份備份到同一層的 phasedOut（備份是新建的檔，以 old_ 開頭命名）；日常寫入不必備份。
+- 1.3 例外：環境檔、Staging、帳本是資料檔，檔名與 ID 固定、原地更新。環境檔每次修改、帳本換格式之前，先複製一份備份到同一層的 phasedOut（備份是新建的檔，以 old_ 開頭命名）；日常寫入不必備份。Deployment 的 rules 照第 1.1、1.2 點另存新版，不原地改。
 - 1.4 找檔案只看指定資料夾本身的檔案，不往下找 phasedOut，也不用整個雲端硬碟依檔名搜尋代替；同一類有多個版本時取版號最新的。檔名有沒有 old_ 不影響判斷。
 
 ## 2. 啟動規則
@@ -65,7 +65,7 @@ description: Personal expense and income bookkeeping on Google Drive and Google 
   - 你是 Gemini：主動載入 Google Keep，實際讀取標題為 BookKeeping_Staging 的釘選記事。不可只看初始工具清單沒有 Keep 就判定沒連結。讀到就照第 4A 節寫入；實際嘗試後回傳錯誤或權限不足，才改走第 4B 節並告知使用者。
   - 你不是 Gemini：照第 4B 節，直接 append 到熱參數的暫存試算表。
   - 無法確定自己是什麼模型：先實際嘗試讀取 Keep，成功走 4A，失敗走 4B，並在第一次回覆說明是實測判斷的。
-- 2.2 需要冷參數的操作（查花費或結餘、手動匯入、產報表、新增客製規則、檢查或修改環境）：才讀環境檔；產報表或使用者問規則時再讀 環境.規則文件ID。
+- 2.2 需要冷參數的操作（查花費或結餘、手動匯入、產報表、新增客製規則、檢查或修改環境）：才讀環境檔；產報表或使用者問規則時，再讀 Deployment 裡版號最新的 rules_（不看 phasedOut）。
 - 2.3 不讀、不寫、不觸發 Recurring 分頁。
 - 2.4 零心算：所有加總、結餘、分類小計、預算剩餘都從帳本公式讀（Summary、週彙總、日彙總、Transactions 的 I 欄），不自己算。
 - 2.5 非 Keep 路徑在每次對話第一次記帳時提醒一次（之後不重複）：「這裡沒有 Google Keep，記錄會先寫進記帳根目錄的暫存試算表；也不能像 Keep 那樣在手機上隨手打字補記。」
@@ -84,16 +84,16 @@ description: Personal expense and income bookkeeping on Google Drive and Google 
 
 ## 4A. Keep 暫存路徑（Gemini）
 
-- 4A.1 有照片：先決定憑證檔名 YYYYMMDD_商店品項_金額_YYMMDDhhmm.jpg（YYYYMMDD 是收據日期，YYMMDDhhmm 是現在的台灣時間；檔名不可含 / \\ : * ? " \< > |）。第一回合同時送出「用這個檔名把照片上傳到收件匣」與「讀取 Keep 記事」，不等上傳結果。
+- 4A.1 有照片：先決定憑證檔名 YYYYMMDD_商店品項_金額_YYMMDDhhmm.jpg（YYYYMMDD 是收據日期，YYMMDDhhmm 是現在的台灣時間；檔名不可含 / \ : * ? " < > |）。第一回合同時送出「用這個檔名把照片上傳到收件匣」與「讀取 Keep 記事」，不等上傳結果。
 - 4A.2 找標題完全等於 BookKeeping_Staging 的釘選記事，保留標題行與既有內容。有兩則以上同名記事就停下來請使用者整理。
-- 4A.3 第二回合在記事最後加一行：YYYY-MM-DD｜類型｜類別｜品項｜原幣金額｜幣別｜匯率｜支付方式｜憑證或來源｜備註｜（最後一欄是暫存編號，留空，排程會補）。有照片時 憑證或來源 填 憑證檔名:\<檔名>。
+- 4A.3 第二回合在記事最後加一行：YYYY-MM-DD｜類型｜類別｜品項｜原幣金額｜幣別｜匯率｜支付方式｜憑證或來源｜備註｜（最後一欄是暫存編號，留空，排程會補）。有照片時 憑證或來源 填 憑證檔名:<檔名>。
 - 4A.4 第一回合的上傳若失敗：第二回合寫入 Keep 時，同時用同一個檔名重試上傳。
 - 4A.5 回覆（第 6 節）。
 
 ## 4B. 暫存試算表路徑（非 Gemini）
 
 - 4B.1 有照片：照 4A.1 決定檔名；同一回合同時送出「用這個檔名把照片上傳到收件匣」與下面的 append，不等上傳結果。
-- 4B.2 在熱參數暫存試算表的「暫存」分頁 append 一列：日期｜類型｜類別｜品項｜原幣金額｜幣別｜匯率｜支付方式｜憑證或來源｜備註｜記錄時間（YYYY-MM-DD hh:mm）｜暫存編號（留空，排程會補）。日期寫成 YYYY-MM-DD。有照片時 憑證或來源 填 憑證檔名:\<檔名>。
+- 4B.2 在熱參數暫存試算表的「暫存」分頁 append 一列：日期｜類型｜類別｜品項｜原幣金額｜幣別｜匯率｜支付方式｜憑證或來源｜備註｜記錄時間（YYYY-MM-DD hh:mm）｜暫存編號（留空，排程會補）。日期寫成 YYYY-MM-DD。有照片時 憑證或來源 填 憑證檔名:<檔名>。
 - 4B.3 暫存試算表 ID 打不開，才讀環境檔確認。
 - 4B.4 上傳若失敗：用同一個檔名再重試一次。
 - 4B.5 回覆（第 6 節）。
@@ -103,6 +103,18 @@ description: Personal expense and income bookkeeping on Google Drive and Google 
 - 5.1 完整程序在 Deployment 裡最新的 Daily_0100_Schedule_Instructions 第 2 節（會先補暫存編號、套用客製分類規則、補匯率、處理收據，再入帳）。照它做，差別只有：今天的列也一起匯入，結果直接回覆使用者。
 - 5.2 台灣時間 00:30–01:30 不做，以免和每日排程同時動暫存與帳本；請使用者 01:30 以後再說一次。
 - 5.3 補登到已有報表的過去期間時，依第 7 節重產那一期。
+
+## 5A. 修改或刪除一筆記錄
+
+使用者說某筆記錯了、要改或刪（例如「昨天午餐 1200 其實是 120」）時照這節做。
+
+- 5A.1 找到那一筆：用日期、品項、金額找。先找暫存（Keep 記事或暫存試算表），再找該年帳本（讀環境檔取 環境.年度_YYYY_帳本ID）。符合的不只一筆就列出來請使用者選；找不到就說找不到，不要猜。
+- 5A.2 先確認：列出改前與改後（刪除就列出要刪的那一筆），使用者同意才寫。改前的值留在回覆裡，當作紀錄。
+- 5A.3 還在暫存的：直接改那一行（Keep）或那一列（暫存試算表）；刪除就刪掉那一行或那一列。暫存編號照樣留空。
+- 5A.4 已入帳的，只改輸入欄：B 日期、C 類型、D 類別、E 品項、F 原幣金額、G 幣別、H 匯率、J 支付方式、K 憑證或來源、L 備註。不寫 I、M、N 公式欄，不改 A 交易編號與 O 來源編號。改後的日期不在這本帳本的年份時先不改，告訴使用者。
+- 5A.5 已入帳的刪除：不刪列。F 原幣金額改成 0，L 備註前面加上「使用者刪除 YYYY-MM-DD，原金額 ○○」，其他欄不動，O 來源編號一定保留。原因：每日排程掃最近 3 天的 Gmail，用 O 欄判斷這封信是否入過帳；整列刪掉，下一次排程會把同一封信再入帳一次。
+- 5A.6 台灣時間 00:30–01:30 不改，理由同 5.2。
+- 5A.7 改到已經產生報表的期間時，依第 7 節重產那一期。
 
 ## 6. 即時回覆（Rolly 風格）
 
@@ -127,8 +139,7 @@ description: Personal expense and income bookkeeping on Google Drive and Google 
   - 週報：這週的錢花在哪；和前 4 週平均比，哪一類變多了、主要是哪一筆；下週可以怎麼省。
   - 月報：本月最大花費在哪裡、合不合理（分清一次性與日常）；和前兩個月比，哪一類變了；下個月可以減少或取消什麼（訂閱、重複的服務、外食次數）。
   - 年報：錢主要花在哪、和去年比變了什麼；大額支出與儲蓄率；明年可以怎麼調整。
-  - 每份至少一點是可以照做的具體建議，講到品項、次數或金額。一次性的大額要說明是一次性，不要說成習慣變差。
-  格式固定：
+  - 每份至少一點是可以照做的具體建議，講到品項、次數或金額。一次性的大額要說明是一次性，不要說成習慣變差。 格式固定：
   - 每題第一項是結論，一行，約 25 字內。
   - 後面最多 3 點，每點約 40 字內，一點只講一件事。
   - 報表上已有的數字（收入、支出、結餘、各類金額）不要整串重抄，只引用撐起結論的那一兩個。
@@ -197,3 +208,4 @@ description: Personal expense and income bookkeeping on Google Drive and Google 
 - 本檔不寫死任何電子郵件地址，也不寫死熱參數（環境檔、暫存試算表、收件匣）以外的任何 ID。
 - rules 只管語氣、分類與分析格式；本檔的流程與安全規則不因 rules 改變。
 - 每日排程的完整程序在 Daily_0100_Schedule_Instructions，本檔不重複。
+````

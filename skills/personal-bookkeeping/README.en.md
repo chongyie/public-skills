@@ -72,7 +72,7 @@ Hand [`SKILL.en.md`](./SKILL.en.md) to your assistant to read and install as a s
 > **⚡ Speed up with Google Keep (recommended)**
 > If your environment supports Google Keep (e.g., Gemini), **include `use Keep` right when invoking the skill (e.g., `@personal-bookkeeping use Keep`)** so Keep staging activates immediately on Turn 1—**significantly faster than the Staging Sheet**.
 
-For a first install, start with the English system README [`en/README_2612210100.md`](./en/README_2612210100.md), then paste [`en/Setup_Prompt_2612210100.md`](./en/Setup_Prompt_2612210100.md) to the assistant. The Traditional Chinese install path is [`zh-TW/README_2612210100.md`](./zh-TW/README_2612210100.md) and [`zh-TW/Setup_Prompt_2612210100.md`](./zh-TW/Setup_Prompt_2612210100.md).
+For a first install, start with the English system README [`en/README_2612210100.md`](./en/README_2612210100.md), then paste [`en/Setup_Prompt_2612210100.md`](./en/Setup_Prompt_2612210100.md) to the assistant. The Traditional Chinese install path is [`zh-TW/README_2612211256.md`](./zh-TW/README_2612211256.md) and [`zh-TW/Setup_Prompt_2612211256.md`](./zh-TW/Setup_Prompt_2612211256.md).
 
 ### Upgrading from an older version
 
@@ -148,16 +148,16 @@ Filenames keep the `_YYMMDDhhmm` stamps because Setup Prompt prefix matching, th
 
 | File | What it is |
 | --- | --- |
-| [`README_2612210100.md`](zh-TW/README_2612210100.md) | System README: install, layout, file roles, report examples |
-| [`BookKeeping_System_Design_2612210100.md`](zh-TW/BookKeeping_System_Design_2612210100.md) | System design |
-| [`BookKeeping_Skill_Definition_2612210100.md`](zh-TW/BookKeeping_Skill_Definition_2612210100.md) | Skill definition; IDs remain `{{環境檔ID}}` placeholders |
-| [`Setup_Prompt_2612210100.md`](zh-TW/Setup_Prompt_2612210100.md) | Setup prompt |
-| [`Daily_0100_Schedule_Instructions_2612210100.md`](zh-TW/Daily_0100_Schedule_Instructions_2612210100.md) | Daily schedule instructions |
-| [`rules_2612201939.md`](zh-TW/rules_2612201939.md) | Tone and custom rules |
-| [`history_2612210100.md`](zh-TW/history_2612210100.md) | Change log |
-| [`LICENSE_2612211221.md`](zh-TW/LICENSE_2612211221.md) | MIT + NO CLAUDE License text (MITNC-1.0) |
+| [`README_2612211256.md`](zh-TW/README_2612211256.md) | System README: install, layout, file roles, report examples |
+| [`BookKeeping_System_Design_2612211256.md`](zh-TW/BookKeeping_System_Design_2612211256.md) | System design |
+| [`BookKeeping_Skill_Definition_2612211256.md`](zh-TW/BookKeeping_Skill_Definition_2612211256.md) | Skill definition; IDs remain `{{環境檔ID}}` placeholders |
+| [`Setup_Prompt_2612211256.md`](zh-TW/Setup_Prompt_2612211256.md) | Setup prompt |
+| [`Daily_0100_Schedule_Instructions_2612211256.md`](zh-TW/Daily_0100_Schedule_Instructions_2612211256.md) | Daily schedule instructions |
+| [`rules_2612211256.md`](zh-TW/rules_2612211256.md) | Tone and custom rules |
+| [`history_2612211301.md`](zh-TW/history_2612211301.md) | Change log |
+| [`LICENSE_2612211256.md`](zh-TW/LICENSE_2612211256.md) | MIT + NO CLAUDE License text (MITNC-1.0) |
 | [`fill_report_2612210100.py`](zh-TW/fill_report_2612210100.py) | Report filler script (bk-report-2) |
-| [`UC_Diagrams_2612202002.md`](zh-TW/UC_Diagrams_2612202002.md) | Traditional Chinese UC1–UC5 Mermaid source |
+| [`UC_Diagrams_2612211256.md`](zh-TW/UC_Diagrams_2612211256.md) | Traditional Chinese UC1–UC5 Mermaid source |
 | [`UC1_Initial_Setup_2612202002.png`](zh-TW/UC1_Initial_Setup_2612202002.png) | Traditional Chinese UC1 |
 | [`UC2_Text_Entry_2612202002.png`](zh-TW/UC2_Text_Entry_2612202002.png) | Traditional Chinese UC2 |
 | [`UC3_Photo_Entry_2612202002.png`](zh-TW/UC3_Photo_Entry_2612202002.png) | Traditional Chinese UC3 |
@@ -179,6 +179,12 @@ Filenames keep the `_YYMMDDhhmm` stamps because Setup Prompt prefix matching, th
 | [`OG_04_What_You_Get_2612190955.jpg`](zh-TW/OG_04_What_You_Get_2612190955.jpg) | Overview card 4 |
 
 ## Changelog
+
+### v2612211256 (2026-12-21)
+
+- License changed to MIT + NO CLAUDE License (MITNC-1.0); "open source" wording changed to "public design".
+- All Traditional Chinese documents in `zh-TW/` are now plain .md files (history is 2612211301). `rules` becomes versioned `rules_YYMMDDhhmm.md`, and the Skill adds section 5A for editing or deleting an entry. See [README.md](README.md) for details.
+- The English documents in `en/` are not updated yet and stay at 2612210100.
 
 ### v2612210100 (2026-12-21)
 

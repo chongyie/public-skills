@@ -102,7 +102,7 @@ def build(text, job):
         rest = lines[end + 1:]
         if rest and rest[0].strip().startswith("```"):
             rest = rest[1:]
-        while rest and rest[-1].strip() in ("", "```"):
+        while rest and (rest[-1].strip() == "" or re.fullmatch(r"`{3,}", rest[-1].strip())):  # ``` 或 ````
             rest.pop()
         out = lines[: end + 1] + rest
     else:

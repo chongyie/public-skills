@@ -54,11 +54,11 @@ BookKeeping 個人記帳。用 AI 加上 Google Workspace（Drive、Sheets、Gma
 | 月報 | <img src="zh-TW/Report_Monthly_1_Overview_2612210100.png" width="260"> | <img src="zh-TW/Report_Monthly_2_AI_Analysis_2612210100.png" width="260"> |
 | 年報 | <img src="zh-TW/Report_Yearly_1_Overview_2612210100.png" width="260"> | <img src="zh-TW/Report_Yearly_2_AI_Analysis_2612210100.png" width="260"> |
 
-英文版畫面在 [README.en.md](README.en.md#report-examples)。各報表的呈現重點與前期資料從哪來，見系統 README [`zh-TW/README_2612210100.md`](zh-TW/README_2612210100.md) 的「報表範例與呈現重點」。
+英文版畫面在 [README.en.md](README.en.md#report-examples)。各報表的呈現重點與前期資料從哪來，見系統 README [`zh-TW/README_2612211256.md`](zh-TW/README_2612211256.md) 的「報表範例與呈現重點」。
 
 ## 事前準備
 
-- Google 帳號，且助理已連上 Google Drive、Docs、Sheets、Gmail。
+- Google 帳號，且助理已連上 Google Drive、Sheets、Gmail（中文版文件都是 .md，不必連 Google 文件；英文版 `en/` 還沒改，仍需 Docs）。
 - 使用 Gemini 時可另開 Google Keep；其他模型改寫記帳根目錄的暫存試算表。
 - 把本目錄的 `zh-TW/`（或 `en/`）檔案放進 Google Drive 的 `BookKeeping/Design/`，再依安裝提示詞完成環境檔、Skill 與每日排程。
 
@@ -72,15 +72,15 @@ BookKeeping 個人記帳。用 AI 加上 Google Workspace（Drive、Sheets、Gma
 > **⚡ 使用 Google Keep 加速（推薦）**
 > 如果你的環境支援 Google Keep（例如 Gemini），**強烈建議在呼叫技能時一併加上 `用 Keep`（範例：`@personal-bookkeeping 用 Keep`）**，第一輪就會立刻啟用 Keep 暫存，**寫入速度比暫存試算表快非常多**。
 
-第一次安裝請從繁中系統 README [`zh-TW/README_2612210100.md`](./zh-TW/README_2612210100.md) 開始，再把 [`zh-TW/Setup_Prompt_2612210100.md`](./zh-TW/Setup_Prompt_2612210100.md) 整段貼給助理。英文安裝見 [`en/README_2612210100.md`](./en/README_2612210100.md) 與 [`en/Setup_Prompt_2612210100.md`](./en/Setup_Prompt_2612210100.md)。
+第一次安裝請從繁中系統 README [`zh-TW/README_2612211256.md`](./zh-TW/README_2612211256.md) 開始，再把 [`zh-TW/Setup_Prompt_2612211256.md`](./zh-TW/Setup_Prompt_2612211256.md) 整段貼給助理。英文安裝見 [`en/README_2612210100.md`](./en/README_2612210100.md) 與 [`en/Setup_Prompt_2612210100.md`](./en/Setup_Prompt_2612210100.md)。
 
 ### 從舊版升級
 
-這次改的是報表：三份報表範本、填報表腳本與帳本範本的「年報彙整」都換新版。
+這次（2612211256）中文版的文件全部改成 .md，不再用 Google 文件。
 
-1. 把新版檔案放進 Design，再重跑新版 [`Setup_Prompt_2612210100.md`](./zh-TW/Setup_Prompt_2612210100.md)。今年的帳本「年報彙整」會補上 N:Q（單筆最大 10 筆）這一格公式，屬於只加不搬，不必複製新帳本；Environment 會改指新的報表範本與填報表腳本。
-2. Skill 與每日排程照安裝提示詞換成 Deployment 裡的新版。新版報表的資料格式是 bk-report-2，舊範本與新腳本不能混用。
-3. 去年的帳本請保留：週報的前 4 週（1 月初）、1、2 月月報的前兩個月、年報和去年比較都會讀它。沒有去年帳本也能產報表，只是少了比較。
+1. 把 `zh-TW/` 的新版檔案放進 Design（舊版移進 Design/phasedOut），再重跑新版 [`Setup_Prompt_2612211256.md`](./zh-TW/Setup_Prompt_2612211256.md)。
+2. 安裝提示詞會把 Deployment 裡原本的 rules Google 文件轉成 `rules_YYMMDDhhmm.md`，原檔移進 Deployment/phasedOut；環境檔拿掉「規則文件ID」，改成「規則檔名開頭 = rules_」，以後一律讀 Deployment 裡版號最新的 rules_。
+3. Skill 與每日排程照安裝提示詞換成 Deployment 裡的新版。新版 Skill 多了第 5A 節「修改或刪除一筆記錄」。帳本、報表範本與填報表腳本都不變。
 
 ## 使用案例
 
@@ -94,7 +94,7 @@ BookKeeping 個人記帳。用 AI 加上 Google Workspace（Drive、Sheets、Gma
 
 ![UC5 儀表板](zh-TW/UC5_Dashboards_2612202002.png)
 
-中文版 Mermaid 原始碼見 [`zh-TW/UC_Diagrams_2612202002.md`](zh-TW/UC_Diagrams_2612202002.md)；英文版圖與 Mermaid 原始碼放在 [`en/`](en/)。
+中文版 Mermaid 原始碼見 [`zh-TW/UC_Diagrams_2612211256.md`](zh-TW/UC_Diagrams_2612211256.md)；英文版圖與 Mermaid 原始碼放在 [`en/`](en/)。
 
 ## 檔案索引
 
@@ -112,16 +112,16 @@ BookKeeping 個人記帳。用 AI 加上 Google Workspace（Drive、Sheets、Gma
 
 | 檔案 | 說明 |
 | --- | --- |
-| [`README_2612210100.md`](zh-TW/README_2612210100.md) | 系統 README：安裝、目錄、檔案職責、報表範例 |
-| [`BookKeeping_System_Design_2612210100.md`](zh-TW/BookKeeping_System_Design_2612210100.md) | 為什麼這樣設計、讀取鏈 |
-| [`BookKeeping_Skill_Definition_2612210100.md`](zh-TW/BookKeeping_Skill_Definition_2612210100.md) | 安裝用 Skill 定義檔，熱參數仍為 `{{環境檔ID}}` 等佔位符 |
-| [`Setup_Prompt_2612210100.md`](zh-TW/Setup_Prompt_2612210100.md) | 安裝、升級、驗證提示詞 |
-| [`Daily_0100_Schedule_Instructions_2612210100.md`](zh-TW/Daily_0100_Schedule_Instructions_2612210100.md) | 每日 01:00 排程完整程序 |
-| [`rules_2612201939.md`](zh-TW/rules_2612201939.md) | 語氣與客製規則 |
-| [`history_2612210100.md`](zh-TW/history_2612210100.md) | 設計變更紀錄 |
-| [`LICENSE_2612211221.md`](zh-TW/LICENSE_2612211221.md) | MIT + NO CLAUDE 授權全文（MITNC-1.0） |
+| [`README_2612211256.md`](zh-TW/README_2612211256.md) | 系統 README：安裝、目錄、檔案職責、報表範例 |
+| [`BookKeeping_System_Design_2612211256.md`](zh-TW/BookKeeping_System_Design_2612211256.md) | 為什麼這樣設計、讀取鏈 |
+| [`BookKeeping_Skill_Definition_2612211256.md`](zh-TW/BookKeeping_Skill_Definition_2612211256.md) | 安裝用 Skill 定義檔，熱參數仍為 `{{環境檔ID}}` 等佔位符 |
+| [`Setup_Prompt_2612211256.md`](zh-TW/Setup_Prompt_2612211256.md) | 安裝、升級、驗證提示詞 |
+| [`Daily_0100_Schedule_Instructions_2612211256.md`](zh-TW/Daily_0100_Schedule_Instructions_2612211256.md) | 每日 01:00 排程完整程序 |
+| [`rules_2612211256.md`](zh-TW/rules_2612211256.md) | 語氣與客製規則 |
+| [`history_2612211301.md`](zh-TW/history_2612211301.md) | 設計變更紀錄 |
+| [`LICENSE_2612211256.md`](zh-TW/LICENSE_2612211256.md) | MIT + NO CLAUDE 授權全文（MITNC-1.0） |
 | [`fill_report_2612210100.py`](zh-TW/fill_report_2612210100.py) | 把帳本數字填進報表範本（bk-report-2） |
-| [`UC_Diagrams_2612202002.md`](zh-TW/UC_Diagrams_2612202002.md) | UC1–UC5 Mermaid 原始碼 |
+| [`UC_Diagrams_2612211256.md`](zh-TW/UC_Diagrams_2612211256.md) | UC1–UC5 Mermaid 原始碼 |
 | [`UC1_Initial_Setup_2612202002.png`](zh-TW/UC1_Initial_Setup_2612202002.png) | UC1 |
 | [`UC2_Text_Entry_2612202002.png`](zh-TW/UC2_Text_Entry_2612202002.png) | UC2 |
 | [`UC3_Photo_Entry_2612202002.png`](zh-TW/UC3_Photo_Entry_2612202002.png) | UC3 |
@@ -179,6 +179,15 @@ BookKeeping 個人記帳。用 AI 加上 Google Workspace（Drive、Sheets、Gma
 | [`OG_04_What_You_Get_2612190957.jpg`](en/OG_04_What_You_Get_2612190957.jpg) | Overview card 4 |
 
 ## 修訂紀錄
+
+### v2612211256 (2026-12-21)
+
+- 授權改成 MIT + NO CLAUDE License（MITNC-1.0）；說法從「開源」改成「公開設計」。
+- 中文版文件全部改成 .md（README、系統設計、Skill 定義、安裝提示詞、排程指令、rules、LICENSE、UC_Diagrams；history 為 2612211301）。Skill 定義檔裡的 SKILL.md 內容放在程式碼區塊裡，整塊複製就能用。
+- rules 改成有版號的 `rules_YYMMDDhhmm.md`：改規則就另存新版，生效的是 Deployment 裡版號最新的那份。
+- Skill 新增第 5A 節「修改或刪除一筆記錄」：先確認再寫；已入帳的刪除不刪列，金額改 0 並保留來源編號，避免排程把同一封信重複入帳。
+- README 重寫：新增設計前提（付費 LLM＋免費資源）、核心原則，以及換到其他 AI（Gemini、Grok／GPT、Claude）的建議做法。
+- 英文版 `en/` 尚未更新，仍是 2612210100。
 
 ### v2612210100 (2026-12-21)
 
