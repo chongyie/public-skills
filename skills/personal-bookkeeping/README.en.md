@@ -91,6 +91,33 @@ This release changes the reports: the three report templates, the report filler 
 2. Replace the Skill and the daily schedule with the new copies in Deployment, as the Setup Prompt says. The new payload is `bk-report-2`; old templates and the new script do not mix.
 3. Keep last year's ledger: the early-January weekly comparison, the January/February monthly comparison and the yearly comparison read it. Without it the reports still work, just without those comparisons.
 
+## Moving to another AI
+
+The reference design runs on Google services, but the design itself is not tied to a platform. The system is an LLM plus three data layers (staging, ledger, receipts). To switch platforms, swap only the matching layer; the nightly run, formulas and reports stay the same.
+
+**Premise:** pay for the LLM; keep every other layer on free resources where possible.
+
+**What each layer needs:**
+
+- **LLM (paid):** can connect to each layer's service, can create schedules, and the schedule runs unattended without stopping for approval.
+- **Staging (free, fast, append-only):** daytime entries are only appended, so it must be quick.
+- **Ledger (free, spreadsheet):** a live spreadsheet that recalculates its own formulas. Do not let the AI generate and maintain a year-long xlsx. The connector must be able to write cell ranges.
+- **Receipts (free storage):** somewhere to keep receipt photos.
+
+| AI | Staging | Ledger | Receipts | Status |
+| --- | --- | --- | --- | --- |
+| Gemini | Google Keep (reference design); Baserow as an option | Google Sheets | Google Drive | Keep version in daily use; Baserow needs a custom MCP added via Connected Apps on the web |
+| Grok, GPT | Baserow | Google Sheets on a free Google account | Google Drive on a free Google account | Grok tested writing Google Sheet cells directly; GPT cell writes not tested |
+| Claude | Staging sheet (reference design); Baserow without Google | Google Sheets; Claude Sheets without Google | Google Drive; Dropbox or a free Google account without Google | Reference design runs as is; the non-Google setup is untested |
+
+**Notes:**
+
+- The Grok/GPT fallback is Zoho Sheet plus Dropbox. Zoho Sheet has no QUERY function, so 5 ledger-template formulas need rewriting.
+- Claude Sheets as the ledger also lacks QUERY (same 5 formulas), and heavy formulas may time out (#TIMEOUT!). It is not recommended for staging: it has no append, so every entry is a read then a write, which slows daytime logging.
+- For untested setups, adjust based on your own tests.
+
+The full write-up (Traditional Chinese) is in the system README, section [「使用其他 AI agent」](zh-TW/README_2612211309.md#使用其他-ai-agent).
+
 ## Use cases
 
 ![UC1 Initial setup](en/UC1_Initial_Setup_2612202100.png)
