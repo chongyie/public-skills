@@ -91,6 +91,33 @@ BookKeeping 個人記帳。用 AI 加上 Google Workspace（Drive、Sheets、Gma
 2. 安裝提示詞會把 Deployment 裡原本的 rules Google 文件轉成 `rules_YYMMDDhhmm.md`，原檔移進 Deployment/phasedOut；環境檔拿掉「規則文件ID」，改成「規則檔名開頭 = rules_」，以後一律讀 Deployment 裡版號最新的 rules_。
 3. Skill 與每日排程照安裝提示詞換成 Deployment 裡的新版。新版 Skill 多了第 5A 節「修改或刪除一筆記錄」。帳本、報表範本與填報表腳本都不變。
 
+## 換到其他 AI
+
+參考設計用 Google 服務實作，但設計本身不綁定平台。系統分成 LLM 加上三個資料層（暫存、帳本、憑證），換平台時只換對應的那一層，夜間流程、公式與報表的做法不變。
+
+**設計前提：**LLM 用付費方案，其餘各層盡量用免費資源。
+
+**各層要確認的事：**
+
+- **LLM（付費）：**要能連接各層的服務，能建立排程，而且排程要能無人值守執行，不會停下來等人核准。
+- **暫存（免費、快、只附加）：**白天只用附加的方式記下輸入，要夠快。
+- **帳本（免費、試算表）：**要用會自己重算公式的線上試算表，不要讓 AI 自己產生和維護一整年的 xlsx。連接器要能寫入儲存格範圍。
+- **憑證（免費空間）：**要有地方放收據照片。
+
+| AI | 暫存 | 帳本 | 憑證 | 狀態 |
+| --- | --- | --- | --- | --- |
+| Gemini | Google Keep（參考設計）；也可改 Baserow | Google Sheets | Google Drive | Keep 版已上線；Baserow 要從網頁版 Connected Apps 自加 MCP |
+| Grok、GPT | Baserow | 免費 Google 帳號的 Google Sheets | 免費 Google 帳號的 Google Drive | Grok 已實測可直接寫 Google Sheet 儲存格；GPT 儲存格寫入未實測 |
+| Claude | 暫存試算表（參考設計）；不用 Google 時用 Baserow | Google Sheets；不用 Google 時用 Claude Sheets | Google Drive；不用 Google 時用 Dropbox 或免費 Google 帳號 | 參考設計可直接跑；不用 Google 的組合未實測 |
+
+**注意：**
+
+- Grok、GPT 的替代方案是 Zoho Sheet 加 Dropbox；Zoho Sheet 沒有 QUERY 函數，帳本範本有 5 個公式要改寫。
+- Claude Sheets 當帳本同樣沒有 QUERY，5 個公式要改寫；公式很重時可能逾時（#TIMEOUT!）。也不建議拿 Claude Sheets 當暫存：它沒有附加功能，每筆要先讀再寫，記帳會變慢。
+- 未實測的組合，請依你自己的實測結果調整。
+
+完整說明見系統 README 的 [「使用其他 AI agent」](zh-TW/README_2612211309.md#使用其他-ai-agent)。
+
 ## 使用案例
 
 ![UC1 初始安裝](zh-TW/UC1_Initial_Setup_2612202002.png)
