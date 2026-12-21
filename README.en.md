@@ -8,6 +8,8 @@ This is a public collection of practical AI agent skills, workflows, and multi-a
 
 What lives here is what actually gets used day to day: which job goes to which AI, how to keep token quota in reserve, and reusable skill modules an assistant can read directly.
 
+[`personal-bookkeeping`](skills/personal-bookkeeping/README.en.md) is the one project here that counts as a system. It demonstrates **public design**: instead of only publishing code, publish the concept, the design thinking and a reference design, so each person's AI agent can build a version that fits them. The other skills are prompt sharing.
+
 ## Contents
 
 | Path | What it covers | 繁體中文 | English |
