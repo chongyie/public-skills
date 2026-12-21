@@ -10,6 +10,15 @@ The skill is not tied to any personal account or spreadsheet ID. The published f
 
 The Traditional Chinese overview is [README.md](README.md). The Traditional Chinese procedure is [`SKILL.md`](SKILL.md). Traditional Chinese overview cards are in [`zh-TW/`](zh-TW/).
 
+## Why this project
+
+Software has entered a new era. It used to be that you published source code for people to download and install. Now AI can write the code itself, so you can publish the **design** instead: the concept, the design thinking and a reference design, and let each person's AI agent build a version that fits their own setup.
+
+Why bookkeeping: in this repo it is the only thing that counts as a system, with three data layers (staging, ledger, receipts) and an unattended nightly run; everything else is prompt sharing. The bet is that a paid LLM plus free resources is enough to build a genuinely useful app.
+
+- **Use the reference design:** if you use Google services, install it as described under "How to use".
+- **Build your own version:** give the system README and the System Design document to your AI agent and ask it to adapt them to your platform. See [`en/README_2612210100.md`](en/README_2612210100.md) (the English documents are not yet updated to 2612211256).
+
 ## Overview cards
 
 ![Purpose and Google Workspace](en/OG_01_Purpose_and_Google_Workspace_2612190957.jpg)
@@ -72,7 +81,7 @@ Hand [`SKILL.en.md`](./SKILL.en.md) to your assistant to read and install as a s
 > **⚡ Speed up with Google Keep (recommended)**
 > If your environment supports Google Keep (e.g., Gemini), **include `use Keep` right when invoking the skill (e.g., `@personal-bookkeeping use Keep`)** so Keep staging activates immediately on Turn 1—**significantly faster than the Staging Sheet**.
 
-For a first install, start with the English system README [`en/README_2612210100.md`](./en/README_2612210100.md), then paste [`en/Setup_Prompt_2612210100.md`](./en/Setup_Prompt_2612210100.md) to the assistant. The Traditional Chinese install path is [`zh-TW/README_2612211256.md`](./zh-TW/README_2612211256.md) and [`zh-TW/Setup_Prompt_2612211256.md`](./zh-TW/Setup_Prompt_2612211256.md).
+For a first install, start with the English system README [`en/README_2612210100.md`](./en/README_2612210100.md), then paste [`en/Setup_Prompt_2612210100.md`](./en/Setup_Prompt_2612210100.md) to the assistant. The Traditional Chinese install path is [`zh-TW/README_2612211309.md`](./zh-TW/README_2612211309.md) and [`zh-TW/Setup_Prompt_2612211256.md`](./zh-TW/Setup_Prompt_2612211256.md).
 
 ### Upgrading from an older version
 
@@ -148,13 +157,13 @@ Filenames keep the `_YYMMDDhhmm` stamps because Setup Prompt prefix matching, th
 
 | File | What it is |
 | --- | --- |
-| [`README_2612211256.md`](zh-TW/README_2612211256.md) | System README: install, layout, file roles, report examples |
+| [`README_2612211309.md`](zh-TW/README_2612211309.md) | System README: install, layout, file roles, report examples |
 | [`BookKeeping_System_Design_2612211256.md`](zh-TW/BookKeeping_System_Design_2612211256.md) | System design |
 | [`BookKeeping_Skill_Definition_2612211256.md`](zh-TW/BookKeeping_Skill_Definition_2612211256.md) | Skill definition; IDs remain `{{環境檔ID}}` placeholders |
 | [`Setup_Prompt_2612211256.md`](zh-TW/Setup_Prompt_2612211256.md) | Setup prompt |
 | [`Daily_0100_Schedule_Instructions_2612211256.md`](zh-TW/Daily_0100_Schedule_Instructions_2612211256.md) | Daily schedule instructions |
 | [`rules_2612211256.md`](zh-TW/rules_2612211256.md) | Tone and custom rules |
-| [`history_2612211301.md`](zh-TW/history_2612211301.md) | Change log |
+| [`history_2612211309.md`](zh-TW/history_2612211309.md) | Change log |
 | [`LICENSE_2612211256.md`](zh-TW/LICENSE_2612211256.md) | MIT + NO CLAUDE License text (MITNC-1.0) |
 | [`fill_report_2612210100.py`](zh-TW/fill_report_2612210100.py) | Report filler script (bk-report-2) |
 | [`UC_Diagrams_2612211256.md`](zh-TW/UC_Diagrams_2612211256.md) | Traditional Chinese UC1–UC5 Mermaid source |
@@ -183,7 +192,7 @@ Filenames keep the `_YYMMDDhhmm` stamps because Setup Prompt prefix matching, th
 ### v2612211256 (2026-12-21)
 
 - License changed to MIT + NO CLAUDE License (MITNC-1.0); "open source" wording changed to "public design".
-- All Traditional Chinese documents in `zh-TW/` are now plain .md files (history is 2612211301). `rules` becomes versioned `rules_YYMMDDhhmm.md`, and the Skill adds section 5A for editing or deleting an entry. See [README.md](README.md) for details.
+- All Traditional Chinese documents in `zh-TW/` are now plain .md files (README and history are 2612211309, the rest 2612211256). `rules` becomes versioned `rules_YYMMDDhhmm.md`, and the Skill adds section 5A for editing or deleting an entry. See [README.md](README.md) for details.
 - The English documents in `en/` are not updated yet and stay at 2612210100.
 
 ### v2612210100 (2026-12-21)
