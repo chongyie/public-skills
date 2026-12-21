@@ -31,7 +31,7 @@ def normalize(text):
 
 
 # 每種語言：定義檔路徑樣式、輸出檔、內容標題、熱參數佔位字、舊版外掛補充設定。
-# English 2100+ uses Overview rather than a full frontmatter block.
+# English 2612211335+ has the same structure as zh-TW (full SKILL.md in a fenced block); 2612210100 used Overview.
 JOBS = [
     {
         "glob": os.path.join(SKILL_DIR, "zh-TW", "BookKeeping[_ ]Skill[_ ]*_*.md"),  # 2612210100 起改英文檔名 BookKeeping_Skill_Definition_
@@ -52,9 +52,9 @@ JOBS = [
     {
         "glob": os.path.join(SKILL_DIR, "en", "BookKeeping_Skill_Definition_*.md"),
         "out": os.path.join(SKILL_DIR, "SKILL.en.md"),
-        "heading": "Overview",
-        "legacy_heading": "Full `SKILL.md` Content",
-        "mode": "overview",
+        "heading": "Complete `SKILL.md` Content",  # 2612211335 起與中文版同結構（frontmatter + 內文放在 code block）
+        "legacy_heading": "Overview",
+        "mode": "full",
         "placeholders": ("{{ENV_SHEET_ID}}", "{{STAGING_SHEET_ID}}", "{{RECEIPT_INBOX_ID}}"),
         "plugin_marker": "Claude Code plugin",
         "placeholder": "{{ENV_SHEET_ID}}",

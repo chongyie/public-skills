@@ -81,7 +81,7 @@ BookKeeping 個人記帳。用 AI 加上 Google Workspace（Drive、Sheets、Gma
 > **⚡ 使用 Google Keep 加速（推薦）**
 > 如果你的環境支援 Google Keep（例如 Gemini），**強烈建議在呼叫技能時一併加上 `用 Keep`（範例：`@personal-bookkeeping 用 Keep`）**，第一輪就會立刻啟用 Keep 暫存，**寫入速度比暫存試算表快非常多**。
 
-第一次安裝請從繁中系統 README [`zh-TW/README_2612211309.md`](./zh-TW/README_2612211309.md) 開始，再把 [`zh-TW/Setup_Prompt_2612211256.md`](./zh-TW/Setup_Prompt_2612211256.md) 整段貼給助理。英文安裝見 [`en/README_2612210100.md`](./en/README_2612210100.md) 與 [`en/Setup_Prompt_2612210100.md`](./en/Setup_Prompt_2612210100.md)。
+第一次安裝請從繁中系統 README [`zh-TW/README_2612211309.md`](./zh-TW/README_2612211309.md) 開始，再把 [`zh-TW/Setup_Prompt_2612211256.md`](./zh-TW/Setup_Prompt_2612211256.md) 整段貼給助理。英文安裝見 [`en/README_2612211335.md`](./en/README_2612211335.md) 與 [`en/Setup_Prompt_2612211335.md`](./en/Setup_Prompt_2612211335.md)。
 
 ### 從舊版升級
 
@@ -184,16 +184,16 @@ BookKeeping 個人記帳。用 AI 加上 Google Workspace（Drive、Sheets、Gma
 
 | File | What it is |
 | --- | --- |
-| [`README_2612210100.md`](en/README_2612210100.md) | System README: install, layout, file roles, report examples |
-| [`BookKeeping_System_Design_2612210100.md`](en/BookKeeping_System_Design_2612210100.md) | Why the system is designed this way |
-| [`BookKeeping_Skill_Definition_2612210100.md`](en/BookKeeping_Skill_Definition_2612210100.md) | Setup-time skill definition; Environment ID remains `{{ENV_SHEET_ID}}` |
-| [`Setup_Prompt_2612210100.md`](en/Setup_Prompt_2612210100.md) | Install, upgrade, and verification prompt |
-| [`Daily_0100_Schedule_Instructions_2612210100.md`](en/Daily_0100_Schedule_Instructions_2612210100.md) | Full daily 01:00 procedure |
-| [`rules_2612202100.md`](en/rules_2612202100.md) | Tone and custom rules |
-| [`history_2612210100.md`](en/history_2612210100.md) | Design change log |
+| [`README_2612211335.md`](en/README_2612211335.md) | System README: install, layout, file roles, report examples |
+| [`BookKeeping_System_Design_2612211335.md`](en/BookKeeping_System_Design_2612211335.md) | Why the system is designed this way |
+| [`BookKeeping_Skill_Definition_2612211335.md`](en/BookKeeping_Skill_Definition_2612211335.md) | Setup-time skill definition; Environment ID remains `{{ENV_SHEET_ID}}` |
+| [`Setup_Prompt_2612211335.md`](en/Setup_Prompt_2612211335.md) | Install, upgrade, and verification prompt |
+| [`Daily_0100_Schedule_Instructions_2612211335.md`](en/Daily_0100_Schedule_Instructions_2612211335.md) | Full daily 01:00 procedure |
+| [`rules_2612211335.md`](en/rules_2612211335.md) | Tone and custom rules |
+| [`history_2612211335.md`](en/history_2612211335.md) | Design change log |
 | [`LICENSE_2612211221.md`](en/LICENSE_2612211221.md) | MIT + NO CLAUDE License text (MITNC-1.0) |
 | [`fill_report_2612210100.py`](en/fill_report_2612210100.py) | Fills ledger numbers into the report templates (bk-report-2) |
-| [`UC_Diagrams_2612202100.md`](en/UC_Diagrams_2612202100.md) | UC1–UC5 Mermaid source |
+| [`UC_Diagrams_2612211335.md`](en/UC_Diagrams_2612211335.md) | UC1–UC5 Mermaid source |
 | [`UC1_Initial_Setup_2612202100.png`](en/UC1_Initial_Setup_2612202100.png) | UC1 initial setup |
 | [`UC2_Text_Entry_2612202100.png`](en/UC2_Text_Entry_2612202100.png) | UC2 text entry |
 | [`UC3_Photo_Entry_2612202100.png`](en/UC3_Photo_Entry_2612202100.png) | UC3 photo entry |
