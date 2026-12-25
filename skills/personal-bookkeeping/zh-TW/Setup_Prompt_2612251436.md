@@ -1,6 +1,6 @@
 # BookKeeping 個人記帳系統 — 初始化安裝提示詞（MIT + NO CLAUDE License）
 
-版本號：2612211256｜MIT + NO CLAUDE License（MITNC-1.0），Copyright (c) 2026 Chang, Chong Yie
+版本號：2612251436｜MIT + NO CLAUDE License（MITNC-1.0），Copyright (c) 2026 Chang, Chong Yie
 
 - 本版重點：Design 的文件全部改成 .md。rules 改成 Deployment 裡帶版號的 rules_YYMMDDhhmm.md，取版號最新的那份，環境檔不再有 規則文件ID（第 5.3–5.5 點）；Deployment 的排程指令與 Skill 定義檔改成讀 .md 範本、在內容裡填好 ID 再另建 .md（第 6.1、6.2 點）；不再需要 Google Docs（第 1.1 點）；Skill 內容改放在 Skill 定義檔的程式碼區塊裡，第 8.1 點照區塊取用。
 
@@ -11,6 +11,7 @@
 - 把下方「可複製之安裝提示詞」整段貼給你的 AI。
 - 在最下方填記帳根目錄的連結或名稱；留空則找 Google Drive 裡名為 BookKeeping 的資料夾。
 - 全新安裝、升級、驗證都用這一份；重跑也安全，已存在的東西都沿用。
+- 用 Gemini 安裝時，請用網頁版 Gemini。Gemini 不同版本對掛載工具的實作不同：Android 版讀完設計文件後無法自動建立排程，需要使用者自己輸入排程；網頁版則可以自動建立排程。
 
 ## 可複製之安裝提示詞
 
