@@ -17,7 +17,7 @@ Software has entered a new era. It used to be that you published source code for
 Why bookkeeping: in this repo it is the only thing that counts as a system, with three data layers (staging, ledger, receipts) and an unattended nightly run; everything else is prompt sharing. The bet is that a paid LLM plus free resources is enough to build a genuinely useful app.
 
 - **Use the reference design:** if you use Google services, install it as described under "How to use".
-- **Build your own version:** give the system README and the System Design document to your AI agent and ask it to adapt them to your platform. See [`en/README_2612211335.md`](en/README_2612211335.md).
+- **Build your own version:** give the system README and the System Design document to your AI agent and ask it to adapt them to your platform. See [`en/README_2612251436.md`](en/README_2612251436.md).
 
 ## Overview cards
 
@@ -63,7 +63,7 @@ Phone screenshots (390 pt wide) made with sample data: the first screen and the 
 | Monthly | <img src="en/Report_Monthly_1_Overview_2612210100.png" width="260"> | <img src="en/Report_Monthly_2_AI_Analysis_2612210100.png" width="260"> |
 | Yearly | <img src="en/Report_Yearly_1_Overview_2612210100.png" width="260"> | <img src="en/Report_Yearly_2_AI_Analysis_2612210100.png" width="260"> |
 
-Traditional Chinese screenshots are in [README.md](README.md). What each report shows and where earlier periods come from: see "Report Examples & What Each Report Shows" in the system README [`en/README_2612211335.md`](en/README_2612211335.md).
+Traditional Chinese screenshots are in [README.md](README.md). What each report shows and where earlier periods come from: see "Report Examples & What Each Report Shows" in the system README [`en/README_2612251436.md`](en/README_2612251436.md).
 
 ## Prerequisites
 
@@ -81,13 +81,15 @@ Hand [`SKILL.en.md`](./SKILL.en.md) to your assistant to read and install as a s
 > **⚡ Speed up with Google Keep (recommended)**
 > If your environment supports Google Keep (e.g., Gemini), **include `use Keep` right when invoking the skill (e.g., `@personal-bookkeeping use Keep`)** so Keep staging activates immediately on Turn 1—**significantly faster than the Staging Sheet**.
 
-For a first install, start with the English system README [`en/README_2612211335.md`](./en/README_2612211335.md), then paste [`en/Setup_Prompt_2612211335.md`](./en/Setup_Prompt_2612211335.md) to the assistant. The Traditional Chinese install path is [`zh-TW/README_2612211309.md`](./zh-TW/README_2612211309.md) and [`zh-TW/Setup_Prompt_2612211256.md`](./zh-TW/Setup_Prompt_2612211256.md).
+For a first install, start with the English system README [`en/README_2612251436.md`](./en/README_2612251436.md), then paste [`en/Setup_Prompt_2612251436.md`](./en/Setup_Prompt_2612251436.md) to the assistant. The Traditional Chinese install path is [`zh-TW/README_2612251436.md`](./zh-TW/README_2612251436.md) and [`zh-TW/Setup_Prompt_2612251436.md`](./zh-TW/Setup_Prompt_2612251436.md).
+
+If you install with Gemini, use **Gemini Web** for initial system setup. Different Gemini clients implement mounted tools differently: Gemini on Android cannot automatically create scheduled tasks after reading the design documents, so you have to enter the schedules yourself; Gemini Web can create them automatically.
 
 ### Upgrading from an older version
 
 This release changes the reports: the three report templates, the report filler and the ledger template's `AnnualRollup` are all new.
 
-1. Put the new files into Design and rerun [`Setup_Prompt_2612211335.md`](./en/Setup_Prompt_2612211335.md). This year's ledger gets the one new `AnnualRollup` formula (`N:Q`, the 10 largest single expenses); this is add-only, so no new ledger is created. Environment is pointed at the new report templates and filler.
+1. Put the new files into Design and rerun [`Setup_Prompt_2612251436.md`](./en/Setup_Prompt_2612251436.md). This year's ledger gets the one new `AnnualRollup` formula (`N:Q`, the 10 largest single expenses); this is add-only, so no new ledger is created. Environment is pointed at the new report templates and filler.
 2. Replace the Skill and the daily schedule with the new copies in Deployment, as the Setup Prompt says. The new payload is `bk-report-2`; old templates and the new script do not mix.
 3. Keep last year's ledger: the early-January weekly comparison, the January/February monthly comparison and the yearly comparison read it. Without it the reports still work, just without those comparisons.
 
@@ -116,7 +118,7 @@ The reference design runs on Google services, but the design itself is not tied 
 - Claude Sheets as the ledger also lacks QUERY (same 5 formulas), and heavy formulas may time out (#TIMEOUT!). It is not recommended for staging: it has no append, so every entry is a read then a write, which slows daytime logging.
 - For untested setups, adjust based on your own tests.
 
-The full write-up is in the system README, section ["Using Other AI Agents"](en/README_2612211335.md#using-other-ai-agents) (Traditional Chinese: [「使用其他 AI agent」](zh-TW/README_2612211309.md#使用其他-ai-agent)).
+The full write-up is in the system README, section ["Using Other AI Agents"](en/README_2612251436.md#using-other-ai-agents) (Traditional Chinese: [「使用其他 AI agent」](zh-TW/README_2612251436.md#使用其他-ai-agent)).
 
 ## Use cases
 
@@ -148,13 +150,13 @@ The English Mermaid source is [`en/UC_Diagrams_2612211335.md`](en/UC_Diagrams_26
 
 | File | What it is |
 | --- | --- |
-| [`README_2612211335.md`](en/README_2612211335.md) | System README: install, layout, file roles, report examples |
+| [`README_2612251436.md`](en/README_2612251436.md) | System README: install, layout, file roles, report examples |
 | [`BookKeeping_System_Design_2612211335.md`](en/BookKeeping_System_Design_2612211335.md) | Why the system is designed this way |
 | [`BookKeeping_Skill_Definition_2612211335.md`](en/BookKeeping_Skill_Definition_2612211335.md) | Setup-time skill definition; Environment ID remains `{{ENV_SHEET_ID}}` |
-| [`Setup_Prompt_2612211335.md`](en/Setup_Prompt_2612211335.md) | Install, upgrade, and verification prompt |
+| [`Setup_Prompt_2612251436.md`](en/Setup_Prompt_2612251436.md) | Install, upgrade, and verification prompt |
 | [`Daily_0100_Schedule_Instructions_2612211335.md`](en/Daily_0100_Schedule_Instructions_2612211335.md) | Full daily 01:00 procedure |
 | [`rules_2612211335.md`](en/rules_2612211335.md) | Tone and custom rules |
-| [`history_2612211335.md`](en/history_2612211335.md) | Design change log |
+| [`history_2612251436.md`](en/history_2612251436.md) | Design change log |
 | [`LICENSE_2612211221.md`](en/LICENSE_2612211221.md) | MIT + NO CLAUDE License text (MITNC-1.0) |
 | [`fill_report_2612210100.py`](en/fill_report_2612210100.py) | Fills ledger numbers into the report templates (bk-report-2) |
 | [`UC_Diagrams_2612211335.md`](en/UC_Diagrams_2612211335.md) | UC1–UC5 Mermaid source |
@@ -184,13 +186,13 @@ Filenames keep the `_YYMMDDhhmm` stamps because Setup Prompt prefix matching, th
 
 | File | What it is |
 | --- | --- |
-| [`README_2612211309.md`](zh-TW/README_2612211309.md) | System README: install, layout, file roles, report examples |
+| [`README_2612251436.md`](zh-TW/README_2612251436.md) | System README: install, layout, file roles, report examples |
 | [`BookKeeping_System_Design_2612211316.md`](zh-TW/BookKeeping_System_Design_2612211316.md) | System design |
 | [`BookKeeping_Skill_Definition_2612211256.md`](zh-TW/BookKeeping_Skill_Definition_2612211256.md) | Skill definition; IDs remain `{{環境檔ID}}` placeholders |
-| [`Setup_Prompt_2612211256.md`](zh-TW/Setup_Prompt_2612211256.md) | Setup prompt |
+| [`Setup_Prompt_2612251436.md`](zh-TW/Setup_Prompt_2612251436.md) | Setup prompt |
 | [`Daily_0100_Schedule_Instructions_2612211256.md`](zh-TW/Daily_0100_Schedule_Instructions_2612211256.md) | Daily schedule instructions |
 | [`rules_2612211256.md`](zh-TW/rules_2612211256.md) | Tone and custom rules |
-| [`history_2612211316.md`](zh-TW/history_2612211316.md) | Change log |
+| [`history_2612251436.md`](zh-TW/history_2612251436.md) | Change log |
 | [`LICENSE_2612211256.md`](zh-TW/LICENSE_2612211256.md) | MIT + NO CLAUDE License text (MITNC-1.0) |
 | [`fill_report_2612210100.py`](zh-TW/fill_report_2612210100.py) | Report filler script (bk-report-2) |
 | [`UC_Diagrams_2612211256.md`](zh-TW/UC_Diagrams_2612211256.md) | Traditional Chinese UC1–UC5 Mermaid source |

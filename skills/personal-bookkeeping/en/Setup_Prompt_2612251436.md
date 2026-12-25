@@ -1,6 +1,6 @@
 # BookKeeping Personal Bookkeeping System — Setup & Upgrade Prompt (MIT + NO CLAUDE License)
 
-Version: 2612211335 (English Edition; aligned with zh-TW 2612211256) | MIT + NO CLAUDE License (MITNC-1.0), Copyright (c) 2026 Chang, Chong Yie
+Version: 2612251436 (English Edition; aligned with zh-TW 2612251436) | MIT + NO CLAUDE License (MITNC-1.0), Copyright (c) 2026 Chang, Chong Yie
 
 - Highlights: All `Design/EN/` documents are now `.md`. `rules` is now a versioned `rules_YYMMDDhhmm.md` inside `Deployment/` (newest version wins; `Rules_Doc_ID` is removed from `Environment`, replaced by `Rules_Filename_Prefix = rules_` in Steps 5.3–5.5). Deployment schedule instructions and Skill definition are generated as `.md` files with IDs substituted before file creation (Steps 6.1–6.2). Google Docs connector is no longer required (Step 1.1). Skill text is extracted from the fenced code block in `BookKeeping_Skill_Definition` (Step 8.1).
 
@@ -11,6 +11,7 @@ Prerequisites: A Google account, and an AI connected to Google Drive and Google 
 - Paste the entire "Copyable Setup Prompt" section below to your AI.
 - Fill in your bookkeeping root folder link or name at the bottom (leave blank to search for a Google Drive folder named `BookKeeping`).
 - Works for fresh installs, upgrades, and verification; safe to re-run anytime—all existing data files are reused.
+- If you install with Gemini, use Gemini Web. Different Gemini clients implement mounted tools differently: Gemini on Android cannot automatically create scheduled tasks after reading the design documents, so you have to enter the schedules yourself; Gemini Web can create them automatically.
 
 ## Copyable Setup Prompt
 

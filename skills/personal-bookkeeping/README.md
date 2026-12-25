@@ -17,7 +17,7 @@ BookKeeping 個人記帳。用 AI 加上 Google Workspace（Drive、Sheets、Gma
 為什麼拿記帳來示範：在這個 repo 裡，只有它稱得上一個系統，有暫存、帳本、憑證三個資料層，加上每天凌晨無人值守的排程；其他都只是提示詞分享。我們相信，付費的大語言模型加上免費的資源，就能做出相當好用的應用。
 
 - **直接用參考設計：**用 Google 服務的人，照下面「怎麼用」安裝。
-- **做自己的版本：**把系統 README 與系統設計文件交給你的 AI agent，請它依你用的平台改寫。完整說明見 [`zh-TW/README_2612211309.md`](zh-TW/README_2612211309.md) 的「為什麼做這個專案」與「使用其他 AI agent」。
+- **做自己的版本：**把系統 README 與系統設計文件交給你的 AI agent，請它依你用的平台改寫。完整說明見 [`zh-TW/README_2612251436.md`](zh-TW/README_2612251436.md) 的「為什麼做這個專案」與「使用其他 AI agent」。
 
 ## 總覽卡
 
@@ -63,7 +63,7 @@ BookKeeping 個人記帳。用 AI 加上 Google Workspace（Drive、Sheets、Gma
 | 月報 | <img src="zh-TW/Report_Monthly_1_Overview_2612210100.png" width="260"> | <img src="zh-TW/Report_Monthly_2_AI_Analysis_2612210100.png" width="260"> |
 | 年報 | <img src="zh-TW/Report_Yearly_1_Overview_2612210100.png" width="260"> | <img src="zh-TW/Report_Yearly_2_AI_Analysis_2612210100.png" width="260"> |
 
-英文版畫面在 [README.en.md](README.en.md#report-examples)。各報表的呈現重點與前期資料從哪來，見系統 README [`zh-TW/README_2612211309.md`](zh-TW/README_2612211309.md) 的「報表範例與呈現重點」。
+英文版畫面在 [README.en.md](README.en.md#report-examples)。各報表的呈現重點與前期資料從哪來，見系統 README [`zh-TW/README_2612251436.md`](zh-TW/README_2612251436.md) 的「報表範例與呈現重點」。
 
 ## 事前準備
 
@@ -81,13 +81,15 @@ BookKeeping 個人記帳。用 AI 加上 Google Workspace（Drive、Sheets、Gma
 > **⚡ 使用 Google Keep 加速（推薦）**
 > 如果你的環境支援 Google Keep（例如 Gemini），**強烈建議在呼叫技能時一併加上 `用 Keep`（範例：`@personal-bookkeeping 用 Keep`）**，第一輪就會立刻啟用 Keep 暫存，**寫入速度比暫存試算表快非常多**。
 
-第一次安裝請從繁中系統 README [`zh-TW/README_2612211309.md`](./zh-TW/README_2612211309.md) 開始，再把 [`zh-TW/Setup_Prompt_2612211256.md`](./zh-TW/Setup_Prompt_2612211256.md) 整段貼給助理。英文安裝見 [`en/README_2612211335.md`](./en/README_2612211335.md) 與 [`en/Setup_Prompt_2612211335.md`](./en/Setup_Prompt_2612211335.md)。
+第一次安裝請從繁中系統 README [`zh-TW/README_2612251436.md`](./zh-TW/README_2612251436.md) 開始，再把 [`zh-TW/Setup_Prompt_2612251436.md`](./zh-TW/Setup_Prompt_2612251436.md) 整段貼給助理。英文安裝見 [`en/README_2612251436.md`](./en/README_2612251436.md) 與 [`en/Setup_Prompt_2612251436.md`](./en/Setup_Prompt_2612251436.md)。
+
+用 Gemini 安裝時，請用**網頁版 Gemini** 進行系統佈建：Gemini 不同版本對掛載工具的實作不同，Android 版讀完設計文件後無法自動建立排程，需要使用者自己輸入排程；網頁版則可以自動建立排程。
 
 ### 從舊版升級
 
 這次（2612211256）中文版的文件全部改成 .md，不再用 Google 文件。
 
-1. 把 `zh-TW/` 的新版檔案放進 Design（舊版移進 Design/phasedOut），再重跑新版 [`Setup_Prompt_2612211256.md`](./zh-TW/Setup_Prompt_2612211256.md)。
+1. 把 `zh-TW/` 的新版檔案放進 Design（舊版移進 Design/phasedOut），再重跑新版 [`Setup_Prompt_2612251436.md`](./zh-TW/Setup_Prompt_2612251436.md)。
 2. 安裝提示詞會把 Deployment 裡原本的 rules Google 文件轉成 `rules_YYMMDDhhmm.md`，原檔移進 Deployment/phasedOut；環境檔拿掉「規則文件ID」，改成「規則檔名開頭 = rules_」，以後一律讀 Deployment 裡版號最新的 rules_。
 3. Skill 與每日排程照安裝提示詞換成 Deployment 裡的新版。新版 Skill 多了第 5A 節「修改或刪除一筆記錄」。帳本、報表範本與填報表腳本都不變。
 
@@ -116,7 +118,7 @@ BookKeeping 個人記帳。用 AI 加上 Google Workspace（Drive、Sheets、Gma
 - Claude Sheets 當帳本同樣沒有 QUERY，5 個公式要改寫；公式很重時可能逾時（#TIMEOUT!）。也不建議拿 Claude Sheets 當暫存：它沒有附加功能，每筆要先讀再寫，記帳會變慢。
 - 未實測的組合，請依你自己的實測結果調整。
 
-完整說明見系統 README 的 [「使用其他 AI agent」](zh-TW/README_2612211309.md#使用其他-ai-agent)。
+完整說明見系統 README 的 [「使用其他 AI agent」](zh-TW/README_2612251436.md#使用其他-ai-agent)。
 
 ## 使用案例
 
@@ -148,13 +150,13 @@ BookKeeping 個人記帳。用 AI 加上 Google Workspace（Drive、Sheets、Gma
 
 | 檔案 | 說明 |
 | --- | --- |
-| [`README_2612211309.md`](zh-TW/README_2612211309.md) | 系統 README：安裝、目錄、檔案職責、報表範例 |
+| [`README_2612251436.md`](zh-TW/README_2612251436.md) | 系統 README：安裝、目錄、檔案職責、報表範例 |
 | [`BookKeeping_System_Design_2612211316.md`](zh-TW/BookKeeping_System_Design_2612211316.md) | 為什麼這樣設計、讀取鏈 |
 | [`BookKeeping_Skill_Definition_2612211256.md`](zh-TW/BookKeeping_Skill_Definition_2612211256.md) | 安裝用 Skill 定義檔，熱參數仍為 `{{環境檔ID}}` 等佔位符 |
-| [`Setup_Prompt_2612211256.md`](zh-TW/Setup_Prompt_2612211256.md) | 安裝、升級、驗證提示詞 |
+| [`Setup_Prompt_2612251436.md`](zh-TW/Setup_Prompt_2612251436.md) | 安裝、升級、驗證提示詞 |
 | [`Daily_0100_Schedule_Instructions_2612211256.md`](zh-TW/Daily_0100_Schedule_Instructions_2612211256.md) | 每日 01:00 排程完整程序 |
 | [`rules_2612211256.md`](zh-TW/rules_2612211256.md) | 語氣與客製規則 |
-| [`history_2612211316.md`](zh-TW/history_2612211316.md) | 設計變更紀錄 |
+| [`history_2612251436.md`](zh-TW/history_2612251436.md) | 設計變更紀錄 |
 | [`LICENSE_2612211256.md`](zh-TW/LICENSE_2612211256.md) | MIT + NO CLAUDE 授權全文（MITNC-1.0） |
 | [`fill_report_2612210100.py`](zh-TW/fill_report_2612210100.py) | 把帳本數字填進報表範本（bk-report-2） |
 | [`UC_Diagrams_2612211256.md`](zh-TW/UC_Diagrams_2612211256.md) | UC1–UC5 Mermaid 原始碼 |
@@ -184,13 +186,13 @@ BookKeeping 個人記帳。用 AI 加上 Google Workspace（Drive、Sheets、Gma
 
 | File | What it is |
 | --- | --- |
-| [`README_2612211335.md`](en/README_2612211335.md) | System README: install, layout, file roles, report examples |
+| [`README_2612251436.md`](en/README_2612251436.md) | System README: install, layout, file roles, report examples |
 | [`BookKeeping_System_Design_2612211335.md`](en/BookKeeping_System_Design_2612211335.md) | Why the system is designed this way |
 | [`BookKeeping_Skill_Definition_2612211335.md`](en/BookKeeping_Skill_Definition_2612211335.md) | Setup-time skill definition; Environment ID remains `{{ENV_SHEET_ID}}` |
-| [`Setup_Prompt_2612211335.md`](en/Setup_Prompt_2612211335.md) | Install, upgrade, and verification prompt |
+| [`Setup_Prompt_2612251436.md`](en/Setup_Prompt_2612251436.md) | Install, upgrade, and verification prompt |
 | [`Daily_0100_Schedule_Instructions_2612211335.md`](en/Daily_0100_Schedule_Instructions_2612211335.md) | Full daily 01:00 procedure |
 | [`rules_2612211335.md`](en/rules_2612211335.md) | Tone and custom rules |
-| [`history_2612211335.md`](en/history_2612211335.md) | Design change log |
+| [`history_2612251436.md`](en/history_2612251436.md) | Design change log |
 | [`LICENSE_2612211221.md`](en/LICENSE_2612211221.md) | MIT + NO CLAUDE License text (MITNC-1.0) |
 | [`fill_report_2612210100.py`](en/fill_report_2612210100.py) | Fills ledger numbers into the report templates (bk-report-2) |
 | [`UC_Diagrams_2612211335.md`](en/UC_Diagrams_2612211335.md) | UC1–UC5 Mermaid source |
