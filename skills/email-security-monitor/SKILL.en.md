@@ -8,6 +8,10 @@ description: >-
 
 > **This skill is an email-inspection agent designed specifically for the Grok Bot architecture (routines, connectors, Gmail labels). Other platforms need to adapt it themselves.**
 
+> **This skill covers email only.** Files arriving through messaging apps such as LINE are out of scope; see [Defending with AI: How a Small Company Handles Trojans](../../guides/ai-assisted-malware-defense/README.en.md) in this repo.
+>
+> **Scan every 1 to 2 hours.** Email scanning by a bot uses a lot of tokens, so scanning more often is rarely worth it.
+
 ## Goal
 
 Periodically find suspicious mail in Gmail inboxes, label it, and notify the user. This agent supplements Gmail and antivirus software; it does not replace them.
@@ -24,14 +28,14 @@ In Gmail, only **read mail and add labels**. Unless the user explicitly instruct
 
 ## Setup
 
-1. Ask which mailboxes to monitor, connect the corresponding Gmail accounts, and confirm them. Then ask for the interval (default: 30 minutes), whether to notify when nothing is suspicious (default: stay silent), and domains to watch for impersonation, such as the company domain and frequent contacts. Finally, ask whether to use VirusTotal.
+1. Ask which mailboxes to monitor, connect the corresponding Gmail accounts, and confirm them. Then ask for the interval (recommended 1 to 2 hours, default 2 hours; email scanning uses many tokens, so more often is not recommended), whether to notify when nothing is suspicious (default: stay silent), and domains to watch for impersonation, such as the company domain and frequent contacts. Finally, ask whether to use VirusTotal.
 2. Create two labels in each mailbox (names can be changed):
    - `SecurityBot/Checked`: mail that has been checked.
    - `SecurityBot/Suspicious`: suspicious mail, colored red.
 3. Create a perpetual routine:
    - Trigger type: `gmail`.
    - `eventFilter`: restrict `inboxEmail` to the mailboxes the user specified.
-   - `wakeAt`: `*/30 * * * *` (every 30 minutes).
+   - `wakeAt`: `0 */2 * * *` (every 2 hours; use `0 * * * *` for hourly).
    - Content: include the procedure under "Each run" below, the notification format, and the mailboxes, language, and timezone the user chose.
 4. Run an initial check of unlabeled inbox mail from the last 7 days in each mailbox. Report how many messages were checked and which are suspicious.
 
@@ -104,7 +108,7 @@ List each message in the user's language. Omit attachment analysis when there is
 
 ## Saving tokens
 
-- Use the Gmail trigger to collect new mail and process it in batches every 30 minutes, rather than waking for every message.
+- Use the Gmail trigger to collect new mail and process it in batches every 1 to 2 hours, rather than waking for every message.
 - Exclude already checked mail in the search itself. Routine searches cover only the last 2 days; only the initial check looks back 7 days.
 - Start with the subject, sender, and attachment information; read the body in detail when something looks wrong.
 - Run static analysis and VirusTotal lookups only on attachments to suspicious mail.
