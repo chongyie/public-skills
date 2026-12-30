@@ -71,6 +71,28 @@
       ]
     },
     {
+      "name": "email-security-monitor",
+      "source": "./skills/email-security-monitor",
+      "description": "特別針對 Grok Bot 架構開發的信件檢查代理程式。Email-inspection agent developed specifically for the Grok Bot architecture.",
+      "author": {
+        "name": "Chang, Chong Yie",
+        "url": "https://github.com/chongyie"
+      },
+      "homepage": "https://github.com/chongyie/public-skills/tree/main/skills/email-security-monitor",
+      "license": "LicenseRef-MITNC-1.0",
+      "category": "security",
+      "keywords": [
+        "資安",
+        "email-security",
+        "gmail",
+        "grok-bot"
+      ],
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    },
+    {
       "name": "english-improvement-consultant",
       "source": "./skills/english-improvement-consultant",
       "description": "修正英文文法與用字，提供日常、商務、精簡三種改寫。Fix and rewrite English in three styles.",
