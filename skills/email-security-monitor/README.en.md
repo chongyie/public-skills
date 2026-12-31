@@ -22,6 +22,12 @@ In December 2026, our company received a ValleyRAT (Silver Fox) trojan disguised
 - Adds a checked label to all checked mail and a red suspicious label to suspicious mail. Because the labels live in Gmail, the agent does not need a separate list of processed messages.
 - Notifies the user in Grok Bot chat only about new suspicious mail. It does not reply to, forward, delete, or move mail.
 
+## What checked mail looks like
+
+Checked mail gets the `資安Bot/已檢查` ("Security Bot/Checked") label in Gmail (actual screenshot from the Gmail mobile app):
+
+<img src="images/gmail-checked-label.jpg" alt="Gmail inbox where every message carries the 資安Bot/已檢查 label" width="360">
+
 ## Prerequisites
 
 - Grok Bot and a Gmail connector that supports searching, reading, and labeling mail. It can monitor one or more mailboxes.
